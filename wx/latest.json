@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T18:30:30+00:00",
+ "updated": "2026-11-28T19:00:36+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 281800Z 33013KT 300V360 CAVOK 01/M05 Q1026 NOSIG",
+   "metar": "METAR RKSI 281830Z 33008KT CAVOK 01/M06 Q1026 NOSIG",
    "taf": "TAF RKSI 281700Z 2818/2924 32015G25KT 9999 SCT040 TN00/2821Z TX08/2905Z TN07/2916Z BECMG 2819/2821 33010KT CAVOK BECMG 2901/2903 26007KT BECMG 2904/2906 14006KT 9999 SCT030 BECMG 2911/2913 20010KT BKN025 BECMG 2915/2917 22015G25KT",
    "notams": [
     {
@@ -192,8 +192,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -609,8 +608,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -786,8 +784,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -3814,7 +3811,7 @@
    ]
   }
  },
- "notam_checked": "2026-11-28T18:30:30+00:00",
- "notam_updated": "2026-11-28T18:30:30+00:00",
+ "notam_checked": "2026-11-28T19:00:36+00:00",
+ "notam_updated": "2026-11-28T19:00:36+00:00",
  "notam_source": "FAA NMS (시험)"
 }
