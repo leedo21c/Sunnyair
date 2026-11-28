@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T19:30:29+00:00",
+ "updated": "2026-11-28T20:00:35+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 281900Z 32008KT CAVOK 00/M06 Q1026 NOSIG",
+   "metar": "METAR RKSI 281930Z 33010KT CAVOK 01/M06 Q1027 NOSIG",
    "taf": "TAF RKSI 281700Z 2818/2924 32015G25KT 9999 SCT040 TN00/2821Z TX08/2905Z TN07/2916Z BECMG 2819/2821 33010KT CAVOK BECMG 2901/2903 26007KT BECMG 2904/2906 14006KT 9999 SCT030 BECMG 2911/2913 20010KT BKN025 BECMG 2915/2917 22015G25KT",
    "notams": [
     {
@@ -111,7 +111,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -127,8 +128,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -223,14 +223,6 @@
      "end": "2026-12-28T21:00:00.000Z",
      "fir": "RKRR",
      "q": "QMRLC"
-    },
-    {
-     "num": "A1756/26",
-     "raw": "A1756/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/AW/000/005/3331N12630E004\nA)RKPC B)2611281500 C)2611282000\nE)DRONE ACT(DRONE DETECTION SYSTEM INSPECTION) TAKE PLACE AS FLW\n  A CIRCLE RADIUS 3NM CENTERED ON 333044N1262934E\n\nRMK : START TIMES MAY BE ADJUSTED AFTER THE END OF SKED FLT OPS\nF)SFC G)492FT AGL",
-     "start": "2026-11-28T15:00:00.000Z",
-     "end": "2026-11-28T20:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QWULW"
     },
     {
      "num": "A1760/26",
@@ -400,8 +392,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -609,8 +600,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -786,7 +776,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -3813,7 +3804,7 @@
    ]
   }
  },
- "notam_checked": "2026-11-28T19:30:29+00:00",
- "notam_updated": "2026-11-28T19:30:29+00:00",
+ "notam_checked": "2026-11-28T20:00:35+00:00",
+ "notam_updated": "2026-11-28T20:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
