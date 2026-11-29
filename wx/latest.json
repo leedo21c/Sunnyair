@@ -1,10 +1,10 @@
 {
- "updated": "2026-11-29T04:00:34+00:00",
+ "updated": "2026-11-29T04:30:30+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 290300Z 35002KT CAVOK 06/M09 Q1029 NOSIG",
+   "metar": "METAR RKSS 290400Z 32003KT CAVOK 08/M09 Q1028 NOSIG",
    "taf": "TAF RKSS 282300Z 2900/3006 31007KT CAVOK TX08/2906Z TN03/2910Z TX17/3006Z TEMPO 2904/2907 22007KT BECMG 2907/2909 15007KT BECMG 2912/2914 9999 BKN035 BECMG 3002/3004 22010G20KT",
    "notams": [
     {
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 290330Z 22004KT CAVOK 07/M10 Q1029 NOSIG",
+   "metar": "METAR RKSI 290400Z 24003KT 160V330 CAVOK 07/M09 Q1029 NOSIG",
    "taf": "TAF RKSI 282300Z 2900/3006 32007KT CAVOK TX08/2905Z TN07/2916Z TX16/3005Z BECMG 2903/2905 14006KT 9999 SCT030 BECMG 2911/2913 20010KT BKN025 BECMG 2915/2917 22015G25KT BECMG 3003/3005 SCT030",
    "notams": [
     {
@@ -127,7 +127,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -191,13 +192,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 290300Z 33006KT 9999 BKN040 10/M00 Q1030 NOSIG",
+   "metar": "METAR RKPC 290400Z 29005KT 240V340 9999 SCT040 11/00 Q1029 NOSIG",
    "taf": "TAF RKPC 282300Z 2900/3006 33015G25KT 9999 BKN040 TX12/2906Z TN09/2916Z TX20/3005Z TEMPO 2900/2903 33010KT BECMG 2903/2905 32007KT SCT040 BECMG 2909/2911 17005KT CAVOK BECMG 2920/2922 23007KT BECMG 3001/3003 23015G25KT",
    "notams": [
     {
@@ -245,7 +245,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 290300Z 31008KT CAVOK 08/M07 Q1028",
+   "metar": "METAR RKPK 290400Z 32008KT CAVOK 09/M07 Q1028",
    "taf": "TAF RKPK 282300Z 2900/3006 33012KT 9999 SCT030 TX10/2906Z TN02/2921Z BECMG 2905/2906 33006KT BECMG 3002/3003 24012KT BECMG 3004/3005 24006G16KT",
    "notams": [
     {
@@ -392,12 +392,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 290300Z 31002KT CAVOK 06/M09 Q1029",
+   "metar": "METAR RKTU 290400Z 34003KT CAVOK 07/M09 Q1028",
    "taf": "TAF RKTU 282300Z 2900/3006 27006KT 9999 SCT030 TN01/2921Z TX15/3006Z",
    "notams": [
     {
@@ -480,13 +481,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 290300Z 29008KT CAVOK 07/M09 Q1029",
+   "metar": "METAR RKTN 290400Z 31009KT CAVOK 08/M09 Q1028",
    "taf": "TAF RKTN 282300Z 2900/3006 30010KT 9999 SCT030 TX12/2906Z TN00/2921Z BECMG 2902/2903 30006KT",
    "notams": [
     {
@@ -601,12 +601,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 290300Z 25010KT 210V300 CAVOK 06/M13 Q1024 NOSIG",
+   "metar": "METAR RKNY 290400Z 28011KT 230V310 CAVOK 08/M13 Q1023 NOSIG",
    "taf": "TAF RKNY 282300Z 2900/3006 28008KT CAVOK TX10/2905Z TN05/2916Z TX17/3005Z BECMG 2917/2919 28017G35KT 9999 BKN040 BECMG 2923/3001 SCT040",
    "notams": [
     {
@@ -670,7 +671,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 290300Z 03007KT 9999 FEW045 08/M03 Q1030 NOSIG",
+   "metar": "METAR RKJB 290400Z 04003KT 9999 FEW040 09/M02 Q1029 NOSIG",
    "taf": "TAF RKJB 282300Z 2900/3006 35010KT 9999 SCT040 TX11/2905Z TN05/2915Z TX19/3005Z BECMG 2902/2904 29007KT BECMG 2910/2912 17006KT BECMG 2915/2917 4000 BR BECMG 2920/2922 20007KT 6000 NSW BECMG 3001/3003 21015G25KT 9999",
    "notams": [
     {
@@ -777,7 +778,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -3700,7 +3702,7 @@
    ]
   }
  },
- "notam_checked": "2026-11-29T04:00:34+00:00",
- "notam_updated": "2026-11-29T04:00:34+00:00",
+ "notam_checked": "2026-11-29T04:30:30+00:00",
+ "notam_updated": "2026-11-29T04:30:30+00:00",
  "notam_source": "FAA NMS (시험)"
 }
