@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T13:30:31+00:00",
+ "updated": "2026-11-30T14:00:40+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 301300Z 22015G26KT 190V250 9999 SCT010 BKN025 14/12 Q1019 NOSIG",
+   "metar": "METAR RKSI 301330Z 21013KT 180V240 9000 SCT016 BKN025 14/12 Q1019 NOSIG",
    "taf": "TAF RKSI 301100Z 3012/0118 24015G25KT 9999 FEW015 BKN035 TN06/3022Z TX11/0105Z BECMG 3017/3019 33010KT FEW015 SCT040 BECMG 0110/0112 03007KT",
    "notams": [
     {
@@ -496,7 +496,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTN": {
    "fir": false,
@@ -1559,14 +1560,6 @@
      "end": "2026-12-04T03:00:00Z",
      "fir": "RKRR",
      "q": "QRDCA"
-    },
-    {
-     "num": "D3710/26",
-     "raw": "D3710/26 NOTAMN\nQ)RKRR/QRRCA/IV/BO/W/000/025/3748N12440E005\nA)RKRR B)2611301000 C)2611301400\nE)RESTRICTED AREA RK R116 ACT\nF)SFC G)2500FT AMSL",
-     "start": "2026-11-30T10:00:00.000Z",
-     "end": "2026-11-30T14:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRRCA"
     },
     {
      "num": "D3711/26",
@@ -3611,7 +3604,7 @@
    ]
   }
  },
- "notam_checked": "2026-11-30T13:30:31+00:00",
- "notam_updated": "2026-11-30T13:30:31+00:00",
+ "notam_checked": "2026-11-30T14:00:40+00:00",
+ "notam_updated": "2026-11-30T14:00:40+00:00",
  "notam_source": "FAA NMS (시험)"
 }
