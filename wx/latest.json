@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T06:30:34+00:00",
+ "updated": "2026-11-30T07:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 300600Z 20013KT 9999 SCT017 BKN040 15/11 Q1017 NOSIG",
+   "metar": "METAR RKSI 300630Z 20013KT 9999 FEW015 BKN040 15/11 Q1017 NOSIG",
    "taf": "TAF RKSI 300500Z 3006/0112 18010KT 9999 FEW015 BKN035 TN06/3022Z TX11/0105Z BECMG 3007/3009 20015G25KT FEW015 SCT040 BECMG 3010/3012 22013KT FEW015 BKN035 BECMG 3013/3015 24015G25KT FEW015 SCT040 BECMG 3017/3019 33010KT BECMG 0109/0111 03007KT",
    "notams": [
     {
@@ -417,14 +417,6 @@
      "q": "QCTXX"
     },
     {
-     "num": "A1751/26",
-     "raw": "A1751/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2611261200 C)2611302100\nD)26-28 30 1200-2100\nE)TWY E BTN TWY E1 AND TWY E2 CLSD DUE WIP",
-     "start": "2026-11-26T12:00:00.000Z",
-     "end": "2026-11-30T21:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMXLC"
-    },
-    {
      "num": "A1765/26",
      "raw": "A1765/26 NOTAMN\nQ)RKRR/QILAS/I/NBO/A/000/999/3643N12730E005\nA)RKTU B)2611301500 C)2702281459\nE)ILS LOC RWY 24L U/S DUE TO MALFUCTION",
      "start": "2026-11-30T15:00:00Z",
@@ -457,6 +449,30 @@
      "q": "QICAS"
     },
     {
+     "num": "A1773/26",
+     "raw": "A1773/26 NOTAMC A1751/26\nQ)RKRR/QMXXX/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2611300603\nE)TWY E BTN TWY E1 AND TWY E2 NEW NOTAM TO FLW",
+     "start": "2026-11-30T06:03:00Z",
+     "end": "2026-12-03T06:03:00Z",
+     "fir": "RKRR",
+     "q": "QMXXX"
+    },
+    {
+     "num": "A1774/26",
+     "raw": "A1774/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2611301100 C)2611302200\nE)TWY E BTN TWY E1 AND TWY E2 CLSD DUE WIP",
+     "start": "2026-11-30T11:00:00.000Z",
+     "end": "2026-11-30T22:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QMXLC"
+    },
+    {
+     "num": "A1775/26",
+     "raw": "A1775/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2611301400 C)2611302100\nE)TWY E1 CLSD DUE TO WIP",
+     "start": "2026-11-30T14:00:00Z",
+     "end": "2026-11-30T21:00:00Z",
+     "fir": "RKRR",
+     "q": "QMXLC"
+    },
+    {
      "num": "Z0768/26",
      "raw": "Z0768/26 NOTAMN\nQ)RKRR/QFATT/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2611251600 C)2612091600\nE)TRIGGER NOTAM - PERM AIRAC AIP AMDT 11/26 WEF 1600 UTC 25 NOV 2026\n-WITHDRAWAL OF RADAR PROCEDURE(ASR, PAR APPROACH) AND ESTABLISHMENT\n OF SPEED RESTRICTIONS.\n-INFORMATION OF RADIO COMMUNICATION FAILURE PROCEDURE.",
      "start": "2026-11-25T16:00:00.000Z",
@@ -480,13 +496,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 300600Z 32001KT 9999 FEW040 16/06 Q1020",
+   "metar": "SPECI RKTN 300647Z 13002KT 9999 FEW040 17/06 Q1020",
    "taf": "TAF RKTN 300500Z 3006/0112 27010KT 9999 SCT030 TN06/3021Z TX17/0106Z BECMG 3008/3009 27006KT",
    "notams": [
     {
@@ -625,8 +640,7 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -3533,7 +3547,7 @@
    ]
   }
  },
- "notam_checked": "2026-11-30T06:30:34+00:00",
- "notam_updated": "2026-11-30T06:30:34+00:00",
+ "notam_checked": "2026-11-30T07:00:37+00:00",
+ "notam_updated": "2026-11-30T07:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
