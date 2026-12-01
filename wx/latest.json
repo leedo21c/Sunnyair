@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T10:30:31+00:00",
+ "updated": "2026-12-01T11:00:44+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 011000Z 31007KT CAVOK 07/M01 Q1030 NOSIG",
+   "metar": "METAR RKSI 011030Z 29006KT CAVOK 06/M01 Q1030 NOSIG",
    "taf": "TAF RKSI 010500Z 0106/0212 33010KT CAVOK TN03/0121Z TX13/0205Z BECMG 0113/0115 03007KT BECMG 0122/0124 10007KT BECMG 0202/0204 04007KT 9999 SCT030 BKN120 BECMG 0206/0208 FEW010 BKN025 BKN080",
    "notams": [
     {
@@ -280,8 +280,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -537,7 +536,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -657,7 +657,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJB": {
    "fir": false,
@@ -1520,14 +1521,6 @@
      "end": "2026-12-04T03:00:00Z",
      "fir": "RKRR",
      "q": "QRDCA"
-    },
-    {
-     "num": "D3711/26",
-     "raw": "D3711/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3727N12707E014\nA)RKRR B)2612010415 C)2612011050\nD)0415-0455 1010-1050\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 372645N1270652E(RKSM)\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 10NM\n3. RMK :\n  - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n  - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n  - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n    ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n    OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
-     "start": "2026-12-01T04:15:00.000Z",
-     "end": "2026-12-01T10:50:00.000Z",
-     "fir": "RKRR",
-     "q": "QRPCA"
     },
     {
      "num": "D3717/26",
@@ -3876,7 +3869,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-01T10:30:31+00:00",
- "notam_updated": "2026-12-01T10:30:31+00:00",
+ "notam_checked": "2026-12-01T11:00:44+00:00",
+ "notam_updated": "2026-12-01T11:00:44+00:00",
  "notam_source": "FAA NMS (시험)"
 }
