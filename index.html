@@ -104,7 +104,7 @@ footer{margin-top:30px;font-size:12.5px;color:var(--mute)}
 <header class="hero"><div class="eyebrow">써니항공 OE · 2026.10</div>
 <h1>King Air C90A 핵심 요약</h1>
 <p>시스템 · 체크리스트의 "왜" · 비상절차 · 암기 숫자. 최종 기준은 기체별 POH/AFM과 회사 SOP입니다. C90A(PT6A-21) 기준입니다. HL5239(E90)는 엔진·한계·기어 방식이 달라 E90 핵심 요약 앱에 따로 정리했습니다.</p><p class="small" style="margin-top:6px"><b>2026.11.06</b> HL5248 POH(LJ-1138~1299, Rev. C4 + Temporary Change CTC1–7) 1~4장과 대조해 수치·절차를 고쳤습니다. <span class="tag g">POH</span> 표시는 POH로 확인된 값.</p><p style="margin-top:8px"><a href="poh/" style="font-weight:700">→ 리미테이션 · POH/AFM 추가 핵심 · C208 예습 앱</a><br><a href="e90poh/" style="font-weight:700">→ E90 핵심 요약 (HL5239 POH)</a><br><a href="rkss/" style="font-weight:700">→ 김포 운항 · 교신 · 비행계획 (11/3 수업)</a></p></header>
-<nav class="chips" aria-label="섹션"><a href="#overview" data-id="overview">개요</a><a href="#electric" data-id="electric">전기</a><a href="#engine" data-id="engine">엔진·프롭</a><a href="#fuel" data-id="fuel">연료</a><a href="#bleed" data-id="bleed">공압·기타</a><a href="#checklist" data-id="checklist">체크리스트</a><a href="#emergency" data-id="emergency">비상</a><a href="#pohlim" data-id="pohlim">POH 한계</a><a href="#numbers" data-id="numbers">숫자</a></nav>
+<nav class="chips" aria-label="섹션"><a href="#overview" data-id="overview">개요</a><a href="#electric" data-id="electric">전기</a><a href="#engine" data-id="engine">엔진·프롭</a><a href="#fuel" data-id="fuel">연료</a><a href="#bleed" data-id="bleed">공압·기타</a><a href="#checklist" data-id="checklist">체크리스트</a><a href="#emergency" data-id="emergency">비상</a><a href="#pohlim" data-id="pohlim">POH 한계</a><a href="#numbers" data-id="numbers">숫자</a><a href="#gfc600" data-id="gfc600">GFC 600</a></nav>
 <section class="sec" id="overview">
 <h2>0 · 한 장으로 보는 King Air C90A</h2>
 <div class="two">
@@ -785,6 +785,284 @@ V<sub>MCA</sub> <b>90</b> · V<sub>SSE</sub> <b>97</b> · V<sub>XSE</sub> <b>100
 <div class="box why"><span class="t">OE에서 교관에게 물어보면 좋은 것</span>
 ① 회사 기체별(HL5239/5247/5248) 기어·여압·산소 구성 차이 ② Autofeather 시험의 정확한 순서와 토크값 ③ 회사 Standard callout(엔진 고장 시 Identify–Verify–Feather 발화자) ④ 배터리 시동 후 두 번째 시동 전 충전 기준(POH는 Loadmeter 약 50%) ⑤ 강하 시 여압 설정 표 사용법.</div>
 <p class="small src">출처: HL5248 POH P/N 90-590024-23 Rev. C4(Sep 2001) + CTC1–7, King Air C90A/B PTM(Ch.1–17), C90A/B Workbook, FSI Pre-Course Study Guide, Burger BE90 Checklist v1.4, 써니항공 King Air 교안. 2026.10.27 정리 · 2026.11.06 POH 1~4장 대조 수정.</p>
+</section>
+
+<section class="sec" id="gfc600">
+<h2>5 · GFC 600 오토파일럿 (Garmin)</h2>
+<p class="small">출처: Garmin GFC 600 Pilot's Guide 190-01488-00 Rev H (2021.9). 이 가이드는 GFC 600의 <b>모든</b> 기능을 설명합니다. 우리 기체에서 실제로 되는 기능과 숫자 한계(최소 사용 고도, AP 최소·최대 속도, 피치 범위)는 기체의 <b>AFMS(비행교범 보충판)</b>가 정하고, 가이드보다 AFMS가 우선합니다.</p>
+
+<div class="box chk"><b class="t">AFMS에서 따로 확인할 것</b>
+MUH(최소 사용 고도) · AP 최소/최대 속도 · 피치 명령 범위 · Yaw damper·Autotrim(피치/롤/요) 장착 여부 · Smart Rudder Bias·EDM·Low Bank 지원 여부 · GFC 600 전용 비상절차 · AP 차단기 위치</div>
+
+<div class="two">
+<div>
+<h3>무엇을 하나</h3>
+<ul>
+<li><b>FD</b>(Flight Director): 목표까지 가는 피치·롤 명령을 PFD에 자홍색 Command bar로 보여줌. 손으로 따라가도 되고 AP가 따라가게 해도 됨</li>
+<li><b>AP</b>: 서보가 FD 명령대로 조종면을 움직임</li>
+<li><b>YD</b>(Yaw damper): 더치롤 감쇠·선회 협조. AP 없이 손비행 중에도 사용 가능</li>
+<li><b>MET</b>(Manual Electric Trim): AP가 꺼져 있을 때 요크 스위치로 트림</li>
+<li><b>Autotrim</b>: AP가 켜져 있는 동안 트림 자동 조정</li>
+<li><b>ESP</b>: AP가 <b>꺼져 있을 때</b> 자세·속도가 한계에 가까우면 서보가 살짝 밀어 되돌림. 조종사가 언제든 이길 수 있는 힘</li>
+</ul>
+<h3>구성품</h3>
+<div class="tw"><table>
+<tr><th>장비</th><th>역할</th></tr>
+<tr><td>GMC 605</td><td>모드 컨트롤러. <b>자체 자세센서</b>가 있어 외부 자세 정보 없이도 작동. 모드 로직을 처리</td></tr>
+<tr><td>GSA 87 서보</td><td>"스마트" 서보. 솔레노이드가 안 풀려도 조종사가 힘으로 되돌릴 수 있어 slip clutch가 없음</td></tr>
+<tr><td>GTA 82</td><td>기존 전기 트림을 GFC가 구동하게 하는 어댑터</td></tr>
+<tr><td>GI 285</td><td>GMC가 시야 밖이고 Garmin PFD가 없을 때 쓰는 모드 표시창</td></tr>
+</table></div>
+<p class="small">GMC 605 앞면 USB는 소프트웨어 업데이트용. 휴대폰 충전 등에 쓰지 않고 비행 중 사용 금지.</p>
+</div>
+<div>
+<h3>GMC 605 버튼</h3>
+<div class="tw"><table>
+<tr><th>버튼</th><th>기능</th></tr>
+<tr><td class="n">AP</td><td>AP 연결/해제. FD가 꺼져 있으면 PIT·ROL로 함께 켜짐</td></tr>
+<tr><td class="n">FD</td><td>FD만 켜고 끔. <b>AP 연결 중엔 작동 안 함</b></td></tr>
+<tr><td class="n">YD</td><td>Yaw damper 연결/해제</td></tr>
+<tr><td class="n">LVL</td><td>AP를 수평 모드로 연결(이미 연결이면 LVL 선택)</td></tr>
+<tr><td class="n">ALT · VS · IAS</td><td>고도 유지 · 상승률 · 속도 모드</td></tr>
+<tr><td class="n">HDG · NAV · APR · BC</td><td>방위 · 항법 · 접근 · 백코스</td></tr>
+<tr><td class="n">VNV</td><td>VNAV 강하 경로(VPTH)</td></tr>
+<tr><td class="n">NOSE UP/DN 휠</td><td>PIT·VS·IAS·ALT 기준값 조정</td></tr>
+</table></div>
+<h3>요크·패널 스위치</h3>
+<div class="tw"><table>
+<tr><th>스위치</th><th>기능</th></tr>
+<tr><td class="n">AP DISC / TRIM INT</td><td>AP·YD 해제, 트림 정지, 해제 경고음 끄기. 길게 누르면 ESP 해제</td></tr>
+<tr><td class="n">GA</td><td>Go-around 모드 (파워레버 또는 패널)</td></tr>
+<tr><td class="n">MET</td><td>수동 전기 트림. 두 쪽을 <b>함께</b> 밀어야 작동. AP 연결 중 밀면 AP 해제</td></tr>
+<tr><td class="n">CWS</td><td>누르는 동안 피치·롤 서보만 풀림. 놓으면 다시 연결</td></tr>
+<tr><td class="n">RUDDER BIAS / OFF</td><td>Smart Rudder Bias 무장/해제 (장착 기체)</td></tr>
+</table></div>
+</div>
+</div>
+
+<h3>표시와 색</h3>
+<div class="two">
+<div>
+<div class="tw"><table>
+<tr><th>LED</th><th>뜻</th></tr>
+<tr><td><span class="tag g">초록</span></td><td>AP·FD·YD 연결됨</td></tr>
+<tr><td><span class="tag y">노랑 깜빡</span></td><td>AP·YD <b>수동</b> 해제 (5초)</td></tr>
+<tr><td><span class="tag r">빨강</span></td><td><b>비정상(자동)</b> 해제 또는 고장</td></tr>
+<tr><td>FD 노랑 깜빡</td><td>쓰던 모드가 자동으로 빠짐(신호 상실 등)</td></tr>
+<tr><td>AP 노랑 고정</td><td>트림 고장 또는 Mistrim</td></tr>
+<tr><td>AP 초록 깜빡</td><td>CWS 누르는 중</td></tr>
+</table></div>
+</div>
+<div>
+<ul>
+<li>LCD 왼쪽 = 가로 모드, 가운데 = 세로 모드·기준값, 오른쪽 = 메시지(최대 4개)</li>
+<li><b>큰 글씨 = Active, 작은 글씨 = Armed</b>. Armed가 Active로 넘어가면 위로 올라가 10초 깜빡임</li>
+<li>모드 계산에 필요한 정보(대기자료·항법신호)가 없어지면 그 축은 기본 모드로 되돌아감 → 날개 수평(ROL) 또는 피치 유지(PIT)</li>
+</ul>
+</div>
+</div>
+
+<h3>전원 켤 때 · 연결 · 해제</h3>
+<div class="two">
+<div>
+<div class="flow">
+<div class="step"><div class="it">PFT</div><div class="ex">전원을 넣으면 자체시험(PFT). LED 노랑 1초 → 빨강 1초. 끝나면 AP 해제음. <b>PFT FAIL</b>이면 AP LED 빨강</div></div>
+<div class="step"><div class="it">연결</div><div class="ex">AP 키 또는 LVL 키. 자세가 <b>피치 ±50° · 롤 ±75°</b> 안이어야 연결됨</div></div>
+<div class="step"><div class="it">이륙 GA</div><div class="ex">지상에서 GA를 눌러 이륙 후 자세 기준을 잡을 수 있음. <b>MUH(AFMS)에 도달하기 전엔 AP 연결 금지</b></div></div>
+</div>
+</div>
+<div>
+<div class="tw"><table>
+<tr><th></th><th>수동 해제</th><th>자동 해제</th></tr>
+<tr><td>방법·원인</td><td>AP 키 · AP DISC · MET 스위치</td><td>시스템 고장, GPS+대기자료 모두 상실, 강한 난기류, 자세 한계 초과</td></tr>
+<tr><td>AP LED</td><td>노랑 깜빡 5초</td><td><b>빨강 깜빡</b></td></tr>
+<tr><td>경고음</td><td>2번 (AP DISC로 끌 수 있음)</td><td><b>계속</b> — AP 키나 AP DISC로 확인할 때까지</td></tr>
+</table></div>
+<p class="small"><b>YD 차이</b>: AP 키나 MET로 AP를 끄면 YD는 남아 있음. <b>AP DISC로 끄면 YD도 함께 꺼짐.</b></p>
+</div>
+</div>
+
+<h3>세로 모드</h3>
+<div class="tw"><table>
+<tr><th>모드</th><th>하는 일</th><th>휠 1클릭</th></tr>
+<tr><td class="n">PIT (기본)</td><td>현재 피치 유지</td><td class="n">0.5°</td></tr>
+<tr><td class="n">LVL</td><td>상승률 0 + 날개 수평 (세로·가로 동시). 다른 모드 전부 취소. 강한 난기류에 유용</td><td>—</td></tr>
+<tr><td class="n">GA</td><td>일정한 기수 들림 + 날개 수평. ALTS 자동 무장. 휠·CWS를 건드리면 PIT·ROL로 바뀜</td><td>—</td></tr>
+<tr><td class="n">ALT</td><td>현재 고도를 10 ft 단위로 유지. 휠로 ±200 ft까지 조정</td><td class="n">10 ft</td></tr>
+<tr><td class="n">ALTS</td><td>PFD에 맞춘 고도를 잡는 전환 모드. PIT·VS·IAS·GA에서 자동 무장. <b>50 ft 전에 ALT로 전환</b>. 잡는 중에 목표고도를 바꾸면 PIT로 돌아감</td><td>—</td></tr>
+<tr><td class="n">VS</td><td>상승률 유지</td><td class="n">100 fpm</td></tr>
+<tr><td class="n">IAS</td><td>속도 유지(속도는 피치로, 상승·강하는 파워로). <b>NOSE UP = 속도 감소</b></td><td class="n">1 kt</td></tr>
+<tr><td class="n">GP</td><td>WAAS GPS 글라이드패스 (LPV · LNAV/VNAV · LNAV+V · LP+V)</td><td>—</td></tr>
+<tr><td class="n">GS</td><td>ILS 글라이드슬로프. LOC가 먼저 잡혀야 잡힘</td><td>—</td></tr>
+<tr><td class="n">VPTH · ALTV</td><td>VNAV 강하 경로 추적 · 경로 제한고도 포착</td><td>—</td></tr>
+</table></div>
+
+<h3>가로 모드</h3>
+<div class="two">
+<div>
+<div class="tw"><table>
+<tr><th>모드</th><th>하는 일</th></tr>
+<tr><td class="n">ROL (기본)</td><td>뱅크 <b>6° 미만 → 수평</b>, 6–20° → 유지, <b>20° 초과 → 20°로 제한</b></td></tr>
+<tr><td class="n">HDG</td><td>HDG 버그 따라감. Garmin PFD면 버그를 돌린 방향으로 선회(330° 넘게 바꾸면 반대로)</td></tr>
+<tr><td class="n">NAV</td><td>GPS·VOR·LOC 추적. CDI ½ 눈금 넘으면 무장, 안쪽이면 바로 포착</td></tr>
+<tr><td class="n">APR</td><td>GPS(+GP 무장) · VAPP(VOR 접근, 더 민감) · LOC(+GS 무장)</td></tr>
+<tr><td class="n">BC</td><td>로컬라이저 백코스. <b>코스는 Front course로 맞춤</b></td></tr>
+</table></div>
+<p class="small">선회율은 표준선회(3°/초)로 제한. LOC는 기수와 코스 차이가 105°를 넘으면 포착하지 않음.</p>
+</div>
+<div>
+<div class="box warn"><b class="t">ROL로 떨어지는 경우</b>
+<ul>
+<li>VOR·LOC 모드 중 다른 주파수로 바꿈</li>
+<li>항법 소스를 바꿈 (GPS ↔ VOR/LOC)</li>
+<li>VOR 상공 통과 중 신호가 5초 넘게 끊김</li>
+</ul>
+GPS 계획에서 LOC 접근으로 넘어갈 때 Autoswitching이 없는 장착이면 자동으로 넘어가지 않습니다. 소스를 바꾼 뒤 <b>APR을 다시</b> 눌러야 합니다.</div>
+<div class="box warn"><b class="t">LNAV(+V) 접근 주의</b>
+LNAV·LNAV+V는 GP가 나와도 비정밀접근(MDA까지)입니다. AP가 연결돼 있으면 <b>MDA를 고도 프리셀렉트에 맞춰도 MDA에서 수평비행하지 않습니다.</b></div>
+</div>
+</div>
+
+<h3>CWS를 누르면 기준값은?</h3>
+<ul>
+<li><b>바뀜</b>(놓는 순간 새 값으로 동기화): PIT · VS · IAS · ALT · ROL 뱅크</li>
+<li><b>안 바뀜</b>(놓으면 원래 경로로 돌아감): HDG · NAV · APR · BC · GP · GS</li>
+</ul>
+
+<h3>접근 모드 거는 순서</h3>
+<div class="two">
+<div>
+<div class="flow">
+<div class="step"><div class="it">RNAV(GPS)</div><div class="ex">항법기에 수직유도 있는 GPS 접근 로드(활성 웨이포인트가 계획 안에 있어야, 계획 밖 Direct-to 불가) → CDI 소스 GPS → <b>APR</b> → 경로에서 GP 포착</div></div>
+<div class="step"><div class="it">ILS</div><div class="ex">LOC 주파수 튜닝 → CDI 소스 LOC → <b>APR</b> (LOC·GS 동시 무장) → LOC 포착 후 GS 포착</div></div>
+<div class="step"><div class="it">VOR</div><div class="ex">VOR 튜닝 → 소스 VOR → <b>APR</b> (VAPP)</div></div>
+</div>
+</div>
+<div>
+<div class="flow">
+<div class="step"><div class="it">GP 포착 조건</div><div class="ex">가로 모드가 GPS · 수직편차 유효 · CDI 풀스케일 미만 · 웨이포인트 자동 순서(SUSP 아님)</div></div>
+<div class="step"><div class="it">VNAV</div><div class="ex">고도 제한이 있는 GPS 계획 + 소스 GPS → 선택고도를 현재보다 <b>75 ft 이상 아래</b>로 → <b>VNV</b> → TOD에서 VPTH 포착. Vectors to final은 지원 안 함</div></div>
+<div class="step"><div class="it">DME Arc</div><div class="ex">GPS NAV 모드 + Arc 구간이 활성 leg일 때만 자동 추적. Arc 끝나고 VOR/LOC 접근이면 소스 바꾸고 APR</div></div>
+</div>
+</div>
+</div>
+
+<h3>속도 보호 (AP 연결 중)</h3>
+<div class="two">
+<div>
+<div class="tw"><table>
+<tr><th>Overspeed</th><th></th></tr>
+<tr><td>작동 모드</td><td>PIT · VS · IAS · ALTS<br><span class="small">ALT · GS · GP · GA에서는 작동 안 함</span></td></tr>
+<tr><td>표시</td><td><b>MAXSPEED</b>, 세로 모드가 IAS로 바뀌고 원래 모드는 Armed</td></tr>
+<tr><td>동작</td><td>기수를 들어 감속</td></tr>
+<tr><td>조종사</td><td>파워 줄이기, 휠을 UP으로</td></tr>
+</table></div>
+</div>
+<div>
+<div class="tw"><table>
+<tr><th>Underspeed</th><th></th></tr>
+<tr><td>경고</td><td>최소속도 <b>6초 전</b> "AIRSPEED" 음성</td></tr>
+<tr><td>고도 중요 모드<br>ALT · GS · GP · GA</td><td>실속경고 <b>1초 이상</b> → IAS + ROL, 기수 내림·날개 수평, AIRSPEED 5초마다, <b>MINSPEED</b></td></tr>
+<tr><td>그 밖 모드<br>VS · LVL · PIT · IAS · ALTS · VNAV</td><td>AP 최소속도 아래 → IAS, 기수 내림, MINSPEED</td></tr>
+<tr><td>복귀</td><td>최소속도 <b>+5 kt</b>에서 원래 모드로 복귀</td></tr>
+</table></div>
+<p class="small">조종사는 <b>파워를 넣는다</b>. 이미 최대 파워면 휠을 DN으로(피치 기준을 낮춤).</p>
+</div>
+</div>
+
+<h3>ESP (AP가 꺼져 있을 때)</h3>
+<div class="two">
+<div>
+<ul>
+<li>지상 <b>200 ft AGL 위</b>, AP가 꺼져 있을 때만 작동</li>
+<li><b>롤</b>: 45°에서 작동, 30°로 줄면 해제. 30–60° 사이 힘이 커짐, <b>75°</b>(AP 연결 한계)에서 ESP 해제</li>
+<li><b>피치</b>: 기종별 설정 한계를 넘으면 작동, 5° 넘어가면 최대 힘. <b>50°</b> 넘으면 ESP 해제</li>
+<li><b>저속</b>: 실속경고 시 기수 내림 힘. 200 ft AGL 아래나 지형 DB 있는 Garmin GPS가 없으면 없음</li>
+<li><b>고속</b>: 기종별 속도(보통 Vne 바로 위) 넘으면 기수 들림 힘</li>
+</ul>
+</div>
+<div>
+<div class="box"><b class="t">자동 AP 연결</b>
+ESP가 20초 중 누적 10초 이상 작동하면 AP가 <b>LVL 모드로 스스로 연결</b>되고 "ENGAGING AUTOPILOT" 음성이 나옵니다.</div>
+<div class="box"><b class="t">ESP 끄기</b>
+AP DISC를 계속 누르고 있으면 ESP가 꺼집니다(가이드 본문 5초, 스위치 표 10초로 적혀 있음 → AFMS 확인). <b>ESP OFF</b> 표시. AP나 FD 키를 누르거나 전원을 다시 켜면 다시 켜지고, 전원을 넣을 때는 항상 켜진 상태로 시작합니다.</div>
+</div>
+</div>
+
+<h3>Smart Rudder Bias (쌍발 엔진 고장 보조, 장착 기체만)</h3>
+<div class="two">
+<div>
+<ul>
+<li>두 엔진의 출력(%)을 비교해 차이가 기준을 넘으면 엔진 고장으로 판단</li>
+<li><b>러더</b>를 고장 엔진 <b>반대쪽</b>으로 밀어 옆미끄럼을 줄임</li>
+<li>고장 엔진 쪽 롤 ESP·피치 ESP 기준을 낮추고, Vmc 여유를 위해 <b>저속 ESP</b>를 켬</li>
+<li>작동하면 YD는 해제(YD LED 노랑 10초 깜빡 후)</li>
+<li>AP DISC를 누르고 있는 동안은 Rudder bias가 풀림</li>
+</ul>
+</div>
+<div>
+<div class="tw"><table>
+<tr><th>표시</th><th>뜻</th></tr>
+<tr><td class="n">RB ACTIVE</td><td>작동 중 (PFD: RB 초록 5초 반전 깜빡, 출력 낮은 엔진은 노랑)</td></tr>
+<tr><td class="n">RB OFF</td><td>스위치로 끔</td></tr>
+<tr><td class="n">RB FAIL</td><td>고장으로 꺼짐</td></tr>
+</table></div>
+<p class="small">평소엔 무장 상태라 따로 표시가 없고, OFF·FAIL·ACTIVE일 때만 표시됩니다.</p>
+</div>
+</div>
+
+<h3>트림</h3>
+<div class="two">
+<div>
+<ul>
+<li><b>Mistrim</b>: AP 서보가 계속 힘을 쓰고 있다는 뜻. AP LED 노랑(5초 깜빡 후 고정) + 메시지. 메시지 방향으로 손으로 트림</li>
+<li><b>ELE TRM UP/DN · AIL TRM LF/RT · RUD TRM LF/RT</b> = 그 방향으로 트림하라는 뜻</li>
+<li>Autotrim은 AP DISC나 CWS를 누르면 멈춤. Yaw autotrim은 YD·러더 전기트림 스위치로도 멈춤</li>
+</ul>
+</div>
+<div>
+<div class="tw"><table>
+<tr><th>고장</th><th>AP</th></tr>
+<tr><td class="n">P TRIM FAIL</td><td>계속 쓸 수 있지만 <b>한 번 끄면 고칠 때까지 다시 못 켬</b></td></tr>
+<tr><td class="n">R TRIM FAIL</td><td>계속 사용, 껐다 켜도 됨</td></tr>
+<tr><td class="n">Y TRIM FAIL</td><td>YD 계속 사용, 껐다 켜도 됨</td></tr>
+</table></div>
+</div>
+</div>
+
+<h3>EDM · Low Bank (장착·설정 기체만)</h3>
+<ul>
+<li><b>EDM</b>(Emergency Descent Mode): 여압기 감압 대비. G500/G600 TXi + GTN이 있어야 하고 특정 기종에서만 됩니다. <b>15,000 ft 위에서 AP 연결 시 무장</b> → 감압 감지 또는 EDM 스위치 → 10–60초 지연 → HDG 왼쪽 90°, IAS 최대 허용속도 근처, 고도 15,000 ft로 강하 후 ALT. 지연 중 Inhibit = 5분 보류. AP를 끄면 해제</li>
+<li><b>Low Bank</b>: 높은 고도에서 자동으로 뱅크 제한(PFD 롤 눈금에 초록 호). 일부 기종은 수동 스위치</li>
+</ul>
+
+<h3>GMC 605 메시지</h3>
+<div class="tw"><table>
+<tr><th>메시지</th><th>뜻</th></tr>
+<tr><td class="n">PFT / PFT FAIL</td><td>자체시험 중 / 실패</td></tr>
+<tr><td class="n">AP FAIL · YD FAIL</td><td>AP · YD 고장</td></tr>
+<tr><td class="n">P / R / Y TRIM FAIL</td><td>피치·롤·요 트림 고장</td></tr>
+<tr><td class="n">MAXSPEED · MINSPEED</td><td>과속 · 저속 보호 작동</td></tr>
+<tr><td class="n">AIRDAT FAIL</td><td>대기자료 상실 → IAS·VS·VPTH·ALT, 속도보호, 고속 ESP가 안 될 수 있음</td></tr>
+<tr><td class="n">ESP OFF · ESP FAIL</td><td>ESP 꺼짐 · 고장</td></tr>
+<tr><td class="n">CWS ON</td><td>CWS 누르는 중</td></tr>
+<tr><td class="n">SET HDG=CRS</td><td>DG 장착기: HDG 버그를 코스와 같게 맞추라는 뜻(NAV·APR 중 계속 표시)</td></tr>
+<tr><td class="n">DISABLD KEY</td><td>이 기체에서 지원하지 않는 기능의 키</td></tr>
+<tr><td class="n">○○ KEY STK</td><td>그 키가 눌린 채로 걸림</td></tr>
+</table></div>
+<p class="small">음성 경고 AIRSPEED · ENGAGING AUTOPILOT, AP 해제음("bee-boop")은 오디오 패널로 끌 수 없습니다.</p>
+
+<div class="mem"><div class="h">AP 오작동이 의심될 때 (Section 4.1)</div>
+<ol>
+<li>조종간을 단단히 잡는다</li>
+<li>AP DISC / TRIM INT를 <b>누른 채 유지</b> → AP 해제, 트림·서보 전원 차단. 해제 표시·경고음 확인</li>
+<li>필요한 만큼 다시 트림 (크게 필요할 수 있음)</li>
+<li>해당 <b>차단기를 뽑아</b> GMC 605·서보 전원 차단 (화면은 10초까지 남을 수 있음)</li>
+<li>AP DISC를 놓는다</li>
+</ol>
+<p class="small">기체 AFMS의 GFC 600 비상절차가 우선입니다.</p></div>
+<div class="box warn"><b class="t">AP 연결 중 조종간에 힘 주지 않기</b>
+힘으로 서보를 이길 수는 있지만, 피치 축은 작은 힘에도 Autotrim이 돌아갑니다. 오래 누르고 있으면 트림이 크게 틀어져 AP를 끄는 순간 큰 조종력이 걸립니다. 지상에서 AP를 연결하고 서보를 눌러 보는 연습은 괜찮습니다.</div>
 </section>
 
 <footer>King Air C90A 핵심 요약 · 모바일판 · 2026.11.06 (HL5248 POH 대조)</footer>
