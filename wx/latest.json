@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T03:30:30+00:00",
+ "updated": "2026-12-01T04:00:36+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -100,7 +100,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010300Z 31010KT CAVOK 11/M02 Q1029 NOSIG",
+   "metar": "METAR RKSI 010330Z 32010KT CAVOK 11/M06 Q1029 NOSIG",
    "taf": "TAF RKSI 302300Z 0100/0206 33010KT CAVOK TX11/0105Z TN03/0121Z TX13/0205Z BECMG 0111/0113 03007KT BECMG 0122/0124 10007KT BECMG 0202/0204 04007KT 9999 SCT030 BKN120",
    "notams": [
     {
@@ -190,8 +190,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -247,7 +246,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -367,8 +367,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -576,7 +575,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -637,7 +637,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 010300Z 31003KT 280V340 4100 BR NSC 15/12 Q1027 BECMG 6000 NSW",
+   "metar": "SPECI RKJB 010342Z 32004KT 5000 HZ NSC 16/12 Q1027 NOSIG",
    "taf": "TAF RKJB 302300Z 0100/0206 11005KT 3000 BR SCT030 TX17/0105Z TN04/0121Z TX19/0205Z TEMPO 0100/0101 1000 BKN003 BECMG 0101/0103 36008KT CAVOK BECMG 0204/0206 16010KT 9999 BKN035",
    "notams": [
     {
@@ -1655,6 +1655,14 @@
      "end": "2026-12-04T01:21:00.000Z",
      "fir": "RKRR",
      "q": "QRPCN"
+    },
+    {
+     "num": "D3735/26",
+     "raw": "D3735/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3732N12656E014\nA)RKRR B)2612030940 C)2612031120\nE)1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 373150N1265552E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 10NM\n3. RMK :\n  - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n  - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n  - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n    ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n    OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT",
+     "start": "2026-12-03T09:40:00.000Z",
+     "end": "2026-12-03T11:20:00.000Z",
+     "fir": "RKRR",
+     "q": "QRPCA"
     },
     {
      "num": "E4076/26",
@@ -3536,11 +3544,10 @@
      "fir": "RKRR",
      "q": "QKKKK"
     }
-   ],
-   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   }
  },
- "notam_checked": "2026-12-01T03:30:30+00:00",
- "notam_updated": "2026-12-01T03:30:30+00:00",
+ "notam_checked": "2026-12-01T04:00:36+00:00",
+ "notam_updated": "2026-12-01T04:00:36+00:00",
  "notam_source": "FAA NMS (시험)"
 }
