@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T07:00:39+00:00",
+ "updated": "2026-12-01T07:30:29+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 010600Z 33009KT CAVOK 13/M07 Q1028 NOSIG",
+   "metar": "METAR RKSS 010700Z 32005KT 280V360 CAVOK 12/M08 Q1028 NOSIG",
    "taf": "TAF RKSS 010500Z 0106/0212 33007KT CAVOK TN01/0121Z TX14/0206Z BECMG 0113/0115 07005KT BECMG 0204/0206 9999 BKN040",
    "notams": [
     {
@@ -82,8 +82,8 @@
     {
      "num": "A1780/26",
      "raw": "A1780/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3733N12648E005\nA)RKSS B)2612011400 C)2612022000\nD)1400-2000\nE)TWY P CLSD BTN ACFT STAND 140 AND 27 DUE TO WIP",
-     "start": "2026-12-01T14:00:00.000Z",
-     "end": "2026-12-02T20:00:00.000Z",
+     "start": "2026-12-01T14:00:00Z",
+     "end": "2026-12-02T20:00:00Z",
      "fir": "RKRR",
      "q": "QMXLC"
     },
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010630Z 29010KT CAVOK 11/M01 Q1028 NOSIG",
+   "metar": "METAR RKSI 010700Z 28007KT CAVOK 10/M01 Q1029 NOSIG",
    "taf": "TAF RKSI 010500Z 0106/0212 33010KT CAVOK TN03/0121Z TX13/0205Z BECMG 0113/0115 03007KT BECMG 0122/0124 10007KT BECMG 0202/0204 04007KT 9999 SCT030 BKN120 BECMG 0206/0208 FEW010 BKN025 BKN080",
    "notams": [
     {
@@ -135,15 +135,15 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": [],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   "notams": []
   },
   "RKNW": {
    "fir": false,
@@ -168,12 +168,12 @@
      "q": "QICAS"
     },
     {
-     "num": "C2186/26",
-     "raw": "C2186/26 NOTAMN\nQ)RKRR/QCPAS/I/BO/A/000/999/3726N12758E005\nA)RKNW B)2612020430 C)2612020800\nE)PAR RWY 03/21 U/S DUE TO MAINT",
-     "start": "2026-12-02T04:30:00Z",
-     "end": "2026-12-02T08:00:00Z",
+     "num": "C2210/26",
+     "raw": "C2210/26 NOTAMC C2186/26\nQ)RKRR/QCPXX/I/BO/A/000/999/3726N12758E005\nA)RKNW B)2612010728\nE)PAR RWY 03/21 NEW NOTAM TO FLW",
+     "start": "2026-12-01T07:28:00.000Z",
+     "end": "2026-12-04T07:28:00.000Z",
      "fir": "RKRR",
-     "q": "QCPAS"
+     "q": "QCPXX"
     },
     {
      "num": "M0295/26",
@@ -204,7 +204,7 @@
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 010600Z 05004KT 9999 FEW015 19/14 Q1026 NOSIG",
+   "metar": "METAR RKPC 010700Z 03004KT 9999 FEW015 18/14 Q1026 NOSIG",
    "taf": "TAF RKPC 010500Z 0106/0212 04006KT 9999 FEW015 SCT035 TN12/0121Z TX20/0205Z BECMG 0110/0112 17005KT BECMG 0123/0201 04006KT BECMG 0206/0208 FEW015 BKN035 BECMG 0209/0211 17005KT",
    "notams": [
     {
@@ -260,7 +260,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 010600Z 18008KT 9000 NSC 19/10 Q1025",
+   "metar": "METAR RKPK 010700Z 19007KT CAVOK 19/10 Q1026",
    "taf": "TAF RKPK 010500Z 0106/0212 21006KT 9999 FEW030 TN04/0121Z TX19/0206Z BECMG 0108/0109 33006KT BECMG 0208/0209 21006KT BKN030 BKN200",
    "notams": [
     {
@@ -380,7 +380,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 010600Z 30009KT CAVOK 16/M06 Q1027",
+   "metar": "METAR RKTU 010700Z 29007KT CAVOK 15/M07 Q1027",
    "taf": "TAF RKTU 010500Z 0106/0212 30006KT 9999 SCT030 SCT200 TN03/0121Z TX18/0206Z",
    "notams": [
     {
@@ -471,12 +471,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 010600Z 26004KT CAVOK 20/03 Q1025",
+   "metar": "METAR RKTN 010700Z 31001KT CAVOK 20/03 Q1026",
    "taf": "TAF RKTN 010500Z 0106/0212 31006KT 9999 SCT030 TX20/0107Z TN03/0121Z",
    "notams": [
     {
@@ -511,8 +512,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -576,12 +576,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 010600Z 11008KT 070V150 CAVOK 13/02 Q1024 NOSIG",
+   "metar": "METAR RKNY 010700Z 13007KT 090V150 CAVOK 12/01 Q1025 NOSIG",
    "taf": "TAF RKNY 010500Z 0106/0212 27008KT CAVOK TN04/0121Z TX13/0205Z BECMG 0108/0110 21007KT BECMG 0121/0123 27010KT BECMG 0200/0202 35007KT BECMG 0210/0212 23007KT 9999 SCT030 BKN120",
    "notams": [
     {
@@ -637,7 +638,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 010600Z 34008KT 6000 NSC 16/10 Q1027 NOSIG",
+   "metar": "METAR RKJB 010700Z 34010KT 5000 HZ NSC 14/10 Q1027 NOSIG",
    "taf": "TAF RKJB 010500Z 0106/0212 33007KT 6000 NSC TN05/0121Z TX19/0205Z BECMG 0111/0113 05006KT 4000 BR BECMG 0123/0201 11006KT 6000 NSW BECMG 0203/0205 17010KT 9999 BKN035 BECMG 0210/0212 23006KT",
    "notams": [
     {
@@ -1867,8 +1868,8 @@
     {
      "num": "D3762/26",
      "raw": "D3762/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/035/3801N12923E027\nA)RKRR B)2612062300 C)2612110900\nD)2300-0900\nE)DANGER AREA RK D156 ACT\nF)SFC G)3500FT AMSL",
-     "start": "2026-12-06T23:00:00.000Z",
-     "end": "2026-12-11T09:00:00.000Z",
+     "start": "2026-12-06T23:00:00Z",
+     "end": "2026-12-11T09:00:00Z",
      "fir": "RKRR",
      "q": "QRDCA"
     },
@@ -3721,6 +3722,14 @@
      "q": "QRTCN"
     },
     {
+     "num": "E5549/26",
+     "raw": "E5549/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/040/3602N12917E002\nA)RKRR B)2612010710 C)2612021459\nE)TEMPO RESTRICTED AREA ACT AS FLW\nA CIRCLE RADIUS 1.07NM CENTERED ON 360217N1291646E\nF)SFC G)4000FT AMSL",
+     "start": "2026-12-01T07:10:00.000Z",
+     "end": "2026-12-02T14:59:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
      "num": "G4040/26",
      "raw": "G4040/26 NOTAMR G4039/26\nQ)RKRR/QKKKK/K/K/K/000/999/3535N12700E999\nA)RKRR B)2611302354 C)2701011500EST\nE)CHECKLIST\nYEAR=2026 NIL\n\nLATEST PUBLICATIONS\nAIP AMDT : 12/26\nAIP SUP : 91/26\nAIC : 40/26\nAIRAC AIP AMDT : 12/26 (WEF 1600 UTC 23 DEC 2026)\nAIRAC AIP SUP : 95/26 (WEF 1600 UTC 23 DEC 2026)\n\nCHECKLIST OF SUP AND AIC\nAIRAC AIP SUP : 2/23, 102/25, 35/26, 41/26, 45/26, 46/26, 56/26,\n62/26, 63/26, 65/26, 69/26, 70/26, 71/26, 80/26, 81/26, 82/26,\n83/26, 84/26, 88/26, 92/26, 93/26, 94/26, 95/26\n\nAIP SUP : 23/10, 67/25, 80/25, 82/25, 83/25, 101/25, 2/26, 16/26,\n20/26, 36/26, 38/26, 47/26, 48/26, 52/26, 53/26, 54/26, 59/26,\n60/26, 61/26, 66/26, 67/26, 68/26, 72/26, 73/26, 74/26, 75/26,\n76/26, 77/26, 78/26, 79/26, 85/26, 86/26, 87/26, 89/26, 90/26, 91/26\n\nAIC : 5/21,  7/21,  2/25,  6/25,  9/25,  1/26,  8/26, 10/26, 11/26,\n16/26, 18/26, 20/26, 21/26, 22/26, 25/26, 26/26, 27/26, 28/26,\n29/26, 30/26, 32/26, 33/26, 34/26, 35/26, 36/26, 37/26, 38/26, 40/26",
      "start": "2026-11-30T23:54:00Z",
@@ -3827,7 +3836,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-01T07:00:39+00:00",
- "notam_updated": "2026-12-01T07:00:39+00:00",
+ "notam_checked": "2026-12-01T07:30:29+00:00",
+ "notam_updated": "2026-12-01T07:30:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
