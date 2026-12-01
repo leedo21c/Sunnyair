@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T01:30:30+00:00",
+ "updated": "2026-12-01T02:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -100,7 +100,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010100Z 36005KT CAVOK 11/M01 Q1028 NOSIG",
+   "metar": "METAR RKSI 010130Z 33005KT 280V360 CAVOK 11/M00 Q1028 NOSIG",
    "taf": "TAF RKSI 302300Z 0100/0206 33010KT CAVOK TX11/0105Z TN03/0121Z TX13/0205Z BECMG 0111/0113 03007KT BECMG 0122/0124 10007KT BECMG 0202/0204 04007KT 9999 SCT030 BKN120",
    "notams": [
     {
@@ -127,23 +127,15 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": [
-    {
-     "num": "C2190/26",
-     "raw": "C2190/26 NOTAMN\nQ)RKRR/QCTAS/I/BO/AE/000/999/3745N12857E060\nA)RKNN B)2611302300 C)2612010200\nE)TAR U/S DUE TO MAINT",
-     "start": "2026-11-30T23:00:00Z",
-     "end": "2026-12-01T02:00:00Z",
-     "fir": "RKRR",
-     "q": "QCTAS"
-    }
-   ]
+   "notams": []
   },
   "RKNW": {
    "fir": false,
@@ -376,13 +368,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 010100Z 24003KT 4000 BR NSC 12/08 Q1028",
+   "metar": "SPECI RKTU 010130Z 24003KT 4800 BR NSC 13/07 Q1028",
    "taf": "TAF RKTU 302300Z 0100/0206 24006KT 1600 BR SCT020 TN03/0121Z TX18/0206Z BECMG 0101/0102 4800 SCT030 SCT200 BECMG 0102/0103 9999 NSW",
    "notams": [
     {
@@ -522,30 +513,6 @@
      "q": "QICAS"
     },
     {
-     "num": "C2180/26",
-     "raw": "C2180/26 NOTAMN\nQ)RKRR/QCPAS/I/BO/A/000/999/3508N12649E005\nA)RKJJ B)2612010000 C)2612010200\nE)PAR RWY 04L/22R, RWY 04R U/S DUE TO MAINT",
-     "start": "2026-12-01T00:00:00.000Z",
-     "end": "2026-12-01T02:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QCPAS"
-    },
-    {
-     "num": "C2181/26",
-     "raw": "C2181/26 NOTAMN\nQ)RKRR/QNNAS/IV/BO/E/000/999/3508N12649E025\nA)RKJJ B)2612010000 C)2612010200\nE)TACAN KWJ CH88X U/S DUE TO MAINT",
-     "start": "2026-12-01T00:00:00.000Z",
-     "end": "2026-12-01T02:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QNNAS"
-    },
-    {
-     "num": "C2182/26",
-     "raw": "C2182/26 NOTAMN\nQ)RKRR/QPIAU/I/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612050000 C)2612050300\nE)SURVEILLANCE APCH TO RWY 04R/22L, RWY 04L/22R NOT AVBL DUE TO\nMAINT",
-     "start": "2026-12-05T00:00:00.000Z",
-     "end": "2026-12-05T03:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
-    },
-    {
      "num": "C2183/26",
      "raw": "C2183/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2611301200 C)2612022100\nD)1200-2100\nE)RWY 04L/22R CLSD DUE TO WIP",
      "start": "2026-11-30T12:00:00.000Z",
@@ -554,12 +521,44 @@
      "q": "QMRLC"
     },
     {
-     "num": "V0486/26",
-     "raw": "V0486/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3507N12648E005\nA) RKJJ\nB) 2610131901\nC) 2612311600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED FOR THE FOLLOWING PROCEDURES: ILS/DME RWY 04R AND LOC/DME RWY 04R, DUE TO NAVAID REPLACEMENT.",
-     "start": "2026-10-13T19:01:00Z",
-     "end": "2026-12-31T16:00:00Z",
+     "num": "C2208/26",
+     "raw": "C2208/26 NOTAMC C2182/26\nQ)RKRR/QPIXX/I/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612010141\nE)SURVEILLANCE APCH TO RWY 04R/22L, RWY 04L/22R NEW NOTAM TO FLW",
+     "start": "2026-12-01T01:41:00Z",
+     "end": "2026-12-04T01:41:00Z",
+     "fir": "RKRR",
+     "q": "QPIXX"
+    },
+    {
+     "num": "C2209/26",
+     "raw": "C2209/26 NOTAMN\nQ)RKRR/QPIAU/I/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612010400 C)2612010600\nE)SURVEILLANCE APCH TO RWY 04R/22L, RWY 04L/22R NOT AVBL DUE TO\nMAINT",
+     "start": "2026-12-01T04:00:00.000Z",
+     "end": "2026-12-01T06:00:00.000Z",
      "fir": "RKRR",
      "q": "QPIAU"
+    },
+    {
+     "num": "M0424/26",
+     "raw": "M0424/26 NOTAMR M0419/26\n  Q) RKRR/QPIAU//////\n  A) RKJJ\n  B) 2612010400\n  C) 2612010600\n  E) SURVEILLANCE APPROACHES TO RWY 04R/22L, 04L/22R ARE U/S DUE\nTO MAINT\n\n NOTAM REQUEST QUALITY CHECKLIST\n RKJJ RAPCON MJ/062-940-1382 NOTAMR 2612010120\n 1)S 2)S 3)S 4)S 5)S 6)S 7)S",
+     "start": "2026-12-01T04:00:00Z",
+     "end": "2026-12-01T06:00:00Z",
+     "fir": "RKRR",
+     "q": "QPIAU"
+    },
+    {
+     "num": "V0559/26",
+     "raw": "V0559/26 NOTAMC V0486/26\nA) RKJJ",
+     "start": "2026-12-01T01:44:00Z",
+     "end": "2026-12-04T01:44:00Z",
+     "fir": "",
+     "q": ""
+    },
+    {
+     "num": "V0560/26",
+     "raw": "V0560/26 NOTAMN\nQ) RKRR/QPICH/I/BO/A/000/999/3507N12648E005\nA) RKJJ\nB) 2612010153\nC) 2701211600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE CHANGED VOR Y RWY 22L MINIMA IS AS FOLLOWS: 1. S-22L (3.8%): CAT ABCD 740-2800M 692 (700-2800M); WHEN ALS INOP, INCREASE VIS TO 3200M. 2. S-22L: CAT ABCD 1810-5000M 1762 (1800-5000M). 3. CIRCLING: INCREASE VIS FOR CAT ABCD TO 5000M.",
+     "start": "2026-12-01T01:53:00Z",
+     "end": "2027-01-21T16:00:00Z",
+     "fir": "RKRR",
+     "q": "QPICH"
     },
     {
      "num": "V0950/25",
@@ -577,8 +576,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -634,12 +632,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 010100Z 31002KT 0200 R01/0150N FG VV004 11/10 Q1028 BECMG 4000 BR",
+   "metar": "SPECI RKJB 010153Z 26002KT 1000 0100S R01/0100N PRFG BKN005 12/11 Q1028 BECMG 6000",
    "taf": "TAF RKJB 302300Z 0100/0206 11005KT 3000 BR SCT030 TX17/0105Z TN04/0121Z TX19/0205Z TEMPO 0100/0101 1000 BKN003 BECMG 0101/0103 36008KT CAVOK BECMG 0204/0206 16010KT 9999 BKN035",
    "notams": [
     {
@@ -675,20 +674,20 @@
      "q": "QLFAS"
     },
     {
-     "num": "V0462/26",
-     "raw": "V0462/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3459N12622E005\nA) RKJB\nB) 2610011838\nC) 2612301459\nE) [US DOD PROCEDURAL NOTAM] STANDARD INSTRUMENT DEPARTURE (SID) NOT AUTHORIZED RWY 01 GWANGJU 3N DEPARTURE",
-     "start": "2026-10-01T18:38:00Z",
-     "end": "2026-12-30T14:59:00Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
+     "num": "V0557/26",
+     "raw": "V0557/26 NOTAMC V0464/26\nA) RKJB",
+     "start": "2026-12-01T01:39:00Z",
+     "end": "2026-12-04T01:39:00Z",
+     "fir": "",
+     "q": ""
     },
     {
-     "num": "V0464/26",
-     "raw": "V0464/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3459N12622E005\nA) RKJB\nB) 2610011955\nC) 2612301459\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED FOR THE FOLLWOING PROCEDURES: ILS Y OR LOC Y RWY 01, ILS Z OR LOC Z RWY 01, ILS Y OR LOC Y RWY 19, ILS Z OR LOC Z RWY 19, AND VOR RWY 19.",
-     "start": "2026-10-01T19:55:00Z",
-     "end": "2026-12-30T14:59:00Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
+     "num": "V0558/26",
+     "raw": "V0558/26 NOTAMC V0462/26\nA) RKJB",
+     "start": "2026-12-01T01:39:00Z",
+     "end": "2026-12-04T01:39:00Z",
+     "fir": "",
+     "q": ""
     },
     {
      "num": "Z0770/26",
@@ -3541,7 +3540,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-01T01:30:30+00:00",
- "notam_updated": "2026-12-01T01:30:30+00:00",
+ "notam_checked": "2026-12-01T02:00:37+00:00",
+ "notam_updated": "2026-12-01T02:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
