@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T19:30:35+00:00",
+ "updated": "2026-12-02T20:00:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 021900Z 36002KT 3000 RA FEW010 BKN025 OVC060 08/08 Q1018 NOSIG",
+   "metar": "SPECI RKSS 021933Z 03002KT 4000 -RA SCT010 BKN025 OVC060 09/09 Q1017 NOSIG",
    "taf": "TAF RKSS 021700Z 0218/0324 24005KT 6000 -RA FEW010 BKN025 OVC070 TN11/0222Z TX14/0306Z TN00/0321Z BECMG 0300/0302 32007KT 9999 NSW SCT040 BECMG 0312/0314 10005KT CAVOK",
    "notams": [
     {
@@ -64,28 +64,12 @@
      "q": "QMRLC"
     },
     {
-     "num": "A1769/26",
-     "raw": "A1769/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3733N12648E005\nA)RKSS B)2611301400 C)2612022000\nD)1400-2000\nE)RWY 14L/32R CLSD DUE TO WIP",
-     "start": "2026-11-30T14:00:00.000Z",
-     "end": "2026-12-02T20:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMRLC"
-    },
-    {
      "num": "A1778/26",
      "raw": "A1778/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/AW/000/005/3733N12647E002\nA)RKSS B)2612031400 C)2612031900\nE)DRONE ACT(AIRPORT LIGHTING AIDS INSPECTION) WILL TAKE PLACE AS FLW\nA CIRCLE RADIUS 0.27NM CENTERED ON 373401N1264649E\nA CIRCLE RADIUS 0.27NM CENTERED ON 373248N1264821E\nF)SFC G)500FT AMSL",
      "start": "2026-12-03T14:00:00.000Z",
      "end": "2026-12-03T19:00:00.000Z",
      "fir": "RKRR",
      "q": "QWULW"
-    },
-    {
-     "num": "A1780/26",
-     "raw": "A1780/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3733N12648E005\nA)RKSS B)2612011400 C)2612022000\nD)1400-2000\nE)TWY P CLSD BTN ACFT STAND 140 AND 27 DUE TO WIP",
-     "start": "2026-12-01T14:00:00Z",
-     "end": "2026-12-02T20:00:00Z",
-     "fir": "RKRR",
-     "q": "QMXLC"
     },
     {
      "num": "V0491/26",
@@ -108,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 021900Z 05003KT 5000 RA FEW006 BKN040 OVC080 12/12 Q1017 NOSIG",
+   "metar": "METAR RKSI 021930Z 05002KT 4000 BR FEW006 BKN040 OVC080 11/11 Q1017 NOSIG",
    "taf": "TAF RKSI 021700Z 0218/0324 24007KT 6000 -RA FEW010 BKN030 OVC080 TN09/0218Z TX13/0305Z TN01/0321Z BECMG 0220/0222 33008KT NSW BECMG 0300/0302 33015G25KT 9999 SCT040 BECMG 0311/0313 34008KT BECMG 0319/0321 07006KT BECMG 0322/0324 25006KT",
    "notams": [
     {
@@ -215,7 +199,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -279,13 +264,12 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "SPECI RKPK 021917Z 01001KT 0800 R36/P2000 FG FEW002 SCT025 BKN050 13/13 Q1019 RMK CIG050",
+   "metar": "SPECI RKPK 021944Z 08001KT 0200 R36/0400 FG BKN001 BKN050 13/13 Q1018 RMK CIG001",
    "taf": "TAF RKPK 021700Z 0218/0324 09006KT 4800 BR SCT025 BKN050 TN13/0221Z TX20/0306Z BECMG 0223/0224 9999 NSW BECMG 0303/0304 33006G16KT SCT030 BECMG 0305/0306 33008G18KT BECMG 0308/0309 33012KT",
    "notams": [
     {
@@ -608,7 +592,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -669,7 +654,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "SPECI RKJB 021928Z AUTO 09001KT 4900 RA NCD 13/12 Q1018",
+   "metar": "SPECI RKJB 021958Z AUTO 17004KT 2200 RA NCD 14/14 Q1018",
    "taf": "TAF RKJB 021700Z 0218/0324 24006KT 4000 -RA BKN010 BKN035 OVC060 TN12/0218Z TX16/0302Z TN01/0321Z BECMG 0221/0223 29008KT 1600 BR BKN005 BKN025 BECMG 0300/0301 33010KT 4000 BKN010 BKN025 BECMG 0302/0304 34015G25KT CAVOK BECMG 0308/0310 36007KT TEMPO 0320/0322 09005KT 3000 BR SCT010",
    "notams": [
     {
@@ -776,7 +761,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -3955,7 +3941,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-02T19:30:35+00:00",
- "notam_updated": "2026-12-02T19:30:35+00:00",
+ "notam_checked": "2026-12-02T20:00:38+00:00",
+ "notam_updated": "2026-12-02T20:00:38+00:00",
  "notam_source": "FAA NMS (시험)"
 }
