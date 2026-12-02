@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02T17:30:32+00:00",
+ "updated": "2026-12-02T18:00:41+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 021700Z 31004KT 9999 -RA FEW010 BKN025 BKN060 10/04 Q1018 NOSIG",
+   "metar": "SPECI RKSS 021742Z 29002KT 6000 -RA FEW010 BKN025 OVC060 09/08 Q1018 NOSIG",
    "taf": "TAF RKSS 021700Z 0218/0324 24005KT 6000 -RA FEW010 BKN025 OVC070 TN11/0222Z TX14/0306Z TN00/0321Z BECMG 0300/0302 32007KT 9999 NSW SCT040 BECMG 0312/0314 10005KT CAVOK",
    "notams": [
     {
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 021700Z 13004KT 8000 -RA BKN025 OVC080 12/10 Q1018 NOSIG",
+   "metar": "METAR RKSI 021730Z 13004KT 050V180 9999 BKN025 OVC080 12/11 Q1018 NOSIG",
    "taf": "TAF RKSI 021700Z 0218/0324 24007KT 6000 -RA FEW010 BKN030 OVC080 TN09/0218Z TX13/0305Z TN01/0321Z BECMG 0220/0222 33008KT NSW BECMG 0300/0302 33015G25KT 9999 SCT040 BECMG 0311/0313 34008KT BECMG 0319/0321 07006KT BECMG 0322/0324 25006KT",
    "notams": [
     {
@@ -135,8 +135,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -152,7 +151,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -285,7 +285,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 021700Z 10003KT 1600 -RA BR BKN025 BKN050 14/13 Q1021",
+   "metar": "SPECI RKPK 021732Z COR 03005KT 3200 BR SCT025 BKN050 14/13 Q1020 RMK CIG050",
    "taf": "TAF RKPK 021700Z 0218/0324 09006KT 4800 BR SCT025 BKN050 TN13/0221Z TX20/0306Z BECMG 0223/0224 9999 NSW BECMG 0303/0304 33006G16KT SCT030 BECMG 0305/0306 33008G18KT BECMG 0308/0309 33012KT",
    "notams": [
     {
@@ -392,8 +392,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -609,8 +608,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -778,7 +776,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -3954,11 +3953,10 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ],
-   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   }
  },
- "notam_checked": "2026-12-02T17:30:32+00:00",
- "notam_updated": "2026-12-02T17:30:32+00:00",
+ "notam_checked": "2026-12-02T18:00:41+00:00",
+ "notam_updated": "2026-12-02T18:00:41+00:00",
  "notam_source": "FAA NMS (시험)"
 }
