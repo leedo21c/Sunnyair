@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T12:00:40+00:00",
+ "updated": "2026-12-03T12:30:33+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -126,8 +126,7 @@
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": [],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   "notams": []
   },
   "RKNW": {
    "fir": false,
@@ -223,8 +222,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -287,14 +285,6 @@
      "end": "2026-12-31T15:00:00.000Z",
      "fir": "RKRR",
      "q": "QMPLC"
-    },
-    {
-     "num": "A1761/26",
-     "raw": "A1761/26 NOTAMN\nQ)RKRR/QCPAS/I/BO/A/000/999/3511N12856E005\nA)RKPK B)2612030930 C)2612031230\nE)PAR RWY 36L, RWY 36R U/S DUE TO MAINT",
-     "start": "2026-12-03T09:30:00.000Z",
-     "end": "2026-12-03T12:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QCPAS"
     },
     {
      "num": "A1790/26",
@@ -560,7 +550,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -672,8 +663,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -4092,7 +4082,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-03T12:00:40+00:00",
- "notam_updated": "2026-12-03T12:00:40+00:00",
+ "notam_checked": "2026-12-03T12:30:33+00:00",
+ "notam_updated": "2026-12-03T12:30:33+00:00",
  "notam_source": "FAA NMS (시험)"
 }
