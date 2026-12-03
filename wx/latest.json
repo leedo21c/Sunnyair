@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T21:30:30+00:00",
+ "updated": "2026-12-03T22:00:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 032100Z 04004KT 8000 NSC 02/02 Q1023 NOSIG",
+   "metar": "METAR RKSI 032130Z 08005KT 8000 NSC 03/03 Q1023 NOSIG",
    "taf": "TAF RKSI 031700Z 0318/0424 08005KT 6000 NSC TN01/0320Z TX12/0405Z TN07/0420Z BECMG 0321/0322 15005KT 4000 BR BECMG 0323/0401 19006KT 6000 NSW SCT015 BECMG 0402/0404 25007KT 9999 SCT025 BECMG 0415/0417 07006KT 6000 FEW015 BKN030",
    "notams": [
     {
@@ -349,7 +349,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 032100Z 09003KT 1200 R24/P2000 BR NSC M02/M02 Q1025",
+   "metar": "SPECI RKTU 032143Z 01003KT 0100 R24/1200 FG SCT002 M01/M02 Q1024",
    "taf": "TAF AMD RKTU 032000Z 0320/0424 24006KT 0800 FG SCT005 TNM03/0321Z TX15/0406Z FM040000 24006KT 1600 BR BKN010 BECMG 0401/0402 4800 SCT030 BECMG 0402/0403 9999 NSW",
    "notams": [
     {
@@ -632,8 +632,7 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -670,7 +669,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "SPECI RKJB 032128Z 11003KT 1000 0800SE R01/0900D PRFG NSC 01/01 Q1024 NOSIG",
+   "metar": "SPECI RKJB 032150Z 10004KT 3000 BR NSC 02/02 Q1024 NOSIG",
    "taf": "TAF AMD RKJB 032125Z 0321/0424 09005KT 1000 BR NSC TN01/0321Z TX14/0405Z TN07/0412Z BECMG 0322/0323 3000 BECMG 0400/0401 15006KT CAVOK BECMG 0403/0405 33006KT BECMG 0409/0411 11005KT BECMG 0422/0424 14010KT 9999 -RA FEW010 BKN035 OVC060",
    "notams": [
     {
@@ -4148,7 +4147,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-03T21:30:30+00:00",
- "notam_updated": "2026-12-03T21:30:30+00:00",
+ "notam_checked": "2026-12-03T22:00:38+00:00",
+ "notam_updated": "2026-12-03T22:00:38+00:00",
  "notam_source": "FAA NMS (시험)"
 }
