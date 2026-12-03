@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T23:30:29+00:00",
+ "updated": "2026-12-03T00:00:39+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -200,8 +200,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -377,7 +376,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTU": {
    "fir": false,
@@ -641,14 +641,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
    "metar": "SPECI RKJB 022324Z 27004KT 240V300 0800 R01/0275N DZ FG BKN004 OVC020 14/14 Q1019 NOSIG",
-   "taf": "TAF RKJB 022300Z 0300/0406 29006KT 1600 -DZ BKN004 BKN025 TX15/0302Z TN01/0321Z TX14/0406Z BECMG 0301/0302 33010KT 6000 NSW BKN010 BKN025 BECMG 0303/0304 34015G25KT CAVOK BECMG 0308/0310 36007KT BECMG 0317/0319 05005KT 3000 BR SCT010 BECMG 0321/0323 14006KT CAVOK",
+   "taf": "TAF AMD RKJB 022335Z 0300/0406 33007KT 3000 BR BKN010 BKN025 TX15/0302Z TN01/0321Z TX14/0406Z TEMPO 0300/0302 29006KT 0800 DZ FG BKN004 BECMG 0303/0304 34015G25KT CAVOK BECMG 0308/0310 36007KT BECMG 0317/0319 05005KT 3000 BR SCT010 BECMG 0321/0323 14006KT CAVOK",
    "notams": [
     {
      "num": "A1329/26",
@@ -3827,14 +3826,6 @@
      "q": "QKKKK"
     },
     {
-     "num": "Z0622/26",
-     "raw": "Z0622/26 NOTAMN\nQ)RKRR/QXXXX/I/M/AE/000/999/3535N12700E999\nA)RKRR B)2609040000 C)2612022359\nE)RADIO TELEPHONY CALLSIGN OF TWB(TRINITY AIRWAYS, FORMERLY\nTWAY AIR) WILL BE CHANGED AS FOLLOW :\n\nFLIGHTS WITH EOBT(ETD) UNTIL  2359 UTC 03 SEP 2026 : TEEWAY\nFLIGHTS WITH EOBT(ETD) EFFECTIVE 0000 UTC 04 SEP 2026: SONOROUS\n\nALL THE PERSONNEL CONCERNED SHALL BE AWARE OF THIS CHANGE",
-     "start": "2026-09-04T00:00:00Z",
-     "end": "2026-12-02T23:59:00Z",
-     "fir": "RKRR",
-     "q": "QXXXX"
-    },
-    {
      "num": "Z0670/26",
      "raw": "Z0670/26 NOTAMN\nQ)RKRR/QPFCA/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2609091930 C)2612092200\nD)1930-2200\nE)FLOW CTL AS FLW\n1. RTE : Y722/B576 VIA ATOTI\n2. ACFT : ENTERING RKRR\n3. PROC : FL390 NOT AVBL",
      "start": "2026-09-09T19:30:00.000Z",
@@ -3925,7 +3916,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-02T23:30:29+00:00",
- "notam_updated": "2026-12-02T23:30:29+00:00",
+ "notam_checked": "2026-12-03T00:00:39+00:00",
+ "notam_updated": "2026-12-03T00:00:39+00:00",
  "notam_source": "FAA NMS (시험)"
 }
