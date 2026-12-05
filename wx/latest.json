@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T16:30:30+00:00",
+ "updated": "2026-12-05T17:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 051600Z 05015KT 4000 -RA BKN004 BKN020 OVC120 08/08 Q1008 NOSIG",
+   "metar": "METAR RKSI 051630Z 04017G27KT 5000 -RA BKN005 BKN020 OVC120 08/08 Q1008 NOSIG",
    "taf": "TAF RKSI 051100Z 0512/0618 06010KT 6000 FEW008 BKN025 OVC060 TN08/0520Z TX15/0605Z TEMPO 0512/0513 -RA BECMG 0514/0516 -RA BECMG 0517/0519 NSW BECMG 0610/0612 -RA",
    "notams": [
     {
@@ -111,7 +111,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -167,8 +168,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -229,7 +229,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 051600Z 24012KT 4000 TSRA BR BKN010 FEW018CB OVC025 21/19 Q1007",
+   "metar": "SPECI RKPK 051631Z 24006KT 8000 SCT015 BKN025 20/18 Q1007 RMK CIG025 TS E31 MOVD NE",
    "taf": "TAF AMD RKPK 051430Z 0514/0618 22008G18KT 3200 -RA BR BKN015 OVC025 TN14/0521Z TX17/0606Z FM051440 22008G18KT 3200 TSRA BR BKN005 FEW015CB OVC025 FM051700 22008G18KT 3200 -RA BR BKN015 OVC025 BECMG 0517/0518 22012KT BECMG 0600/0601 21012KT 4800 BECMG 0602/0603 06012KT BECMG 0606/0607 3200 BKN010 OVC025",
    "notams": [
     {
@@ -517,7 +517,7 @@
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 051600Z 27001KT 2400 TSRA BR FEW000 BKN005 FEW015CB OVC020 10/09 Q1009",
+   "metar": "SPECI RKTN 051650Z 05001KT 4000 -RA BR BKN005 BKN030 OVC100 09/09 Q1009 RMK CIG005 TS MOVD E",
    "taf": "TAF AMD RKTN 051545Z 0515/0618 12006KT 1600 +TSRA BR BKN005 FEW015CB OVC020 TN09/0521Z TX13/0606Z FM051700 12006KT 3200 -RA BR BKN005 OVC020 BECMG 0518/0519 4800 BR BKN005 BKN020 BECMG 0603/0604 3200 -RA BR BKN005 OVC020",
    "notams": [
     {
@@ -653,7 +653,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 051600Z AUTO 34013KT 5000 -DZ ///014/// 08/07 Q1012",
+   "metar": "SPECI RKNY 051647Z AUTO 35013KT 3000 -DZ ///014/// 08/08 Q1012",
    "taf": "TAF RKNY 051100Z 0512/0618 34008KT 2000 RA SCT005 BKN020 OVC050 TN06/0520Z TX11/0605Z BECMG 0522/0524 4000 -RA BECMG 0603/0605 05010KT",
    "notams": [
     {
@@ -704,13 +704,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 051600Z AUTO 21005KT 180V240 3000 BR ///005/// 17/16 Q1008",
+   "metar": "SPECI RKJB 051652Z AUTO 26004KT 230V310 1400 R01/1400N BR ///003/// 16/15 Q1009",
    "taf": "TAF AMD RKJB 051150Z 0512/0618 23015G25KT 4000 TSRA BKN005CB BKN020 OVC060 TN15/0521Z TX18/0605Z BECMG 0515/0516 -RA BKN005 BKN020 OVC060 BECMG 0521/0523 26005KT 0900 DZ OVC001 BECMG 0600/0602 18006KT 3100 RA BKN005 BKN020 OVC060 BECMG 0607/0609 12010KT BECMG 0611/0613 1400 -RA",
    "notams": [
     {
@@ -3836,7 +3835,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-05T16:30:30+00:00",
- "notam_updated": "2026-12-05T16:30:30+00:00",
+ "notam_checked": "2026-12-05T17:00:37+00:00",
+ "notam_updated": "2026-12-05T17:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
