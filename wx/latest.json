@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-05T03:30:29+00:00",
+ "updated": "2026-12-05T04:00:35+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
    "metar": "SPECI RKSS 050317Z 10010KT 4000 RA BKN035 OVC070 08/08 Q1014 NOSIG",
-   "taf": "TAF AMD RKSS 050035Z 0501/0606 11008KT 9999 BKN035 TX11/0506Z TN09/0521Z TX14/0606Z TEMPO 0501/0502 -RA BECMG 0503/0505 6000 -RA FEW010 BKN025 OVC070 TEMPO 0506/0510 10015G25KT 2800 RA SCT008CB BKN020 OVC060 BECMG 0517/0519 01008KT NSW",
+   "taf": "TAF AMD RKSS 050340Z 0504/0606 10008KT 4000 RA FEW010 BKN025 OVC070 TX11/0506Z TN09/0521Z TX14/0606Z TEMPO 0507/0512 10015G25KT 2800 TSRA SCT008CB BKN020 OVC060 BECMG 0517/0519 01008KT NSW",
    "notams": [
     {
      "num": "A1353/26",
@@ -84,8 +84,8 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 050300Z 07005KT 030V120 3000 RA BKN035 OVC080 07/07 Q1014 NOSIG",
-   "taf": "TAF AMD RKSI 050118Z 0501/0606 10008KT 6000 -RA FEW010 BKN025 OVC060 TX11/0505Z TN09/0520Z TX14/0605Z BECMG 0502/0504 09015G25KT 3500 TEMPO 0505/0509 2000 RA SCT005 BKN015 OVC050 BECMG 0510/0512 05010KT BECMG 0516/0518 04015G25KT 6000 NSW",
+   "metar": "METAR RKSI 050330Z 06008KT 2500 RA BKN030 OVC070 07/07 Q1013 NOSIG",
+   "taf": "TAF COR RKSI 050338Z 0504/0606 09115G25KT 3500 RA FEW010 BKN025 OVC060 TX11/0505Z TN09/0520Z TX14/0605Z TEMPO 0504/0507 2000 TSRA SCT008CB BKN025 OVC050 BECMG 0510/0512 05010KT BECMG 0516/0518 04015G25KT 6000 NSW",
    "notams": [
     {
      "num": "A1592/26",
@@ -111,8 +111,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -584,7 +583,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -672,7 +672,8 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -808,8 +809,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -1310,14 +1310,6 @@
      "raw": "D3723/26 NOTAMN\nQ)RKRR/QRRCA/IV/BO/W/000/003/3439N12826E004\nA)RKRR B)2612010000 C)2612050900\nD)0000-0900\nE)RESTRICTED AREA RK R144 ACT\nF)SFC G)300FT AMSL",
      "start": "2026-12-01T00:00:00Z",
      "end": "2026-12-05T09:00:00Z",
-     "fir": "RKRR",
-     "q": "QRRCA"
-    },
-    {
-     "num": "D3724/26",
-     "raw": "D3724/26 NOTAMN\nQ)RKRR/QRRCA/IV/BO/W/000/003/3430N12805E006\nA)RKRR B)2612020030 C)2612050400\nD)02 0030-0300, 05 0000-0400\nE)RESTRICTED AREA RK R145 ACT\nF)SFC G)300FT AMSL",
-     "start": "2026-12-02T00:30:00.000Z",
-     "end": "2026-12-05T04:00:00.000Z",
      "fir": "RKRR",
      "q": "QRRCA"
     },
@@ -3876,7 +3868,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-05T03:30:29+00:00",
- "notam_updated": "2026-12-05T03:30:29+00:00",
+ "notam_checked": "2026-12-05T04:00:35+00:00",
+ "notam_updated": "2026-12-05T04:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
