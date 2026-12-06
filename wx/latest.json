@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:30:28+00:00",
+ "updated": "2026-12-06T08:00:34+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -76,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 060700Z 04007KT 9999 BKN030 12/09 Q1013 NOSIG",
+   "metar": "METAR RKSI 060730Z 04007KT 9999 BKN035 12/09 Q1013 NOSIG",
    "taf": "TAF RKSI 060500Z 0606/0712 06010KT 9999 FEW010 BKN020 TN10/0622Z TN12/0705Z TEMPO 0610/0615 4000 -RA BKN008 BKN020 OVC060 BECMG 0616/0618 4000 -RA BKN008 BKN020 OVC060 TEMPO 0622/0703 07018G35KT BECMG 0704/0706 04015G25KT BECMG 0710/0712 6000 NSW",
    "notams": [
     {
@@ -222,7 +222,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 060700Z 04007KT 9999 BKN020 OVC030 15/12 Q1015",
+   "metar": "SPECI RKPK 060736Z 04007KT 9999 -RA BKN020 OVC030 15/12 Q1014 RMK CIG020",
    "taf": "TAF AMD RKPK 060610Z 0606/0712 06006KT 9999 BKN020 OVC030 TN15/0621Z TX17/0706Z BECMG 0703/0704 06012KT 4800 -RA BR BKN010 OVC025",
    "notams": [
     {
@@ -646,7 +646,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 060700Z 35008KT 2000 -RA BR SCT004 OVC020 08/08 Q1019 NOSIG",
+   "metar": "SPECI RKNY 060730Z 35007KT 1500 RA BR BKN003 OVC020 08/08 Q1019 NOSIG",
    "taf": "TAF RKNY 060500Z 0606/0712 35010KT 6000 -RA FEW010 BKN025 OVC060 TN09/0620Z TX11/0705Z TEMPO 0606/0607 4000 BECMG 0608/0610 04015G25KT 3500 RA BKN005 OVC020 BECMG 0622/0624 04008KT 6000 -RA FEW008 BKN025 OVC060 BECMG 0702/0704 01008KT 3500 RA BKN005 OVC020",
    "notams": [
     {
@@ -697,7 +697,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJB": {
    "fir": false,
@@ -801,8 +802,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -1585,14 +1585,6 @@
      "end": "2026-12-12T09:00:00Z",
      "fir": "RKRR",
      "q": "QRACA"
-    },
-    {
-     "num": "D3778/26",
-     "raw": "D3778/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/066/3437N12712E002\nA)RKRR B)2612050000 C)2612060800\nD)0000-0800\nE)TEMPO DANGER AREA ACT AS FLW\nA CIRCLE RADIUS 1NM CENTERED ON 343640N1271221E\n\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)6600FT AGL",
-     "start": "2026-12-05T00:00:00Z",
-     "end": "2026-12-06T08:00:00Z",
-     "fir": "RKRR",
-     "q": "QRDCA"
     },
     {
      "num": "D3779/26",
@@ -3731,25 +3723,25 @@
      "q": "QARCS"
     },
     {
-     "num": "Z0920/26",
-     "raw": "Z0920/26 NOTAMN\nQ)RKRR/QCEAS/I/BO/E/000/999/3321N12628E250\nA)RKRR B)2612060600 C)2612071500EST\nE)RSR HALLA PSR PART U/S DUE TO LIGHTNING DAMAGE",
-     "start": "2026-12-06T06:00:00.000Z",
-     "end": "2026-12-07T15:00:00.000Z",
+     "num": "Z0922/26",
+     "raw": "Z0922/26 NOTAMC Z0920/26\nQ)RKRR/QCEAK/I/BO/E/000/999/3321N12628E250\nA)RKRR B)2612060742\nE)RSR HALLA PSR PART RESUMED NML OPS",
+     "start": "2026-12-06T07:42:00.000Z",
+     "end": "2026-12-09T07:42:00.000Z",
      "fir": "RKRR",
-     "q": "QCEAS"
+     "q": "QCEAK"
     },
     {
-     "num": "Z0921/26",
-     "raw": "Z0921/26 NOTAMN\nQ)RKRR/QCEAS/I/BO/E/000/999/3321N12628E250\nA)RKRR B)2612060653 C)2612071500EST\nE)RSR HALLA U/S DUE TO MAINT",
-     "start": "2026-12-06T06:53:00.000Z",
-     "end": "2026-12-07T15:00:00.000Z",
+     "num": "Z0923/26",
+     "raw": "Z0923/26 NOTAMC Z0921/26\nQ)RKRR/QCEAK/I/BO/E/000/999/3321N12628E250\nA)RKRR B)2612060742\nE)RSR HALLA RESUMED NML OPS",
+     "start": "2026-12-06T07:42:00.000Z",
+     "end": "2026-12-09T07:42:00.000Z",
      "fir": "RKRR",
-     "q": "QCEAS"
+     "q": "QCEAK"
     }
    ]
   }
  },
- "notam_checked": "2026-12-06T07:30:28+00:00",
- "notam_updated": "2026-12-06T07:30:28+00:00",
+ "notam_checked": "2026-12-06T08:00:34+00:00",
+ "notam_updated": "2026-12-06T08:00:34+00:00",
  "notam_source": "FAA NMS (시험)"
 }
