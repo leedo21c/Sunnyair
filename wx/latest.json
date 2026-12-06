@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T20:30:31+00:00",
+ "updated": "2026-12-06T21:00:34+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -76,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 062000Z 07009KT 040V100 7000 -RA FEW015 BKN020 OVC060 11/10 Q1015 NOSIG",
+   "metar": "METAR RKSI 062030Z 07008KT 040V100 9000 BKN025 OVC060 11/10 Q1015 NOSIG",
    "taf": "TAF RKSI 061700Z 0618/0724 09010KT 9999 BKN025 OVC070 TN11/0622Z TX13/0705Z TN07/0721Z TEMPO 0619/0701 6000 -RA BECMG 0702/0704 6000 -RA SCT008 BKN020 OVC060 TEMPO 0706/0712 05010KT 3500 RA BECMG 0713/0715 05010KT NSW FEW010 BKN030 BECMG 0717/0719 02010KT -RA SCT008 BKN020 OVC060",
    "notams": [
     {
@@ -119,7 +119,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -159,8 +160,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -360,8 +360,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -553,7 +552,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -633,13 +633,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 062000Z AUTO 08009KT 020V130 1200 R33/1200N RA ///002/// 09/09 Q1021",
+   "metar": "SPECI RKNY 062045Z AUTO 09007KT 1100 R33/1100N RA ///002/// 09/09 Q1021",
    "taf": "TAF RKNY 061700Z 0618/0724 12010KT 0800 RA BKN002 OVC020 TN09/0620Z TX11/0705Z TN08/0721Z BECMG 0621/0623 09008KT 2000 BKN005 OVC020 BECMG 0705/0707 34010KT 3500 -RA BKN008 OVC025 BECMG 0709/0711 6000 SCT010 OVC025 BECMG 0722/0724 3000 RA BKN008 OVC025",
    "notams": [
     {
@@ -3571,14 +3570,6 @@
      "q": "QPFXX"
     },
     {
-     "num": "Z0919/26",
-     "raw": "Z0919/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612052100 C)2612062100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, NEW\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12052100   12062100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   12052100   12062100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12052100   12060300    FL150          FL600\n                12060700   12062100\n\n4 KARBU-LANAT   12052230   12060800    FL150          FL600\n                12061030   12061930",
-     "start": "2026-12-05T21:00:00Z",
-     "end": "2026-12-06T21:00:00Z",
-     "fir": "RKRR",
-     "q": "QARCS"
-    },
-    {
      "num": "Z0922/26",
      "raw": "Z0922/26 NOTAMC Z0920/26\nQ)RKRR/QCEAK/I/BO/E/000/999/3321N12628E250\nA)RKRR B)2612060742\nE)RSR HALLA PSR PART RESUMED NML OPS",
      "start": "2026-12-06T07:42:00.000Z",
@@ -3605,7 +3596,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-06T20:30:31+00:00",
- "notam_updated": "2026-12-06T20:30:31+00:00",
+ "notam_checked": "2026-12-06T21:00:34+00:00",
+ "notam_updated": "2026-12-06T21:00:34+00:00",
  "notam_source": "FAA NMS (시험)"
 }
