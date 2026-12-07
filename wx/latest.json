@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T03:30:32+00:00",
+ "updated": "2026-12-07T04:00:35+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 070300Z 05008KT 7000 -RA FEW015 BKN035 OVC070 11/10 Q1012 NOSIG",
+   "metar": "METAR RKSI 070330Z 05010KT 030V090 9999 -RA FEW015 BKN035 OVC070 10/10 Q1012 NOSIG",
    "taf": "TAF RKSI 062300Z 0700/0806 08010KT 6000 -RA FEW008 BKN020 OVC060 TX13/0705Z TN07/0721Z TX09/0805Z TEMPO 0706/0712 05010KT 3500 RA BECMG 0713/0715 05010KT NSW FEW010 BKN030 BECMG 0717/0719 02010KT -RA FEW008 BKN020 OVC060 BECMG 0804/0806 9999 NSW BKN035",
    "notams": [
     {
@@ -135,8 +135,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -376,7 +375,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTU": {
    "fir": false,
@@ -512,8 +512,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -647,7 +646,7 @@
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
    "metar": "METAR RKNY 070300Z 10005KT 070V130 0800 0200SE R33/0175N -RA FG OVC002 10/10 Q1017 NOSIG",
-   "taf": "TAF RKNY 062300Z 0700/0806 09008KT 2000 RA BKN005 OVC020 TX11/0705Z TN08/0721Z TX10/0804Z TEMPO 0700/0704 0800 BKN002 OVC020 BECMG 0705/0707 34010KT 3500 -RA BKN008 OVC025 BECMG 0709/0711 6000 SCT010 OVC025 BECMG 0723/0801 01010KT 3500 RA BKN008 OVC025 TEMPO 0802/0806 04010KT 1500 BKN004 OVC020",
+   "taf": "TAF AMD RKNY 070355Z 0704/0806 09008KT 0800 -RA FG BKN002 OVC020 TX11/0705Z TN08/0721Z TX10/0804Z BECMG 0711/0713 2000 -RA BR BKN005 OVC020 BECMG 0723/0801 01010KT 3500 BKN008 OVC025 TEMPO 0802/0806 04010KT 1500 BKN002 OVC020",
    "notams": [
     {
      "num": "A1604/26",
@@ -697,12 +696,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 070300Z 13009KT 8000 -RA FEW015 BKN035 OVC080 16/14 Q1010 NOSIG",
+   "metar": "SPECI RKJB 070331Z 11010KT 6000 RA FEW015 BKN035 OVC080 16/14 Q1009 NOSIG",
    "taf": "TAF RKJB 062300Z 0700/0806 12007KT 9999 SCT045 OVC080 TX18/0704Z TN11/0723Z TX13/0804Z BECMG 0701/0702 6000 -RA FEW010 BKN035 OVC080 TEMPO 0702/0709 3100 RA BECMG 0711/0713 33007KT 2000 BR BKN005 BKN020 OVC060 BECMG 0722/0724 6000 NSW BKN010 BKN020 OVC070 BECMG 0802/0804 34015G25KT 9999 SCT010 BKN025",
    "notams": [
     {
@@ -3552,11 +3552,27 @@
      "end": "2026-12-14T01:00:00.000Z",
      "fir": "RKRR",
      "q": "QGWAU"
+    },
+    {
+     "num": "Z0926/26",
+     "raw": "Z0926/26 NOTAMN\nQ)RKRR/QPFCA/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612070530 C)2612070830\nE)FLOW CTL AS FLW\n1. RTE : G585/Y685 VIA SAPRA\n2. ACFT : LANDING RKSI\n3. PROC :\n- BTN DEP FM JAPAN : 30NM SEPARATION REGARDLESS OF ALT AT SAPRA\n- BTN OVERFLIGHT JAPAN : 10NM SEPARATION REGARDLESS OF ALT AT SAPRA\nRMK : INBOUND VIA KALEK NOT AVBL",
+     "start": "2026-12-07T05:30:00Z",
+     "end": "2026-12-07T08:30:00Z",
+     "fir": "RKRR",
+     "q": "QPFCA"
+    },
+    {
+     "num": "Z0927/26",
+     "raw": "Z0927/26 NOTAMN\nQ)RKRR/QPFCA/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612070530 C)2612070830\nE)FLOW CTL AS FLW\n1. RTE : G339 VIA INVOK\n2. ACFT : LANDING RKSI\n3. PROC :\n- BTN DEP FM JAPAN : 30NM SEPARATION REGARDLESS OF ALT AT INVOK\n- BTN OVERFLIGHT JAPAN : 10NM SEPARATION REGARDLESS OF ALT AT INVOK\nRMK : INBOUND VIA KALEK NOT AVBL",
+     "start": "2026-12-07T05:30:00.000Z",
+     "end": "2026-12-07T08:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QPFCA"
     }
    ]
   }
  },
- "notam_checked": "2026-12-07T03:30:32+00:00",
- "notam_updated": "2026-12-07T03:30:32+00:00",
+ "notam_checked": "2026-12-07T04:00:35+00:00",
+ "notam_updated": "2026-12-07T04:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
