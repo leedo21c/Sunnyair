@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T00:30:30+00:00",
+ "updated": "2026-12-07T01:00:34+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -76,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 070000Z 06009KT 030V100 9999 -RA FEW019 BKN035 OVC070 11/10 Q1015 NOSIG",
+   "metar": "METAR RKSI 070030Z 07009KT 040V100 9999 -RA FEW019 BKN035 OVC070 11/10 Q1014 NOSIG",
    "taf": "TAF RKSI 062300Z 0700/0806 08010KT 6000 -RA FEW008 BKN020 OVC060 TX13/0705Z TN07/0721Z TX09/0805Z TEMPO 0706/0712 05010KT 3500 RA BECMG 0713/0715 05010KT NSW FEW010 BKN030 BECMG 0717/0719 02010KT -RA FEW008 BKN020 OVC060 BECMG 0804/0806 9999 NSW BKN035",
    "notams": [
     {
@@ -103,8 +103,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -120,7 +119,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -165,7 +165,7 @@
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "SPECI RKPC 070014Z 09020KT 4000 RA BR VCTS FEW015CB BKN040 OVC090 19/18 Q1011 WS R07 R25 TEMPO TSRA RMK CB SW APCH STN",
+   "metar": "SPECI RKPC 070042Z 08017KT 1400 R07/1700D R25/P2000N +RA BR SCT016CB BKN040 OVC070 19/18 Q1012 WS R07 R25 TEMPO +TSRA RMK CB NW MOV OVHD",
    "taf": "TAF AMD RKPC 070020Z 0700/0806 08016G26KT 3500 -TSRA FEW015CB BKN035 BKN080 TX22/0706Z TN15/0723Z TX16/0801Z BECMG 0702/0704 24015G25KT 6000 -RA TEMPO 0708/0712 25020G35KT NSW BECMG 0712/0714 28015G25KT NSW BECMG 0717/0719 31013KT 9999",
    "notams": [
     {
@@ -496,8 +496,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -681,8 +680,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -3589,7 +3587,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-07T00:30:30+00:00",
- "notam_updated": "2026-12-07T00:30:30+00:00",
+ "notam_checked": "2026-12-07T01:00:34+00:00",
+ "notam_updated": "2026-12-07T01:00:34+00:00",
  "notam_source": "FAA NMS (시험)"
 }
