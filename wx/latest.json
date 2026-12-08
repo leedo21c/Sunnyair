@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T01:30:29+00:00",
+ "updated": "2026-12-08T02:00:35+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 080100Z 02010KT 8000 -RA SCT006 BKN025 OVC070 06/06 Q1016 NOSIG",
+   "metar": "METAR RKSI 080130Z 02011KT 8000 -RA SCT006 BKN025 OVC070 06/06 Q1016 NOSIG",
    "taf": "TAF RKSI 072300Z 0800/0906 03010KT 6000 -RA SCT010 BKN025 OVC070 TX09/0805Z TN06/0821Z TX07/0905Z TEMPO 0800/0804 4000 BECMG 0805/0807 NSW BKN035 OVC100 BECMG 0816/0818 06008KT 4000 BR BECMG 0820/0822 6000 NSW BECMG 0823/0901 4000 -RA SCT010 BKN025 OVC070",
    "notams": [
     {
@@ -119,24 +119,14 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": [
-    {
-     "num": "C2232/26",
-     "raw": "C2232/26 NOTAMN\nQ)RKRR/QCTAS/I/BO/AE/000/999/3745N12857E060\nA)RKNN B)2612072300 C)2612080200\nE)TAR U/S DUE TO MAINT",
-     "start": "2026-12-07T23:00:00.000Z",
-     "end": "2026-12-08T02:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QCTAS"
-    }
-   ]
+   "notams": []
   },
   "RKNW": {
    "fir": false,
@@ -176,8 +166,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -384,7 +373,7 @@
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
    "metar": "SPECI RKTU 080106Z 31003KT 2400 -RA BR BKN005 OVC010 09/08 Q1015 RMK CIG005",
-   "taf": "TAF AMD RKTU 072310Z 0723/0824 03006KT 4800 -RA BR FEW003 BKN005 BKN010 TX11/0806Z TN06/0821Z",
+   "taf": "TAF AMD RKTU 080120Z 0801/0906 03006KT 1600 -RA BR BKN005 OVC010 TX11/0806Z TN06/0821Z BECMG 0807/0808 4800 BKN020 OVC060",
    "notams": [
     {
      "num": "A1279/26",
@@ -570,8 +559,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -681,7 +669,7 @@
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
    "metar": "METAR RKNY 080100Z 34014KT 9000 -RA SCT010 BKN020 OVC070 06/05 Q1017 NOSIG",
-   "taf": "TAF RKNY 072300Z 0800/0906 35012KT 4000 -RA SCT010 BKN025 OVC070 TX09/0804Z TN04/0821Z TX05/0905Z TEMPO 0800/0804 35017G35KT BECMG 0805/0807 02007KT 2000 BKN005 OVC025 BECMG 0815/0817 05007KT 4000 BECMG 0822/0824 2500",
+   "taf": "TAF AMD RKNY 080135Z 0802/0906 35012KT 6000 -RA SCT010 BKN025 OVC070 TX09/0804Z TN04/0821Z TX05/0905Z BECMG 0803/0804 4000 BECMG 0805/0807 02007KT 2000 BKN005 OVC025 BECMG 0815/0817 05007KT 4000 BECMG 0822/0824 2500",
    "notams": [
     {
      "num": "A1604/26",
@@ -707,7 +695,8 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -1618,6 +1607,14 @@
      "end": "2026-12-09T07:30:00Z",
      "fir": "RKRR",
      "q": "QRPCA"
+    },
+    {
+     "num": "D3792/26",
+     "raw": "D3792/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/010/3634N12833E003\nA)RKRR B)2612130100 C)2612131300\nE)TEMPO DANGER AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n363456N1283328E-363449N1283416E-363435N1283426E-363405N1283426E-36335\n0N1283415E-363349N1283313E-363320N1283247E-363326N1283128E-363354N128\n3124E-363410N1283129E-363444N1283256E-363456N1283328E\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)990FT AGL",
+     "start": "2026-12-13T01:00:00.000Z",
+     "end": "2026-12-13T13:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRDCA"
     },
     {
      "num": "E4076/26",
@@ -3742,7 +3739,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-08T01:30:29+00:00",
- "notam_updated": "2026-12-08T01:30:29+00:00",
+ "notam_checked": "2026-12-08T02:00:35+00:00",
+ "notam_updated": "2026-12-08T02:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
