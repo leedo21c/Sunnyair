@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T04:30:30+00:00",
+ "updated": "2026-12-09T05:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 090400Z 08008KT 040V100 9999 SCT025 OVC035 08/03 Q1022 NOSIG",
+   "metar": "METAR RKSI 090430Z 07009KT 040V110 9999 BKN035 08/03 Q1022 NOSIG",
    "taf": "TAF RKSI 082300Z 0900/1006 08010KT 9999 BKN035 TX07/0905Z TN04/0921Z TX07/1005Z TEMPO 0900/0903 05010KT 6000 -RA FEW010 BKN025 OVC070 BECMG 0909/0911 6000 -RA FEW010 BKN025 OVC070 TEMPO 0919/0924 4000 BECMG 1003/1005 05008KT NSW",
    "notams": [
     {
@@ -215,7 +215,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -623,7 +624,8 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -759,8 +761,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -3915,7 +3916,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-09T04:30:30+00:00",
- "notam_updated": "2026-12-09T04:30:30+00:00",
+ "notam_checked": "2026-12-09T05:00:37+00:00",
+ "notam_updated": "2026-12-09T05:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
