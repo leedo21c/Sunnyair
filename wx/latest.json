@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T08:30:31+00:00",
+ "updated": "2026-12-09T09:00:41+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 090800Z 08008KT 050V120 9999 -RA SCT025 OVC040 08/03 Q1022 NOSIG",
+   "metar": "METAR RKSI 090830Z 09009KT 060V120 9999 -RA SCT025 OVC040 08/03 Q1023 NOSIG",
    "taf": "TAF RKSI 090500Z 0906/1012 08010KT 9999 BKN035 TN04/0921Z TX07/1005Z BECMG 0909/0911 6000 -RA FEW010 BKN025 OVC070 TEMPO 0919/0924 4000 BECMG 1003/1005 02008KT NSW BECMG 1010/1012 SCT030",
    "notams": [
     {
@@ -94,14 +94,6 @@
      "end": "2026-12-23T15:00:00.000Z",
      "fir": "RKRR",
      "q": "QFAXX"
-    },
-    {
-     "num": "A1677/26",
-     "raw": "A1677/26 NOTAMN\nQ)RKRR/QFAHX/IV/NBO/A/000/999/3728N12626E005\nA)RKSI B)2611130900 C)2612090900\nE)SEASONAL BIRDS CONCENTRATION IN VICINITY OF AD\n- TYPE OF BIRDS : GEESE AND CRANES\n- MAX WEIGHT : 4000 GRAMS\n- FLOCK SIZE : 50 TO 500 BIRDS",
-     "start": "2026-11-13T09:00:00Z",
-     "end": "2026-12-09T09:00:00Z",
-     "fir": "RKRR",
-     "q": "QFAHX"
     },
     {
      "num": "A1819/26",
@@ -126,7 +118,8 @@
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -158,13 +151,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 090800Z 36004KT 4000 -RA BR SCT005 BKN025 12/10 Q1020 NOSIG",
+   "metar": "SPECI RKPC 090846Z 35009KT 4000 RA BR SCT005 BKN025 12/10 Q1020 NOSIG",
    "taf": "TAF RKPC 090500Z 0906/1012 34006KT 9999 SCT010 BKN030 OVC070 TN11/0921Z TX13/1005Z TEMPO 0906/0910 6000 -RA BECMG 0910/0912 04010KT 6000 -RA BECMG 0922/0924 33009KT BECMG 1007/1009 9999 NSW BKN030",
    "notams": [
     {
@@ -2826,14 +2818,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5370/26",
-     "raw": "E5370/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/080/3613N12923E004\nA)RKRR B)2612072300 C)2612090900\nD)2300-0900\nE)TEMPO RESTRICTED AREA ACT AS FLW\nA CIRCLE RADIUS 3NM CENTERED ON 361321N1292237E\nF)SFC G)8000FT AMSL",
-     "start": "2026-12-07T23:00:00Z",
-     "end": "2026-12-09T09:00:00Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E5375/26",
      "raw": "E5375/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/100/3536N12956E017\nA)RKRR B)2612122300 C)2612130800\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n354700N1294005E-354300N1301212E-353736N1301212E-352756N1295148E-35280\n0N1294005E-354700N1294005E\nF)SFC G)FL100",
      "start": "2026-12-12T23:00:00.000Z",
@@ -3972,7 +3956,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-09T08:30:31+00:00",
- "notam_updated": "2026-12-09T08:30:31+00:00",
+ "notam_checked": "2026-12-09T09:00:41+00:00",
+ "notam_updated": "2026-12-09T09:00:41+00:00",
  "notam_source": "FAA NMS (시험)"
 }
