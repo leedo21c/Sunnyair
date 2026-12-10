@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T22:30:29+00:00",
+ "updated": "2026-12-10T23:00:36+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -100,7 +100,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 102200Z 03005KT 9999 BKN030 05/05 Q1025 NOSIG",
+   "metar": "METAR RKSI 102230Z 33008KT 9999 SCT010 BKN035 05/04 Q1026 NOSIG",
    "taf": "TAF RKSI 101700Z 1018/1124 07006KT 9999 SCT010 BKN035 TN03/1019Z TX06/1105Z TNM01/1121Z BECMG 1022/1024 34007KT SCT035",
    "notams": [
     {
@@ -135,8 +135,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -373,7 +372,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 102200Z 23003KT 6000 FEW020 BKN035 05/04 Q1025",
+   "metar": "SPECI RKTU 102233Z 22002KT 4800 BR FEW020 BKN035 05/04 Q1025 RMK CIG035 RWY CHG TO 24 AT 0733",
    "taf": "TAF AMD RKTU 101923Z 1019/1124 27006KT 8000 SCT015 BKN030 TN03/1021Z TX07/1106Z",
    "notams": [
     {
@@ -480,7 +479,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -712,8 +712,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -4100,7 +4099,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-10T22:30:29+00:00",
- "notam_updated": "2026-12-10T22:30:29+00:00",
+ "notam_checked": "2026-12-10T23:00:36+00:00",
+ "notam_updated": "2026-12-10T23:00:36+00:00",
  "notam_source": "FAA NMS (시험)"
 }
