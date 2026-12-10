@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T08:30:34+00:00",
+ "updated": "2026-12-10T09:00:41+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -64,6 +64,14 @@
      "q": "QWULW"
     },
     {
+     "num": "A1832/26",
+     "raw": "A1832/26 NOTAMN\nQ)RKRR/QMPLC/IV/BO/A/000/999/3733N12648E005\nA)RKSS B)2612150000 C)2612311459\nE)ACFT STAND NR 17 CLSD DUE TO CONST",
+     "start": "2026-12-15T00:00:00.000Z",
+     "end": "2026-12-31T14:59:00.000Z",
+     "fir": "RKRR",
+     "q": "QMPLC"
+    },
+    {
      "num": "V0491/26",
      "raw": "V0491/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3733N12647E005\nA) RKSS\nB) 2610291736\nC) 2702171600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED ILS OR LOC RWY 32L.",
      "start": "2026-10-29T17:36:00Z",
@@ -92,7 +100,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 100800Z 06009KT 9999 BKN007 BKN030 05/05 Q1019 NOSIG",
+   "metar": "METAR RKSI 100830Z 05009KT 9999 BKN007 BKN030 05/05 Q1019 NOSIG",
    "taf": "TAF RKSI 100500Z 1006/1112 08010KT 6000 FEW010 BKN040 OVC080 TN03/1021Z TX06/1105Z TEMPO 1011/1016 35008KT -RA FEW010 BKN025 OVC070 BECMG 1016/1018 34008KT BECMG 1100/1102 SCT030",
    "notams": [
     {
@@ -118,16 +126,24 @@
      "end": "2027-01-06T16:00:00Z",
      "fir": "RKRR",
      "q": "QFATT"
+    },
+    {
+     "num": "Z0937/26",
+     "raw": "Z0937/26 NOTAMN\nQ)RKRR/QFATT/IV/BO/A/000/999/3728N12626E005\nA)RKSI B)2701201600 C)2702031600\nE)TRIGGER NOTAM - PERM AIRAC AIP AMDT 13/26 WEF 1600 UTC 20 JAN 2027\n- INFORMATION OF RK P73A AND RK P73B",
+     "start": "2027-01-20T16:00:00.000Z",
+     "end": "2027-02-03T16:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -151,8 +167,7 @@
      "fir": "RKRR",
      "q": "QPHCH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -224,7 +239,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -1689,14 +1705,6 @@
      "q": "QRDCA"
     },
     {
-     "num": "D3824/26",
-     "raw": "D3824/26 NOTAMR D3819/26\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3638N12719E014\nA)RKRR B)2612100715 C)2612100935\nD)0715-0750 0855-0935\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 363747N1271858E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 10NM\n3. RMK :\n - EXC CIV ACFT USING AWY, EMERG MISSION ACFT\n - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n   ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n   OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
-     "start": "2026-12-10T07:15:00.000Z",
-     "end": "2026-12-10T09:35:00.000Z",
-     "fir": "RKRR",
-     "q": "QRPCA"
-    },
-    {
      "num": "D3825/26",
      "raw": "D3825/26 NOTAMR D3820/26\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3638N12727E014\nA)RKRR B)2612100717 C)2612100935\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 363740N1272700E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 10NM\n3. RMK :\n - EXC CIV ACFT USING AWY, EMERG MISSION ACFT\n - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n   ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n   OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
      "start": "2026-12-10T07:17:00.000Z",
@@ -1711,6 +1719,14 @@
      "end": "2026-12-20T02:00:00.000Z",
      "fir": "RKRR",
      "q": "QRDCA"
+    },
+    {
+     "num": "D3827/26",
+     "raw": "D3827/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3727N12707E016\nA)RKRR B)2612130425 C)2612130540\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 5NM CENTERED ON 372645N1270652E(RKSM)\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 10NM\n3. RMK :\n  - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n  - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n  - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n    ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n    OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
+     "start": "2026-12-13T04:25:00.000Z",
+     "end": "2026-12-13T05:40:00.000Z",
+     "fir": "RKRR",
+     "q": "QRPCA"
     },
     {
      "num": "E4076/26",
@@ -3919,11 +3935,19 @@
      "end": "2027-02-03T16:00:00.000Z",
      "fir": "RKRR",
      "q": "QAFTT"
+    },
+    {
+     "num": "Z0941/26",
+     "raw": "Z0941/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612111300 C)2612112100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, NEW\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12111300   12112100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   12111300   12112100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12111300   12112100    FL150          FL600\n\n4 KARBU-LANAT   12111300   12111930    FL150          FL600",
+     "start": "2026-12-11T13:00:00.000Z",
+     "end": "2026-12-11T21:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QARCS"
     }
    ]
   }
  },
- "notam_checked": "2026-12-10T08:30:34+00:00",
- "notam_updated": "2026-12-10T08:30:34+00:00",
+ "notam_checked": "2026-12-10T09:00:41+00:00",
+ "notam_updated": "2026-12-10T09:00:41+00:00",
  "notam_source": "FAA NMS (시험)"
 }
