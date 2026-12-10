@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T06:30:28+00:00",
+ "updated": "2026-12-10T07:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 100600Z 05006KT 9999 -RA BKN010 OVC030 05/05 Q1019 NOSIG",
+   "metar": "METAR RKSI 100630Z 06007KT 7000 -RA BKN010 OVC030 05/05 Q1019 NOSIG",
    "taf": "TAF RKSI 100500Z 1006/1112 08010KT 6000 FEW010 BKN040 OVC080 TN03/1021Z TX06/1105Z TEMPO 1011/1016 35008KT -RA FEW010 BKN025 OVC070 BECMG 1016/1018 34008KT BECMG 1100/1102 SCT030",
    "notams": [
     {
@@ -118,7 +118,8 @@
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -534,8 +535,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -703,8 +703,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -3915,7 +3914,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-10T06:30:28+00:00",
- "notam_updated": "2026-12-10T06:30:28+00:00",
+ "notam_checked": "2026-12-10T07:00:37+00:00",
+ "notam_updated": "2026-12-10T07:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
