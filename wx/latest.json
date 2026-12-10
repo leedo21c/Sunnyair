@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T04:30:29+00:00",
+ "updated": "2026-12-10T05:00:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -56,6 +56,14 @@
      "q": "QFAXX"
     },
     {
+     "num": "A1829/26",
+     "raw": "A1829/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/AW/000/005/3733N12648E004\nA)RKSS B)2612131400 C)2612172000\nD)1400-2000\nE)DRONE ACT(DRONE DETECTION SYSTEM INSPECTION) WILL TAKE PLACE AS FLW\nA CIRCLE RADIUS 3.2NM CENTERED ON 373325N1264751E\nF)SFC G)500FT AMSL",
+     "start": "2026-12-13T14:00:00.000Z",
+     "end": "2026-12-17T20:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QWULW"
+    },
+    {
      "num": "V0491/26",
      "raw": "V0491/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3733N12647E005\nA) RKSS\nB) 2610291736\nC) 2702171600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED ILS OR LOC RWY 32L.",
      "start": "2026-10-29T17:36:00Z",
@@ -76,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 100400Z 05007KT 9999 -RA SCT010 BKN030 OVC070 05/04 Q1020 NOSIG",
+   "metar": "METAR RKSI 100430Z 06007KT 9999 -RA SCT010 BKN030 OVC070 05/05 Q1019 NOSIG",
    "taf": "TAF RKSI 092300Z 1000/1106 08010KT 6000 -RA FEW010 BKN025 OVC070 TX07/1005Z TN03/1021Z TX06/1105Z BECMG 1005/1007 NSW FEW010 BKN040 OVC080 TEMPO 1011/1016 35008KT -RA FEW010 BKN025 OVC070 BECMG 1016/1018 34008KT BECMG 1100/1102 SCT030",
    "notams": [
     {
@@ -95,7 +103,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -117,6 +126,14 @@
      "end": "2026-12-11T06:00:00.000Z",
      "fir": "RKRR",
      "q": "QICAS"
+    },
+    {
+     "num": "C2266/26",
+     "raw": "C2266/26 NOTAMN\nQ)RKRR/QPHCH/IV/BO/AE/000/999/3726N12758E025\nA)RKNW B)2612100446 C)PERM\nE)HLDG PROC OF ILS Y OR LOC Y RWY 21 CHANGED AS FLW\nHLDG FIX REVISED VEMPU INSTEAD OF MIBUB, LEFT TURN, 5NM LEG, INBD\nTRACK 352 DEG MAG, OUBD TRACK 172 DEG MAG, OTHER HLDG PARAMETERS\nREMAIN UNCHANGED.\nREF AIP RKNW AD CHART 2-10.",
+     "start": "2026-12-10T04:46:00.000Z",
+     "end": "PERM",
+     "fir": "RKRR",
+     "q": "QPHCH"
     }
    ]
   },
@@ -167,6 +184,22 @@
      "q": "QWULW"
     },
     {
+     "num": "A1828/26",
+     "raw": "A1828/26 NOTAMC A1827/26\nQ)RKRR/QWUCN/IV/BO/AW/000/005/3331N12630E004\nA)RKPC B)2612100427\nE)TEMPO ACT NOTAM CNL",
+     "start": "2026-12-10T04:27:00.000Z",
+     "end": "2026-12-13T04:27:00.000Z",
+     "fir": "RKRR",
+     "q": "QWUCN"
+    },
+    {
+     "num": "A1830/26",
+     "raw": "A1830/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/AW/000/005/3331N12630E004\nA)RKPC B)2612111500 C)2612112000\nE)DRONE ACT(DRONE DETECTION SYSTEM INSPECTION) WILL TAKE PLACE AS\nFLW\nA CIRCLE RADIUS 3NM CENTERED ON 333044N1262934E\n\nRMK : START TIMES MAY BE ADJUSTED AFTER THE END OF SKED FLT OPS\nF)SFC G)492FT AGL",
+     "start": "2026-12-11T15:00:00.000Z",
+     "end": "2026-12-11T20:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QWULW"
+    },
+    {
      "num": "V0354/26",
      "raw": "V0354/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3330N12629E005\nA) RKPC\nB) 2608051600\nC) 2704141600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED FOR THE FOLLWOING PROCEDURES: ILS Y OR LOC Y RWY 07 AND ILS Z OR LOC Z RWY 07, DUE TO NAVAID REPLACEMENT.",
      "start": "2026-08-05T16:00:00Z",
@@ -174,8 +207,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -399,8 +431,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -408,14 +439,6 @@
    "metar": "METAR RKTN 100400Z 30007KT 8000 -RA FEW005 BKN015 OVC025 08/06 Q1019",
    "taf": "TAF RKTN 092300Z 1000/1106 36006KT 8000 -RA BKN015 OVC025 TX09/1006Z TN05/1021Z BECMG 1009/1010 30006KT 9999 NSW FEW015 BKN030 BECMG 1103/1104 30010KT SCT030 SCT200",
    "notams": [
-    {
-     "num": "A1803/26",
-     "raw": "A1803/26 NOTAMN\nQ)RKRR/QCPAS/I/BO/A/000/999/3554N12840E005\nA)RKTN B)2612100000 C)2612100500\nE)PAR RWY 13R/31L, RWY 31R U/S DUE TO MAINT",
-     "start": "2026-12-10T00:00:00.000Z",
-     "end": "2026-12-10T05:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QCPAS"
-    },
     {
      "num": "A1821/26",
      "raw": "A1821/26 NOTAMC A1797/26\nQ)RKRR/QMXCN/IV/BO/A/000/999/3554N12840E005\nA)RKTN B)2612080523\nE)TWY F(EXC TWY F1 TO D1) NOTAM CNL",
@@ -520,12 +543,13 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 100400Z 27006KT 6000 -RA OVC015 04/04 Q1021 NOSIG",
+   "metar": "SPECI RKNY 100455Z 27005KT 6000 -RA OVC015 05/04 Q1020 NOSIG",
    "taf": "TAF RKNY 092300Z 1000/1106 26008KT 6000 -RA SCT005 BKN025 OVC070 TX06/1005Z TN04/1021Z TX08/1105Z BECMG 1008/1010 33010KT 4000 BECMG 1015/1017 26007KT BR BECMG 1023/1101 33006KT 6000 NSW FEW010 BKN040 BECMG 1102/1104 SCT040",
    "notams": [
     {
@@ -688,7 +712,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -1669,6 +1694,14 @@
      "raw": "D3822/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/030/3437N12712E006\nA)RKRR B)2612140000 C)2703110800\nD)0000-0800\nE)TEMPO DANGER AREA ACT AS FLW\nA CIRCLE RADIUS 5.3NM CENTERED ON 343642N1271209E\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)2953FT AGL",
      "start": "2026-12-14T00:00:00.000Z",
      "end": "2027-03-11T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRDCA"
+    },
+    {
+     "num": "D3823/26",
+     "raw": "D3823/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/009/3548N12829E001\nA)RKRR B)2612150040 C)2612171030\nD)0040-1030\nE)TEMPO DANGER AREA ACT AS FLW\nA CIRCLE RADIUS 0.54NM CENTERED ON 354756N1282922E\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)820FT AGL",
+     "start": "2026-12-15T00:40:00.000Z",
+     "end": "2026-12-17T10:30:00.000Z",
      "fir": "RKRR",
      "q": "QRDCA"
     },
@@ -3923,7 +3956,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-10T04:30:29+00:00",
- "notam_updated": "2026-12-10T04:30:29+00:00",
+ "notam_checked": "2026-12-10T05:00:38+00:00",
+ "notam_updated": "2026-12-10T05:00:38+00:00",
  "notam_source": "FAA NMS (시험)"
 }
