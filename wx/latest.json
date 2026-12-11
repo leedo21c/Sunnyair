@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T00:30:32+00:00",
+ "updated": "2026-12-11T01:00:37+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -100,7 +100,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 110000Z 34006KT 9999 SCT013 BKN040 05/03 Q1027 NOSIG",
+   "metar": "METAR RKSI 110030Z 35007KT 9999 FEW013 SCT040 05/03 Q1027 NOSIG",
    "taf": "TAF RKSI 102300Z 1100/1206 34008KT 9999 FEW010 BKN040 TX06/1105Z TNM01/1121Z TX05/1205Z BECMG 1101/1103 SCT040",
    "notams": [
     {
@@ -328,6 +328,22 @@
      "q": "QMXAK"
     },
     {
+     "num": "A1833/26",
+     "raw": "A1833/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3511N12856E005\nA)RKPK B)2612110037 C)2612111400\nE)TWY E5 CLSD DUE TO MAINT",
+     "start": "2026-12-11T00:37:00Z",
+     "end": "2026-12-11T14:00:00Z",
+     "fir": "RKRR",
+     "q": "QMXLC"
+    },
+    {
+     "num": "A1834/26",
+     "raw": "A1834/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3511N12856E005\nA)RKPK B)2612110037 C)2612111400\nE)RWY 18L/36R CLSD DUE TO MAINT\n- RMK : EXCEPT CROSS RWY",
+     "start": "2026-12-11T00:37:00.000Z",
+     "end": "2026-12-11T14:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QMRLC"
+    },
+    {
      "num": "M0293/26",
      "raw": "M0293/26 NOTAMN\n  Q) RKRR/QMXLC//////\n  A) RKPK\n  B) 2612062330\n  C) 2612270800\n  D) 2330-0800\n  E) TWY D1 D2 CLSD DUE TO MAINT\n\nNOTAM REQUEST QUALITY CHECKLIST\nRKPK BOPS KM/0519792262 NOTAMN 2612030016\n1)S 2)S 3)S 4)S 5)S 6)S 7)S",
      "start": "2026-12-06T23:30:00Z",
@@ -367,8 +383,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -457,14 +472,6 @@
      "q": "QICAS"
     },
     {
-     "num": "C2257/26",
-     "raw": "C2257/26 NOTAMC C2254/26\nQ)RKRR/QPIXX/I/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612080036\nE)SURVEILLANCE APCH TO RWY 04R/22L, RWY 04L/22R NEW NOTAM TO FLW",
-     "start": "2026-12-08T00:36:00.000Z",
-     "end": "2026-12-11T00:36:00.000Z",
-     "fir": "RKRR",
-     "q": "QPIXX"
-    },
-    {
      "num": "C2262/26",
      "raw": "C2262/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612120200 C)2612120300\nE)RWY 04L/22R CLSD DUE TO WIP",
      "start": "2026-12-12T02:00:00.000Z",
@@ -536,7 +543,8 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -3234,14 +3242,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5587/26",
-     "raw": "E5587/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/020/3634N12732E004\nA)RKRR B)2612110000 C)2612110100\nE)TEMPO RESTRICTED AREA ACT AS FLW\nA CIRCLE RADIUS 3NM CENTERED ON 363406N1273157E\nF)SFC G)2000FT AMSL",
-     "start": "2026-12-11T00:00:00.000Z",
-     "end": "2026-12-11T01:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E5620/26",
      "raw": "E5620/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/070/430/3526N12755E029\nA)RKRR B)2612072250 C)2612120230\nD)07 2250-2330, 08 1000-1130 2250-2330, 09 1000-1130, 10 2250-2330,\n12 0100-0230\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n353810N1272850E-353940N1282410E-353745N1282550E-351515N1282350E-35140\n0N1272400E-353810N1272850E\nF)7000FT AMSL G)FL430",
      "start": "2026-12-07T22:50:00.000Z",
@@ -4044,7 +4044,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-11T00:30:32+00:00",
- "notam_updated": "2026-12-11T00:30:32+00:00",
+ "notam_checked": "2026-12-11T01:00:37+00:00",
+ "notam_updated": "2026-12-11T01:00:37+00:00",
  "notam_source": "FAA NMS (시험)"
 }
