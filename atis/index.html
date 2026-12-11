@@ -268,11 +268,16 @@ function load(){
     else out.innerHTML='<div class="warnbox">ATIS 데이터를 아직 받지 못했어요. (첫 자동 수집 전이거나 네트워크 문제)</div>';
   });
 }
-document.getElementById("rf").onclick=load;
+// 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
+var BUILD="2026-12-11b";
+function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
+  var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
+document.getElementById("rf").onclick=function(){load();selfUpdate();};
+selfUpdate();
 load();
 setInterval(function(){if(!document.hidden)load();},60000);
 setInterval(function(){if(last&&!document.hidden)render(last);},30000); // "n분 전" 표시만 갱신
-document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+document.addEventListener("visibilitychange",function(){if(!document.hidden){load();selfUpdate();}});
 })();
 </script>
 </body></html>
