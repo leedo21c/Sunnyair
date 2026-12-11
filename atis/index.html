@@ -56,9 +56,15 @@ pre{margin:0;white-space:pre-wrap;font:14px/1.55 var(--mono);background:var(--so
 .mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--sans);padding:5px 10px;border-radius:8px;cursor:pointer}
 .note{font-size:12.5px;color:var(--mute);margin:6px 2px}
 .warnbox{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
-.sech{display:flex;align-items:center;gap:8px;margin:18px 2px 4px}
+.sech{display:flex;align-items:baseline;gap:8px;margin:18px 2px 4px;white-space:nowrap;overflow:hidden}
 .sech .b{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800}
-.sech b{font-size:16px}.sech span:last-child{font-size:12.5px;color:var(--mute)}
+.sech b{font-size:16px;flex:none}.sech span:last-child{font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+details.mt summary{list-style:none;color:var(--ink);font-weight:400}
+details.mt summary::-webkit-details-marker{display:none}
+details.mt summary b{display:block;color:var(--acc);font-size:14px}
+.mraw{display:block;font:13.5px/1.5 var(--mono);margin-top:6px;background:var(--soft);padding:8px 10px;border-radius:10px}
+.mhint{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+details.mt[open] .mhint{display:none}
 details summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:14px}
 details .h{margin-top:10px}
 details .h .when{font-size:12px;color:var(--mute);margin-bottom:3px}
@@ -67,12 +73,11 @@ details .h .when{font-size:12px;color:var(--mute);margin-bottom:3px}
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="letter" id="ltr"><div>–</div></div>
     <div class="ttl"><b>RKSS 김포 D-ATIS</b><span id="sub">불러오는 중…</span></div>
     <button type="button" id="rf">새로고침</button>
   </div>
   <div id="out"></div>
-  <p class="note">ATIS는 원문 그대로, 요약은 원문을 자동으로 풀어 쓴 것(오독 가능). 출처: atis.guru (ACARS D-ATIS 중계, 보통 발행 후 5~15분 늦게 올라옴) · METAR: aviationweather.gov (서버가 2분마다 확인 · 화면은 1분마다 새로 읽음). 학습·참고용 — 실제 운항은 ATIS 126.4 / 공식 D-ATIS로 확인.</p>
+  <p class="note">ATIS는 원문 그대로, 요약은 원문을 자동으로 풀어 쓴 것(오독 가능). METAR: aviationweather.gov (서버가 2분마다 확인 · 화면은 1분마다 새로 읽음). 학습·참고용 — 실제 운항은 ATIS 126.4 / 공식 D-ATIS로 확인.</p>
 </div>
 <script>
 (function(){
@@ -80,7 +85,7 @@ details .h .when{font-size:12px;color:var(--mute);margin-bottom:3px}
 var SRC="../wx/atis.json", WX="../wx/latest.json";
 var RWY_HDG={"14":143,"32":323}; // 김포 활주로 자방위(대략)
 var PH={ALFA:"A",ALPHA:"A",BRAVO:"B",CHARLIE:"C",DELTA:"D",ECHO:"E",FOXTROT:"F",GOLF:"G",HOTEL:"H",INDIA:"I",JULIETT:"J",JULIET:"J",KILO:"K",LIMA:"L",MIKE:"M",NOVEMBER:"N",OSCAR:"O",PAPA:"P",QUEBEC:"Q",ROMEO:"R",SIERRA:"S",TANGO:"T",UNIFORM:"U",VICTOR:"V",WHISKEY:"W",XRAY:"X","X-RAY":"X",YANKEE:"Y",ZULU:"Z"};
-var out=document.getElementById("out"), ltr=document.getElementById("ltr"), sub=document.getElementById("sub");
+var out=document.getElementById("out"), sub=document.getElementById("sub");
 var last=null, metar="";
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
@@ -192,6 +197,21 @@ function zk(t){if(!t)return"";var h=(+t.slice(0,2)+9)%24;return t+" ("+String(h)
 function issueAge(p){if(!p.time)return null;var n=new Date(),h=+p.time.slice(0,2),m=+p.time.slice(3,5);
   var d=(n.getUTCHours()*60+n.getUTCMinutes())-(h*60+m);if(d<-5)d+=1440;return d;}
 function lblKo(l){return /ARR/i.test(l)?"도착 ATIS":/DEP/i.test(l)?"출발 ATIS":l;}
+function metarBlock(title,m){
+  var pm=parse(m);
+  var w=pm.wdir!=null?(pm.wdir==="VRB"?"VRB":pm.wdir+"°")+" / "+pm.wspd+"kt"+(pm.wgst?" G"+pm.wgst:""):"—";
+  var cl=pm.cloud.length?pm.cloud.map(function(c){return c.c+" "+c.h.toLocaleString()+"ft";}).join("<br>"):(pm.ncl||(pm.cavok?"NSC":""));
+  var ceil=pm.cloud.filter(function(c){return c.c==="BKN"||c.c==="OVC";})[0];
+  var tr=(m.match(/\b(NOSIG|BECMG.*|TEMPO.*)$/)||[])[1]||"";
+  return '<div class="card"><details class="mt"><summary><b>'+esc(title)+'</b><span class="mraw">'+esc(m)+'</span><span class="mhint">탭해서 해석 보기</span></summary><div class="grid" style="margin-top:10px">'+
+    kv("바람",w,pm.wvar?"변동 "+pm.wvar:"")+
+    kv("시정",pm.cavok?"CAVOK":pm.vis!=null?(pm.vis>=9999?"10km 이상":pm.vis>=5000?(pm.vis/1000)+"km":pm.vis+"m"):"",pm.wx.length?esc(pm.wx.join(", ")):"")+
+    kv("구름",cl,ceil?"실링 "+ceil.h.toLocaleString()+"ft ("+Math.round(ceil.h*0.3048)+"m)":"")+
+    kv("기온 / 이슬점",pm.t!=null?pm.t+"° / "+pm.td+"°":"",(pm.t!=null&&pm.td!=null)?"차이 "+(pm.t-pm.td)+"°":"")+
+    kv("QNH",pm.qnh?pm.qnh+" hPa":"",pm.inhg?pm.inhg.toFixed(2)+" inHg":"")+
+    (tr?kv("추세",esc(tr),tr==="NOSIG"?"2시간 내 큰 변화 없음":""):"")+
+  '</div></details></div>';
+}
 function kv(k,v,s,wide){return '<div class="kv'+(wide?" wide":"")+'"><div class="k">'+k+'</div><div class="v">'+(v||"—")+'</div>'+(s?'<div class="s">'+s+'</div>':"")+'</div>';}
 
 function summary(p){
@@ -227,7 +247,6 @@ function render(d){
   var stale=d.updated?(Date.now()-new Date(d.updated))/60000:1e9;
   var chk=d.checked?(Date.now()-new Date(d.checked))/60000:1e9;
   var p0=list.length?parse(list[0].text):null;
-  ltr.innerHTML='<div>'+(p0&&p0.letter?p0.letter:"–")+'</div>';
   var tag=chk>40?"dead":stale>45?"old":"";
   sub.innerHTML=list.map(function(it){var p=parse(it.text);return (/DEP/i.test(it.label)?"DEP ":/ARR/i.test(it.label)?"ARR ":"")+(p.letter||"?")+" "+zk(p.time);}).join(" · ")+"<br>"+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
     (d.checked?' <span style="font-size:12px">· 서버 확인 '+ago(d.checked)+'</span>':"")+
@@ -238,15 +257,8 @@ function render(d){
   var mt=metar.match(/\b\d{2}(\d{2})(\d{2})Z\b/),mAge=null;
   if(mt){var n=new Date();mAge=(n.getUTCHours()*60+n.getUTCMinutes())-(+mt[1]*60+ +mt[2]);if(mAge<-5)mAge+=1440;}
   var freshest=list.reduce(function(m,it){var a=issueAge(parse(it.text));return a!=null&&(m==null||a<m)?a:m;},null);
-  if(metar&&mAge!=null&&(freshest==null||mAge<freshest-5)){
-    var pm=parse(metar);
-    var w=pm.wdir!=null?(pm.wdir==="VRB"?"VRB":pm.wdir+"°")+" / "+pm.wspd+"kt"+(pm.wgst?" G"+pm.wgst:""):"—";
-    html+='<div class="card mcard"><h2>ATIS 이후 최신 METAR · '+zk(mt[1]+":"+mt[2]+"Z")+'</h2><div class="grid">'+
-      kv("바람",w,pm.wvar?"변동 "+pm.wvar:"")+kv("QNH",pm.qnh?pm.qnh+" hPa":"",pm.inhg?pm.inhg.toFixed(2)+" inHg":"")+
-      kv("시정",pm.cavok?"CAVOK":pm.vis!=null?(pm.vis>=9999?"10km 이상":pm.vis+"m"):"",pm.wx.length?esc(pm.wx.join(", ")):"")+
-      kv("구름 · 기온",(pm.cloud.length?pm.cloud.map(function(c){return c.c+" "+c.h.toLocaleString();}).join(" "):(pm.ncl||"—")),pm.t!=null?pm.t+"° / "+pm.td+"°":"")+
-      '</div><div class="note" style="margin:8px 0 0">'+esc(metar)+'</div></div>';
-  }
+  var newer=metar&&mAge!=null&&(freshest==null||mAge<freshest-5);
+  if(newer)html+=metarBlock("ATIS 이후 새 METAR · "+zk(mt[1]+":"+mt[2]+"Z"),metar);
   list.forEach(function(it,i){
     var p=i?parse(it.text):p0;
     var ia=issueAge(p);
@@ -256,14 +268,14 @@ function render(d){
         '<pre style="margin-top:10px">'+esc(it.text)+'</pre></details></div>';
       return;
     }
-    html+='<div class="sech"><span class="b">'+(p.letter||"?")+'</span><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+'</b><span>'+zk(p.time)+(it.src?' · '+esc(it.src):'')+(ia!=null?" · 발행 "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
-    if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+zk(p.time)+' 발행 — 오래된 정보일 수 있음 (atis.guru 갱신 지연)</div>';
+    html+='<div class="sech"><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+(p.letter?" "+p.letter:"")+'</b><span>'+zk(p.time)+(ia!=null?" · "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
+    if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+zk(p.time)+' 발행 — 오래된 정보일 수 있음 (출처 갱신 지연)</div>';
     html+=summary(p);
     html+='<div class="card"><div class="row"><h2 style="margin:0">원문 (그대로)</h2><button class="mini" data-cp="'+i+'">복사</button></div>'+
       '<pre id="raw'+i+'">'+esc(it.text)+'</pre></div>';
   });
   if(!list.length&&metar)html+='<div class="card"><h2>ATIS 없음 — 대신 최신 METAR</h2><pre>'+esc(metar)+'</pre></div>'+summary(parse(metar));
-  else if(metar&&!/mcard/.test(html))html+='<div class="card"><h2>참고 METAR</h2><pre>'+esc(metar)+'</pre></div>';
+  else if(metar&&!newer)html+=metarBlock("METAR"+(mt?" · "+zk(mt[1]+":"+mt[2]+"Z"):""),metar);
   var hist=(d.history||[]).slice(list.length);
   if(hist.length)html+='<div class="card"><details><summary>지난 ATIS '+hist.length+'개</summary>'+hist.map(function(h){
     var p=parse(h.text);return '<div class="h"><div class="when">'+(p.letter?"INFO "+p.letter+" · ":"")+kst(h.seen)+' 수집</div><pre>'+esc(h.text)+'</pre></div>';}).join("")+'</details></div>';
@@ -294,7 +306,7 @@ function load(){
   });
 }
 // 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
-var BUILD="2026-12-11d";
+var BUILD="2026-12-11e";
 function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
 var rf=document.getElementById("rf");
