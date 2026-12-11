@@ -187,6 +187,7 @@ function comp(wdir,wspd,rwy){
   return rwy+": "+(hw>=0?"정풍 "+hw:"배풍 "+(-hw))+"kt · 측풍 "+Math.abs(xw)+"kt"+(xw?(xw>0?" (우)":" (좌)"):"");
 }
 
+function zk(t){if(!t)return"";var h=(+t.slice(0,2)+9)%24;return t+" ("+String(h).padStart(2,"0")+":"+t.slice(3,5)+" KST)";}
 function issueAge(p){if(!p.time)return null;var n=new Date(),h=+p.time.slice(0,2),m=+p.time.slice(3,5);
   var d=(n.getUTCHours()*60+n.getUTCMinutes())-(h*60+m);if(d<-5)d+=1440;return d;}
 function lblKo(l){return /ARR/i.test(l)?"도착 ATIS":/DEP/i.test(l)?"출발 ATIS":l;}
@@ -227,15 +228,15 @@ function render(d){
   var p0=list.length?parse(list[0].text):null;
   ltr.innerHTML='<div>'+(p0&&p0.letter?p0.letter:"–")+'</div>';
   var tag=chk>40?"dead":stale>45?"old":"";
-  sub.innerHTML=list.map(function(it){var p=parse(it.text);return (/DEP/i.test(it.label)?"DEP ":/ARR/i.test(it.label)?"ARR ":"")+(p.letter||"?")+" "+(p.time||"");}).join(" · ")+"<br>"+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
+  sub.innerHTML=list.map(function(it){var p=parse(it.text);return (/DEP/i.test(it.label)?"DEP ":/ARR/i.test(it.label)?"ARR ":"")+(p.letter||"?")+" "+zk(p.time);}).join(" · ")+"<br>"+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
     (d.checked?' <span style="font-size:12px">· 확인 '+ago(d.checked)+'</span>':"");
   if(d.status!=="ok"&&d.error)html+='<div class="warnbox">'+esc(d.error)+(list.length?" — 아래는 마지막으로 받은 ATIS":"")+'</div>';
   if(chk>40)html+='<div class="warnbox">자동 수집이 '+Math.round(chk)+'분째 멈춰 있어요. 최신이 아닐 수 있음.</div>';
   list.forEach(function(it,i){
     var p=i?parse(it.text):p0;
     var ia=issueAge(p);
-    html+='<div class="sech"><span class="b">'+(p.letter||"?")+'</span><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+'</b><span>'+(p.time||"")+(ia!=null?" · 발행 "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
-    if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+p.time+' 발행 — 오래된 정보일 수 있음 (atis.guru 갱신 지연)</div>';
+    html+='<div class="sech"><span class="b">'+(p.letter||"?")+'</span><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+'</b><span>'+zk(p.time)+(ia!=null?" · 발행 "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
+    if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+zk(p.time)+' 발행 — 오래된 정보일 수 있음 (atis.guru 갱신 지연)</div>';
     html+=summary(p);
     html+='<div class="card"><div class="row"><h2 style="margin:0">원문 (그대로)</h2><button class="mini" data-cp="'+i+'">복사</button></div>'+
       '<pre id="raw'+i+'">'+esc(it.text)+'</pre></div>';
