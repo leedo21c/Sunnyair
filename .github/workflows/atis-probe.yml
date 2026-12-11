@@ -1,0 +1,24 @@
+name: ATIS 출처 점검 (수동)
+on:
+  workflow_dispatch:
+    inputs:
+      extra:
+        description: "추가로 시험할 주소: 이름|URL,이름|URL"
+        required: false
+        default: ""
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - run: python .github/scripts/fetch_atis.py
+        env:
+          DRY: "1"
+          ATIS_EXTRA: ${{ inputs.extra }}

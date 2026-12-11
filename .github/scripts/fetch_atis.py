@@ -4,7 +4,6 @@ atis.guru는 자바스크립트(Blazor)로 화면을 그리므로 헤드리스 �
 import json, os, re, sys, time, subprocess, datetime
 
 ICAO = os.environ.get("ATIS_ICAO", "RKSS")
-URL = f"https://atis.guru/atis/{ICAO}"
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "wx", "atis.json")
 KEEP = 16  # 지난 ATIS 몇 개까지 남길지
 
@@ -55,19 +54,67 @@ def open_browser():
     return pw, b, pg
 
 
-def scrape(pg):
-    pg.goto(URL + "?t=" + str(int(time.time())), wait_until="domcontentloaded", timeout=60000)
+# 여러 사이트에서 받아 도착/출발 ATIS별로 '가장 최신 발행'을 고른다
+SOURCES = [
+    ("atis.guru", f"https://atis.guru/atis/{ICAO}"),
+    ("datis.rudicloud", f"https://datis.rudicloud.com/a/{ICAO}"),
+]
+if os.environ.get("ATIS_EXTRA"):  # 시험용 추가 주소: "이름|URL,이름|URL"
+    SOURCES += [tuple(x.split("|", 1)) for x in os.environ["ATIS_EXTRA"].split(",") if "|" in x]
+
+
+def scrape(pg, url):
+    pg.goto(url + ("&" if "?" in url else "?") + "t=" + str(int(time.time())), wait_until="domcontentloaded", timeout=45000)
     res, none_msg = None, False
-    for i in range(45):  # 최대 약 45초 대기 (Blazor 연결·렌더링)
+    for i in range(30):  # 최대 약 30초 대기 (자바스크립트 렌더링)
         pg.wait_for_timeout(1000)
         res = pg.evaluate(JS_PICK)
         if res["items"]:
+            pg.wait_for_timeout(1500)  # 두 번째(출발) ATIS까지 그려지도록 조금 더
+            res = pg.evaluate(JS_PICK)
             break
         if re.search(r"No ATIS available", res["body"], re.I):
             none_msg = True
-            if i > 20:
+            if i > 15:
                 break
     return res, none_msg
+
+
+HEAD = re.compile(r"(?=\b%s\s+(?:ARR|DEP)\s+ATIS\s+[A-Z]\b)" % ICAO)
+
+
+def split_items(raw_items):
+    """한 덩어리에 도착·출발이 같이 들어 있으면 나눈다"""
+    out = []
+    for it in raw_items:
+        t = clean(it["text"])
+        parts = [p.strip() for p in HEAD.split(t) if p.strip()]
+        if len(parts) > 1:
+            out += parts
+        else:
+            out.append(t)
+    return out
+
+
+def kind_of(t):
+    U = t.upper()
+    return "ARR" if re.search(r"\bARR(?:IVAL)?\s+ATIS\b", U) else "DEP" if re.search(r"\bDEP(?:ARTURE)?\s+ATIS\b", U) else "ATIS"
+
+
+def age_min(t):
+    """ATIS 본문의 HHMMZ로 지금부터 몇 분 전 발행인지 (모르면 큰 값)"""
+    m = re.search(r"\b(\d{2})(\d{2})Z\b", t)
+    if not m:
+        return 9999
+    now = datetime.datetime.now(datetime.timezone.utc)
+    d = now.hour * 60 + now.minute - (int(m.group(1)) * 60 + int(m.group(2)))
+    if d < -10:
+        d += 1440
+    return max(d, 0)
+
+
+def norm(t):
+    return " ".join(t.upper().split())
 
 
 def once(pg):
@@ -76,38 +123,52 @@ def once(pg):
     except Exception:
         old = {}
     data = {
-        "icao": ICAO, "source": URL,
+        "icao": ICAO, "source": ", ".join(n for n, _ in SOURCES),
         "checked": now_iso(),
         "updated": old.get("updated", ""),
         "atis": old.get("atis", []),
         "history": old.get("history", []),
         "status": "ok", "error": "",
     }
-    try:
-        res, none_msg = scrape(pg)
-        items = [{"label": clean(i.get("label", "")), "text": clean(i["text"])} for i in (res or {}).get("items", [])]
-        if items:
-            changed = [i["text"] for i in items] != [i["text"] for i in data["atis"]]
-            if changed:
-                data["updated"] = data["checked"]
-                for i in items:
-                    if not any(h["text"] == i["text"] for h in data["history"]):
-                        data["history"].insert(0, {"seen": data["checked"], **i})
-                data["history"] = data["history"][:KEEP]
-            data["atis"] = items
-            print("ATIS", len(items), "개", "변경" if changed else "그대로")
-        elif none_msg:
-            data["status"] = "none"
-            data["error"] = "atis.guru: No ATIS available (현재 제공 안 됨)"
-            print(data["error"])
-        else:
-            data["status"] = "fail"
-            data["error"] = "ATIS 본문을 찾지 못함"
-            print(data["error"]); print((res or {}).get("body", "")[:1500])
-    except Exception as e:
-        data["status"] = "fail"
-        data["error"] = repr(e)[:300]
-        print("실패", data["error"])
+    best, errs, none_cnt = {}, [], 0
+    for name, url in SOURCES:
+        try:
+            res, none_msg = scrape(pg, url)
+            texts = split_items((res or {}).get("items", []))
+            if not texts:
+                none_cnt += none_msg
+                errs.append(name + (": 없음" if none_msg else ": 본문 못 찾음"))
+                if not none_msg:
+                    print(name, "본문 못 찾음:", (res or {}).get("body", "")[:600].replace("\n", " | "))
+            for t in texts:
+                k, a = kind_of(t), age_min(t)
+                print(f"{name} {k} {a}분 전 :: {norm(t)[:70]}")
+                if k not in best or a < best[k][0]:
+                    best[k] = (a, t, name)
+        except Exception as e:
+            errs.append(f"{name}: {repr(e)[:120]}")
+            print(name, "실패", repr(e)[:200])
+    order = {"ARR": 0, "ATIS": 1, "DEP": 2}
+    items = [{"label": {"ARR": "Arrival ATIS", "DEP": "Departure ATIS"}.get(k, "ATIS"), "text": v[1], "src": v[2]}
+             for k, v in sorted(best.items(), key=lambda kv: order[kv[0]])]
+    if items:
+        changed = [norm(i["text"]) for i in items] != [norm(i["text"]) for i in data["atis"]]
+        if changed:
+            data["updated"] = data["checked"]
+            for i in items:
+                if not any(norm(h["text"]) == norm(i["text"]) for h in data["history"]):
+                    data["history"].insert(0, {"seen": data["checked"], **i})
+            data["history"] = data["history"][:KEEP]
+        data["atis"] = items
+        if errs:
+            data["note"] = " / ".join(errs)
+        print("선택:", [(i["label"], i["src"]) for i in items], "변경" if changed else "그대로")
+    elif none_cnt:
+        data["status"] = "none"; data["error"] = "현재 제공되는 ATIS 없음 (" + " / ".join(errs) + ")"
+    else:
+        data["status"] = "fail"; data["error"] = "ATIS를 받지 못함 (" + " / ".join(errs) + ")"
+    if os.environ.get("DRY"):
+        print(json.dumps(data, ensure_ascii=False)[:3000]); return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     # checked만 바뀐 경우 커밋을 줄이기 위해: 내용이 같으면 checked는 10분 단위로만 갱신
     try:
