@@ -54,11 +54,35 @@ header.top{background:var(--panel);border-bottom:1px solid var(--line);position:
 .modes button{flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px;font-weight:600}
 .modes button[aria-selected="true"].n{background:var(--green);border-color:var(--green);color:var(--green-ink)}
 .modes button[aria-selected="true"].e{background:var(--red);border-color:var(--red);color:#fff}
-nav.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:9px;-webkit-overflow-scrolling:touch}
-nav.chips::-webkit-scrollbar{display:none}
-nav.chips a{flex:0 0 auto;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--panel);display:flex;gap:6px;align-items:center}
-nav.chips a .p{font:500 11px var(--mono);color:var(--mute)}
-nav.chips a.done{border-color:var(--check)} nav.chips a.done .p{color:var(--check)}
+.proc{display:flex;gap:6px;align-items:stretch;padding-bottom:9px}
+.proc .nav{flex:none;width:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-size:22px;line-height:1}
+.proc .nav:disabled{opacity:.35}
+.proc .pick{flex:1;min-width:0;text-align:left;border:1px solid var(--line);border-left:4px solid var(--acc,var(--green));background:var(--bg);border-radius:10px;padding:6px 10px;display:block}
+.proc .pick .k{font:500 11px var(--mono);color:var(--mute);letter-spacing:.04em}
+.proc .pick .n{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;line-height:1.25}
+.proc .pick .n span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.proc .pick .car{flex:none;font-size:12px;color:var(--mute)}
+body.m-e .proc .pick{--acc:var(--red)} body.m-l .proc .pick{--acc:var(--tip)}
+.pbar{height:3px;background:var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)))}
+.pbar i{display:block;height:100%;width:0;background:var(--acc,var(--green));transition:width .2s}
+body.m-e .pbar{--acc:var(--red)} body.m-l .pbar{--acc:var(--tip)}
+.nextp{display:flex;align-items:center;gap:10px;width:100%;margin-top:16px;text-align:left;border:0;border-radius:12px;padding:13px 14px;background:var(--green);color:#fff}
+body.m-e .nextp{background:var(--red)} body.m-l .nextp{background:var(--tip)}
+.nextp small{display:block;font-size:11.5px;opacity:.85;font-weight:600;letter-spacing:.06em}
+.nextp b{font-size:16px}
+.nextp .ar{margin-left:auto;font-size:22px}
+.toc-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40}
+.toc{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--panel);border-radius:16px 16px 0 0;max-height:82dvh;overflow:auto;
+  padding:8px 0 calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+@media (min-width:700px){.toc{left:50%;right:auto;width:640px;transform:translateX(-50%)}}
+.toc h3{margin:6px 16px 8px;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.toc button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 16px}
+.toc button .i{flex:none;width:26px;font:600 12px var(--mono);color:var(--mute)}
+.toc button .t{flex:1;min-width:0;font-weight:600;font-size:14px}
+.toc button .p{flex:none;font:500 11.5px var(--mono);color:var(--mute)}
+.toc button.done .p{color:var(--check)} .toc button.done .t::after{content:" ✓";color:var(--check)}
+.toc button[aria-current="true"]{background:var(--green-soft)}
+body.m-e .toc button[aria-current="true"]{background:var(--red-soft)} body.m-l .toc button[aria-current="true"]{background:var(--tip-soft)}
 
 .status{font:500 11.5px var(--mono);color:var(--mute);padding-block:10px 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
 .status .sync.ok{color:var(--check)}
@@ -178,7 +202,15 @@ section.lec p{margin:6px 0}
       <button class="e" id="tabE" role="tab" aria-selected="false" type="button">Emergency</button>
       <button class="l" id="tabL" role="tab" aria-selected="false" type="button">강의 노트</button>
     </div>
-    <nav class="chips" id="chips" aria-label="섹션"></nav>
+    <div class="proc">
+      <button class="nav" id="prevS" type="button" aria-label="이전 섹션">‹</button>
+      <button class="pick" id="pickS" type="button" aria-haspopup="dialog">
+        <div class="k" id="pickK"></div>
+        <div class="n"><span id="pickN"></span><span class="car">▼</span></div>
+      </button>
+      <button class="nav" id="nextS" type="button" aria-label="다음 섹션">›</button>
+    </div>
+    <div class="pbar"><i id="pbarI"></i></div>
   </div>
 </header>
 
@@ -498,6 +530,8 @@ section.lec p{margin:6px 0}
 
 </main>
 
+<div class="toc-shade" id="tocShade" hidden></div>
+<section class="toc" id="toc" role="dialog" aria-modal="true" aria-label="목차" hidden><h3 id="tocH">목차</h3><div id="tocL"></div></section>
 <div class="fab">
   <button id="topBtn" type="button" aria-label="맨 위로">↑</button>
 </div>
@@ -547,11 +581,12 @@ function scheduleSave(){
 }
 // ---- UI state ----
 let mode = 'n', editing = false, hideStruck = false, openEditor = null;
-try { const u = JSON.parse(localStorage.getItem('c208-ui') || '{}'); mode = u.mode || 'n'; hideStruck = !!u.hide; } catch(e) {}
-const saveUi = () => { try { localStorage.setItem('c208-ui', JSON.stringify({mode, hide:hideStruck})); } catch(e) {} };
+let cur = {n:0, e:0, l:0};
+try { const u = JSON.parse(localStorage.getItem('c208-ui') || '{}'); mode = u.mode || 'n'; hideStruck = !!u.hide; if (u.cur) cur = Object.assign(cur, u.cur); } catch(e) {}
+const saveUi = () => { try { localStorage.setItem('c208-ui', JSON.stringify({mode, hide:hideStruck, cur})); } catch(e) {} };
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const listEl = document.getElementById('list'), chipsEl = document.getElementById('chips');
+const listEl = document.getElementById('list');
 
 function progress(sec){
   let t = 0, d = 0;
@@ -566,10 +601,13 @@ function editorHTML(key){
 }
 
 const notesEl = document.getElementById('notes');
+const nextBtn = document.createElement('div');
 const LEC = [...notesEl.querySelectorAll('section.lec')].map(sec => {
   const m = document.createElement('div'); sec.appendChild(m);
-  return {id: sec.id, title: sec.querySelector('h2').textContent.replace(/^\d+\s·\s/,''), memoEl: m};
+  return {id: sec.id, el: sec, title: sec.querySelector('h2').textContent.replace(/^\d+\s·\s/,''), memoEl: m};
 });
+LEC[LEC.length-1].el.after(nextBtn);
+
 function secMemoHTML(sk, show){
   const smemo = store.notes[sk];
   if (!(smemo || editing || openEditor===sk || show)) return '';
@@ -578,6 +616,28 @@ function secMemoHTML(sk, show){
     ${openEditor===sk ? editorHTML(sk) : `<div class="ctl"><button type="button" data-act="memo" data-key="${esc(sk)}">${smemo?'섹션 메모 수정':'섹션 메모 추가'}</button></div>`}
   </div>`;
 }
+function nextHTML(t){ return `<button type="button" class="nextp" data-act="next"><span><small>다음 섹션</small><b>${esc(t)}</b></span><span class="ar">›</span></button>`; }
+function clampCur(n){ cur[mode] = Math.max(0, Math.min(n-1, cur[mode]|0)); return cur[mode]; }
+let tocItems = [], tocProg = null;
+function setProc(items, i, prog){
+  tocItems = items; tocProg = prog;
+  document.body.className = 'm-' + mode;
+  document.getElementById('pickK').textContent = String(i+1).padStart(2,'0') + ' / ' + items.length + (prog ? (() => { const p = prog(items[i]); return ' · ' + p.d + '/' + p.t; })() : '');
+  document.getElementById('pickN').textContent = items[i] ? items[i].title : '';
+  document.getElementById('prevS').disabled = i === 0;
+  document.getElementById('nextS').disabled = i >= items.length-1;
+  document.getElementById('pbarI').style.width = ((i+1)/items.length*100) + '%';
+}
+function go(i){ cur[mode] = i; openEditor = null; saveUi(); render(); window.scrollTo(0,0); }
+function openToc(){
+  const L = document.getElementById('tocL');
+  document.getElementById('tocH').textContent = (mode==='n'?'NORMAL':mode==='e'?'EMERGENCY':'강의 노트') + ' 목차 · ' + tocItems.length + '개';
+  L.innerHTML = tocItems.map((s, i) => { const p = tocProg ? tocProg(s) : null; const done = p && p.t && p.d===p.t;
+    return `<button type="button" data-i="${i}" class="${done?'done':''}" aria-current="${i===cur[mode]}"><span class="i">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(s.title)}</span>${p?`<span class="p">${p.d}/${p.t}</span>`:''}</button>`; }).join('');
+  document.getElementById('toc').hidden = false; document.getElementById('tocShade').hidden = false;
+  const c = L.querySelector('[aria-current="true"]'); if (c) c.scrollIntoView({block:'center'});
+}
+function closeToc(){ document.getElementById('toc').hidden = true; document.getElementById('tocShade').hidden = true; }
 function render(){
   document.getElementById('tabN').setAttribute('aria-selected', mode==='n');
   document.getElementById('tabE').setAttribute('aria-selected', mode==='e');
@@ -590,8 +650,11 @@ function render(){
     document.getElementById('editBtn').setAttribute('aria-pressed', editing);
     document.getElementById('editNote').hidden = !editing;
     notesEl.className = editing ? 'editing' : '';
-    chipsEl.innerHTML = LEC.map(s => `<a href="#${s.id}" data-sec="${s.id}">${esc(s.title)}</a>`).join('');
-    LEC.forEach(s => { s.memoEl.innerHTML = secMemoHTML('lec.' + s.id + '._'); });
+    const li = clampCur(LEC.length);
+    LEC.forEach((s, i) => { s.el.hidden = i !== li; s.memoEl.innerHTML = secMemoHTML('lec.' + s.id + '._'); });
+    notesEl.querySelector('.lec-head').hidden = li !== 0;
+    setProc(LEC.map(s => ({title:s.title})), li, null);
+    nextBtn.innerHTML = li < LEC.length-1 ? nextHTML(LEC[li+1].title) : ''; 
     if (openEditor) { const ta = document.getElementById('ta-' + openEditor); if (ta) ta.focus(); }
     return;
   }
@@ -599,11 +662,13 @@ function render(){
   document.getElementById('hideBtn').setAttribute('aria-pressed', hideStruck);
   document.getElementById('editNote').hidden = !editing;
   listEl.className = (editing ? 'editing ' : '') + (hideStruck ? 'hide-struck' : '');
-  const secs = SECS.filter(s => (mode==='e') === s.em);
+  const all = SECS.filter(s => (mode==='e') === s.em);
   let tt = 0, dd = 0;
-  chipsEl.innerHTML = secs.map(s => { const p = progress(s); tt += p.t; dd += p.d;
-    return `<a href="#${s.id}" class="${p.t && p.d===p.t ? 'done' : ''}" data-sec="${s.id}">${esc(s.title.replace(/^PREFLIGHT INSPECTION — /,'PREFLIGHT · '))}<span class="p">${p.d}/${p.t}</span></a>`; }).join('');
+  all.forEach(s => { const p = progress(s); tt += p.t; dd += p.d; });
   document.getElementById('tot').textContent = `${dd}/${tt} 완료`;
+  const ci = clampCur(all.length);
+  setProc(all, ci, progress);
+  const secs = [all[ci]];
   listEl.innerHTML = secs.map(s => {
     const p = progress(s);
     const rows = s.items.map(it => {
@@ -631,7 +696,7 @@ function render(){
       <ol class="items">${rows}</ol>${secMemo}
       <div class="done-line">${esc(s.title)} — ${p.t && p.d===p.t ? 'CHECKLIST COMPLETE' : `${p.t-p.d} ITEMS REMAINING`}</div>
     </section>`;
-  }).join('') + `<div style="margin-top:18px;display:flex;justify-content:center"><button type="button" class="tbtn" data-act="reset-all">${mode==='e'?'Emergency':'Normal'} 체크 전체 리셋</button></div>`;
+  }).join('') + (ci < all.length-1 ? nextHTML(all[ci+1].title) : '') + `<div style="margin-top:18px;display:flex;justify-content:center"><button type="button" class="tbtn" data-act="reset-all">${mode==='e'?'Emergency':'Normal'} 체크 전체 리셋</button></div>`;
   if (openEditor) { const ta = document.getElementById('ta-' + openEditor); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
 }
 
@@ -639,6 +704,7 @@ let resetArm = null;
 function onAct(e){
   const b = e.target.closest('[data-act]'); if (!b) return;
   const act = b.dataset.act, key = b.dataset.key;
+  if (act === 'next') { go(cur[mode] + 1); return; }
   if (act === 'toggle') {
     if (editing) return;
     if (store.struck[key]) return;
@@ -666,10 +732,12 @@ function onAct(e){
 }
 listEl.addEventListener('click', onAct);
 notesEl.addEventListener('click', onAct);
-chipsEl.addEventListener('click', e => {
-  const a = e.target.closest('a[data-sec]'); if (!a) return; e.preventDefault();
-  document.getElementById(a.dataset.sec)?.scrollIntoView({behavior:'smooth', block:'start'});
-});
+document.getElementById('prevS').onclick = () => { if (cur[mode] > 0) go(cur[mode] - 1); };
+document.getElementById('nextS').onclick = () => { if (cur[mode] < tocItems.length - 1) go(cur[mode] + 1); };
+document.getElementById('pickS').onclick = openToc;
+document.getElementById('tocShade').onclick = closeToc;
+document.getElementById('tocL').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; closeToc(); go(+b.dataset.i); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeToc(); });
 document.getElementById('tabN').onclick = () => { mode = 'n'; openEditor = null; saveUi(); render(); window.scrollTo(0,0); };
 document.getElementById('tabE').onclick = () => { mode = 'e'; openEditor = null; saveUi(); render(); window.scrollTo(0,0); };
 document.getElementById('tabL').onclick = () => { mode = 'l'; openEditor = null; saveUi(); render(); window.scrollTo(0,0); };
