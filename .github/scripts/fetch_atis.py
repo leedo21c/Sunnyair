@@ -109,12 +109,12 @@ def once(pg):
         data["error"] = repr(e)[:300]
         print("실패", data["error"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    # checked만 바뀐 경우 커밋을 줄이기 위해: 내용이 같으면 checked는 30분 단위로만 갱신
+    # checked만 바뀐 경우 커밋을 줄이기 위해: 내용이 같으면 checked는 10분 단위로만 갱신
     try:
         same = {k: v for k, v in data.items() if k != "checked"} == {k: v for k, v in old.items() if k != "checked"}
         if same and old.get("checked"):
             age = (datetime.datetime.fromisoformat(data["checked"]) - datetime.datetime.fromisoformat(old["checked"])).total_seconds()
-            if age < 1800:
+            if age < 600:
                 data["checked"] = old["checked"]
     except Exception:
         pass
