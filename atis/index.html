@@ -72,7 +72,7 @@ details .h .when{font-size:12px;color:var(--mute);margin-bottom:3px}
     <button type="button" id="rf">새로고침</button>
   </div>
   <div id="out"></div>
-  <p class="note">ATIS는 원문 그대로, 요약은 원문을 자동으로 풀어 쓴 것(오독 가능). 출처: atis.guru (서버가 2분마다 확인 · 화면은 1분마다 새로 읽음). 학습·참고용 — 실제 운항은 ATIS 126.4 / 공식 D-ATIS로 확인.</p>
+  <p class="note">ATIS는 원문 그대로, 요약은 원문을 자동으로 풀어 쓴 것(오독 가능). 출처: atis.guru (ACARS D-ATIS 중계, 보통 발행 후 5~15분 늦게 올라옴) · METAR: aviationweather.gov (서버가 2분마다 확인 · 화면은 1분마다 새로 읽음). 학습·참고용 — 실제 운항은 ATIS 126.4 / 공식 D-ATIS로 확인.</p>
 </div>
 <script>
 (function(){
@@ -234,17 +234,36 @@ function render(d){
     (readAt?' <span style="font-size:12px">· 불러옴 '+String(readAt.getHours()).padStart(2,"0")+":"+String(readAt.getMinutes()).padStart(2,"0")+":"+String(readAt.getSeconds()).padStart(2,"0")+'</span>':"");
   if(d.status!=="ok"&&d.error)html+='<div class="warnbox">'+esc(d.error)+(list.length?" — 아래는 마지막으로 받은 ATIS":"")+'</div>';
   if(chk>40)html+='<div class="warnbox">자동 수집이 '+Math.round(chk)+'분째 멈춰 있어요. 최신이 아닐 수 있음.</div>';
+  // ATIS보다 새 METAR가 나왔으면 최신 기상값을 먼저 보여 줌 (METAR는 30분마다 갱신)
+  var mt=metar.match(/\b\d{2}(\d{2})(\d{2})Z\b/),mAge=null;
+  if(mt){var n=new Date();mAge=(n.getUTCHours()*60+n.getUTCMinutes())-(+mt[1]*60+ +mt[2]);if(mAge<-5)mAge+=1440;}
+  var freshest=list.reduce(function(m,it){var a=issueAge(parse(it.text));return a!=null&&(m==null||a<m)?a:m;},null);
+  if(metar&&mAge!=null&&(freshest==null||mAge<freshest-5)){
+    var pm=parse(metar);
+    var w=pm.wdir!=null?(pm.wdir==="VRB"?"VRB":pm.wdir+"°")+" / "+pm.wspd+"kt"+(pm.wgst?" G"+pm.wgst:""):"—";
+    html+='<div class="card mcard"><h2>ATIS 이후 최신 METAR · '+zk(mt[1]+":"+mt[2]+"Z")+'</h2><div class="grid">'+
+      kv("바람",w,pm.wvar?"변동 "+pm.wvar:"")+kv("QNH",pm.qnh?pm.qnh+" hPa":"",pm.inhg?pm.inhg.toFixed(2)+" inHg":"")+
+      kv("시정",pm.cavok?"CAVOK":pm.vis!=null?(pm.vis>=9999?"10km 이상":pm.vis+"m"):"",pm.wx.length?esc(pm.wx.join(", ")):"")+
+      kv("구름 · 기온",(pm.cloud.length?pm.cloud.map(function(c){return c.c+" "+c.h.toLocaleString();}).join(" "):(pm.ncl||"—")),pm.t!=null?pm.t+"° / "+pm.td+"°":"")+
+      '</div><div class="note" style="margin:8px 0 0">'+esc(metar)+'</div></div>';
+  }
   list.forEach(function(it,i){
     var p=i?parse(it.text):p0;
     var ia=issueAge(p);
-    html+='<div class="sech"><span class="b">'+(p.letter||"?")+'</span><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+'</b><span>'+zk(p.time)+(ia!=null?" · 발행 "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
+    // 출발 ATIS가 한참 묵었고 더 새 ATIS가 있으면 접어 둠 (김포는 도착 ATIS에도 출발 활주로가 들어 있음)
+    if(/DEP/i.test(it.label)&&ia!=null&&ia>90&&freshest!=null&&freshest<ia-30){
+      html+='<div class="card"><details><summary>출발 ATIS '+(p.letter||"?")+' · '+zk(p.time)+' — 오래돼서 접어 둠 (출처 갱신 지연)</summary>'+
+        '<pre style="margin-top:10px">'+esc(it.text)+'</pre></details></div>';
+      return;
+    }
+    html+='<div class="sech"><span class="b">'+(p.letter||"?")+'</span><b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+'</b><span>'+zk(p.time)+(it.src?' · '+esc(it.src):'')+(ia!=null?" · 발행 "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
     if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+zk(p.time)+' 발행 — 오래된 정보일 수 있음 (atis.guru 갱신 지연)</div>';
     html+=summary(p);
     html+='<div class="card"><div class="row"><h2 style="margin:0">원문 (그대로)</h2><button class="mini" data-cp="'+i+'">복사</button></div>'+
       '<pre id="raw'+i+'">'+esc(it.text)+'</pre></div>';
   });
   if(!list.length&&metar)html+='<div class="card"><h2>ATIS 없음 — 대신 최신 METAR</h2><pre>'+esc(metar)+'</pre></div>'+summary(parse(metar));
-  else if(metar)html+='<div class="card"><h2>참고 METAR</h2><pre>'+esc(metar)+'</pre></div>';
+  else if(metar&&!/mcard/.test(html))html+='<div class="card"><h2>참고 METAR</h2><pre>'+esc(metar)+'</pre></div>';
   var hist=(d.history||[]).slice(list.length);
   if(hist.length)html+='<div class="card"><details><summary>지난 ATIS '+hist.length+'개</summary>'+hist.map(function(h){
     var p=parse(h.text);return '<div class="h"><div class="when">'+(p.letter?"INFO "+p.letter+" · ":"")+kst(h.seen)+' 수집</div><pre>'+esc(h.text)+'</pre></div>';}).join("")+'</details></div>';
@@ -275,7 +294,7 @@ function load(){
   });
 }
 // 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
-var BUILD="2026-12-11c";
+var BUILD="2026-12-11d";
 function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
 var rf=document.getElementById("rf");

@@ -57,7 +57,6 @@ def open_browser():
 # 여러 사이트에서 받아 도착/출발 ATIS별로 '가장 최신 발행'을 고른다
 SOURCES = [
     ("atis.guru", f"https://atis.guru/atis/{ICAO}"),
-    ("datis.rudicloud", f"https://datis.rudicloud.com/a/{ICAO}"),
 ]
 if os.environ.get("ATIS_EXTRA"):  # 시험용 추가 주소: "이름|URL,이름|URL"
     SOURCES += [tuple(x.split("|", 1)) for x in os.environ["ATIS_EXTRA"].split(",") if "|" in x]
