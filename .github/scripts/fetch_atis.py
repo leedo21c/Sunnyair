@@ -1,7 +1,7 @@
 """atis.guru의 RKSS D-ATIS 원문을 받아 wx/atis.json에 저장합니다.
 atis.guru는 자바스크립트(Blazor)로 화면을 그리므로 헤드리스 크롬(Playwright)으로 열어 글자를 읽습니다.
 실패하면 이전 값을 그대로 두고 error만 기록합니다. 'ATIS' 탭(atis/index.html)이 이 파일을 읽어요."""
-import json, os, re, sys, datetime
+import json, os, re, sys, time, subprocess, datetime
 
 ICAO = os.environ.get("ATIS_ICAO", "RKSS")
 URL = f"https://atis.guru/atis/{ICAO}"
@@ -46,29 +46,31 @@ def clean(t):
     return t.strip()
 
 
-def scrape():
+def open_browser():
     from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b = p.chromium.launch(args=["--no-sandbox"])
-        pg = b.new_page(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-                        locale="en-US")
-        pg.goto(URL, wait_until="domcontentloaded", timeout=60000)
-        res, none_msg = None, False
-        for _ in range(45):  # 최대 약 45초 대기 (Blazor 연결·렌더링)
-            pg.wait_for_timeout(1000)
-            res = pg.evaluate(JS_PICK)
-            if res["items"]:
+    pw = sync_playwright().start()
+    b = pw.chromium.launch(args=["--no-sandbox"])
+    pg = b.new_page(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+                    locale="en-US")
+    return pw, b, pg
+
+
+def scrape(pg):
+    pg.goto(URL + "?t=" + str(int(time.time())), wait_until="domcontentloaded", timeout=60000)
+    res, none_msg = None, False
+    for i in range(45):  # 최대 약 45초 대기 (Blazor 연결·렌더링)
+        pg.wait_for_timeout(1000)
+        res = pg.evaluate(JS_PICK)
+        if res["items"]:
+            break
+        if re.search(r"No ATIS available", res["body"], re.I):
+            none_msg = True
+            if i > 20:
                 break
-            if re.search(r"No ATIS available", res["body"], re.I):
-                none_msg = True
-                # 잠깐 더 기다려 본다 (로딩 중 문구일 수 있음)
-                if _ > 20:
-                    break
-        b.close()
-        return res, none_msg
+    return res, none_msg
 
 
-def main():
+def once(pg):
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
@@ -82,7 +84,7 @@ def main():
         "status": "ok", "error": "",
     }
     try:
-        res, none_msg = scrape()
+        res, none_msg = scrape(pg)
         items = [{"label": clean(i.get("label", "")), "text": clean(i["text"])} for i in (res or {}).get("items", [])]
         if items:
             changed = [i["text"] for i in items] != [i["text"] for i in data["atis"]]
@@ -117,6 +119,54 @@ def main():
     except Exception:
         pass
     json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def git(*a):
+    return subprocess.run(["git", *a], capture_output=True, text=True)
+
+
+def commit_push():
+    git("add", "wx/atis.json")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("commit", "-q", "-m", "RKSS ATIS 자동 갱신")
+    for _ in range(5):
+        if git("pull", "--rebase", "-X", "theirs", "-q", "origin", "main").returncode == 0 and git("push", "-q").returncode == 0:
+            print("푸시 완료"); return
+        git("rebase", "--abort"); time.sleep(5)
+    print("푸시 실패")
+
+
+def main():
+    # LOOP_MIN이 있으면 그 시간(분) 동안 EVERY_SEC 간격으로 계속 확인하며 바뀔 때마다 바로 커밋
+    loop_min = float(os.environ.get("LOOP_MIN") or 0)
+    every = int(os.environ.get("EVERY_SEC") or 120)
+    end = time.time() + loop_min * 60
+    pw, b, pg = open_browser()
+    n = 0
+    try:
+        while True:
+            n += 1
+            try:
+                once(pg)
+            except Exception as e:
+                print("반복 오류", repr(e)[:200])
+                try:
+                    b.close()
+                except Exception:
+                    pass
+                pw.stop(); pw, b, pg = open_browser()
+            if loop_min:
+                commit_push()
+            if time.time() + every > end:
+                break
+            time.sleep(every)
+    finally:
+        try:
+            b.close(); pw.stop()
+        except Exception:
+            pass
+    print("확인 횟수", n)
 
 
 if __name__ == "__main__":

@@ -1,7 +1,10 @@
 name: RKSS D-ATIS 갱신
+# GitHub 예약 실행(cron)은 늦거나 아예 안 돌 때가 많아서,
+# 한 번 시작되면 약 5시간 50분 동안 2분마다 atis.guru를 확인하고(바뀌면 즉시 커밋),
+# 끝날 때 스스로 다음 실행을 이어 붙입니다. cron은 사슬이 끊겼을 때 되살리는 예비용.
 on:
   schedule:
-    - cron: "*/10 * * * *"   # GitHub 예약은 몇 분 늦게 돌 수 있음
+    - cron: "17 */2 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -10,13 +13,14 @@ on:
       - .github/scripts/fetch_atis.py
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: atis
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,17 +32,16 @@ jobs:
         run: |
           pip install -q playwright
           python -m playwright install --with-deps chromium
-      - run: python .github/scripts/fetch_atis.py
-      - name: 변경 시 커밋
+      - name: 2분 간격으로 계속 확인
         run: |
           git config user.name "wx-bot"
           git config user.email "wx-bot@users.noreply.github.com"
-          git add wx/atis.json
-          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
-          git commit -m "RKSS ATIS 자동 갱신"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs -q origin main && git push && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo "푸시 실패"; exit 1
+          python .github/scripts/fetch_atis.py
+        env:
+          LOOP_MIN: "345"
+          EVERY_SEC: "120"
+      - name: 다음 실행 이어 붙이기
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run atis.yml --ref main -R ${{ github.repository }}
