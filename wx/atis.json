@@ -1,0 +1,10 @@
+{
+ "icao": "RKSS",
+ "source": "https://atis.guru/atis/RKSS",
+ "checked": "",
+ "updated": "",
+ "atis": [],
+ "history": [],
+ "status": "fail",
+ "error": "첫 자동 수집 대기 중"
+}

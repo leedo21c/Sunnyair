@@ -1,0 +1,44 @@
+name: RKSS D-ATIS 갱신
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # GitHub 예약은 몇 분 늦게 돌 수 있음
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/atis.yml
+      - .github/scripts/fetch_atis.py
+permissions:
+  contents: write
+concurrency:
+  group: atis
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright 설치
+        run: |
+          pip install -q playwright
+          python -m playwright install --with-deps chromium
+      - run: python .github/scripts/fetch_atis.py
+      - name: 변경 시 커밋
+        run: |
+          git config user.name "wx-bot"
+          git config user.email "wx-bot@users.noreply.github.com"
+          git add wx/atis.json
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "RKSS ATIS 자동 갱신"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs -q origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          echo "푸시 실패"; exit 1

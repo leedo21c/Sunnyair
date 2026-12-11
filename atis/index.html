@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RKSS ATIS">
+<meta name="theme-color" content="#0b6e82">
+<link rel="icon" href="../sunny/icon-192.png">
+<link rel="apple-touch-icon" href="../sunny/icon-180.png">
+<title>RKSS D-ATIS</title>
+<style>
+:root{
+  --bg:#f2f6f7; --surface:#fff; --ink:#152127; --mute:#5f6f77; --line:#dbe4e7;
+  --acc:#0b6e82; --acc-ink:#fff; --soft:#e3f1f4;
+  --warn:#9a5b00; --warn-bg:#fff3dc; --bad:#b02a20; --bad-bg:#fcebe9; --ok:#1c6f3e; --ok-bg:#e5f3ea;
+  --sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,"DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e1416; --surface:#162024; --ink:#e6eef0; --mute:#93a5ad; --line:#26353b;
+  --acc:#3fb3c9; --acc-ink:#05252c; --soft:#14313a;
+  --warn:#f2bf66; --warn-bg:#33270f; --bad:#ff8f85; --bad-bg:#391613; --ok:#82d3a0; --ok-bg:#122d1d; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.wrap{max-width:760px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left)) 90px max(14px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.letter{flex:none;width:64px;height:64px;border-radius:14px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;
+  font:800 36px/1 var(--sans)}
+.letter small{display:block;font-size:9px;font-weight:700;letter-spacing:.1em;margin-top:-14px}
+.ttl b{font-size:19px;display:block}
+.ttl span{font-size:13px;color:var(--mute)}
+.top button{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 13px var(--sans);
+  padding:8px 12px;border-radius:10px;cursor:pointer}
+.age{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok)}
+.age.old{background:var(--warn-bg);color:var(--warn)} .age.dead{background:var(--bad-bg);color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card h2{font-size:14px;margin:0 0 8px;color:var(--acc);letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.kv{background:var(--soft);border-radius:10px;padding:8px 10px;min-height:58px}
+.kv .k{font-size:11.5px;color:var(--mute);font-weight:600}
+.kv .v{font-size:17px;font-weight:800;line-height:1.3}
+.kv .s{font-size:12px;color:var(--mute)}
+.kv.wide{grid-column:1/-1}
+.rwy{display:flex;flex-wrap:wrap;gap:6px}
+.rwy span{font:800 15px var(--sans);padding:4px 10px;border-radius:8px;background:var(--acc);color:var(--acc-ink)}
+.rwy span i{font-style:normal;font-weight:600;font-size:11px;opacity:.85;margin-right:4px}
+ul.rmk{margin:0;padding-left:18px} ul.rmk li{margin:3px 0;font-size:14.5px}
+ul.rmk li.hot{color:var(--bad);font-weight:600}
+pre{margin:0;white-space:pre-wrap;font:14px/1.55 var(--mono);background:var(--soft);padding:10px 12px;border-radius:10px;user-select:text}
+.lbl{font-size:12px;font-weight:700;color:var(--mute);margin:8px 0 4px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.mini{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--sans);padding:5px 10px;border-radius:8px;cursor:pointer}
+.note{font-size:12.5px;color:var(--mute);margin:6px 2px}
+.warnbox{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600}
+details summary{cursor:pointer;font-weight:700;color:var(--acc);font-size:14px}
+details .h{margin-top:10px}
+details .h .when{font-size:12px;color:var(--mute);margin-bottom:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="letter" id="ltr"><div>–</div></div>
+    <div class="ttl"><b>RKSS 김포 D-ATIS</b><span id="sub">불러오는 중…</span></div>
+    <button type="button" id="rf">새로고침</button>
+  </div>
+  <div id="out"></div>
+  <p class="note">출처: atis.guru (자동 수집 약 10분 간격 · 화면은 1분마다 확인). 학습·참고용 — 실제 운항은 ATIS 126.4 / 공식 D-ATIS로 확인.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var SRC="../wx/atis.json", WX="../wx/latest.json";
+var RWY_HDG={"14":143,"32":323}; // 김포 활주로 자방위(대략)
+var PH={ALFA:"A",ALPHA:"A",BRAVO:"B",CHARLIE:"C",DELTA:"D",ECHO:"E",FOXTROT:"F",GOLF:"G",HOTEL:"H",INDIA:"I",JULIETT:"J",JULIET:"J",KILO:"K",LIMA:"L",MIKE:"M",NOVEMBER:"N",OSCAR:"O",PAPA:"P",QUEBEC:"Q",ROMEO:"R",SIERRA:"S",TANGO:"T",UNIFORM:"U",VICTOR:"V",WHISKEY:"W",XRAY:"X","X-RAY":"X",YANKEE:"Y",ZULU:"Z"};
+var out=document.getElementById("out"), ltr=document.getElementById("ltr"), sub=document.getElementById("sub");
+var last=null, metar="";
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function num(s){if(s==null)return null;s=String(s).replace(/^M/,"-");var n=parseFloat(s);return isNaN(n)?null:n;}
+function kst(iso){var d=new Date(iso);if(isNaN(d))return"";var k=new Date(d.getTime()+9*3600e3);
+  return String(k.getUTCHours()).padStart(2,"0")+":"+String(k.getUTCMinutes()).padStart(2,"0")+" KST";}
+function ago(iso){var m=Math.round((Date.now()-new Date(iso))/60000);if(isNaN(m))return"";if(m<1)return"방금";if(m<60)return m+"분 전";var h=Math.floor(m/60);return h+"시간 "+(m%60)+"분 전";}
+
+// ── 원문 → 요약 ─────────────────────────────────────
+function parse(raw){
+  var T=" "+raw.toUpperCase().replace(/\s+/g," ")+" ", r={raw:raw};
+  var m;
+  // 정보 부호
+  m=T.match(/\b(?:INFO(?:RMATION)?|ATIS)\s+([A-Z])\b/)||T.match(/\bINFO(?:RMATION)?\s+(ALFA|ALPHA|BRAVO|CHARLIE|DELTA|ECHO|FOXTROT|GOLF|HOTEL|INDIA|JULIETT?|KILO|LIMA|MIKE|NOVEMBER|OSCAR|PAPA|QUEBEC|ROMEO|SIERRA|TANGO|UNIFORM|VICTOR|WHISKEY|X-?RAY|YANKEE|ZULU)\b/);
+  if(m)r.letter=PH[m[1]]||m[1];
+  // 관측 시각
+  m=T.match(/\b\d{2}(\d{4})Z\b/)||T.match(/\b(\d{4})\s?(?:Z|UTC)\b/)||T.match(/\bTIME\s+(\d{4})\b/);
+  if(m)r.time=m[1].slice(0,2)+":"+m[1].slice(2)+"Z";
+  // 활주로
+  var arr=[],dep=[],any=[];
+  T.split(/[.,;]| (?=DEP(?:ARTURE)?\b)| (?=ARR(?:IVAL)?\b)/).forEach(function(seg){
+    var rw=seg.match(/\b(?:RWY|RUNWAY)S?\s*((?:\d{2}[LRC]?\b(?:\s*(?:\/|AND|,)\s*|\s+(?=\d{2}[LRC]?\b))?)+)/);
+    if(!rw)return;
+    var list=rw[1].match(/\d{2}[LRC]?/g)||[];
+    var isA=/\b(ARR|ARRIVAL|LDG|LANDING|LAND|APCH|APPROACH|EXP(?:ECT)?)\b/.test(seg),
+        isD=/\b(DEP|DEPARTURE|DEPARTING|TKOF|TAKE ?-?OFF)\b/.test(seg);
+    if(/\b(CLSD|CLOSED|U\/S|WIP)\b/.test(seg))return;
+    list.forEach(function(x){
+      if(isA&&arr.indexOf(x)<0)arr.push(x);
+      if(isD&&dep.indexOf(x)<0)dep.push(x);
+      if(!isA&&!isD&&/\b(IN USE|USE|ACTIVE)\b/.test(seg)&&any.indexOf(x)<0)any.push(x);
+    });
+  });
+  r.arr=arr;r.dep=dep;r.any=any;
+  // 접근 방식
+  m=T.match(/\b((?:ILS|LOC|RNP|RNAV(?:\s*\(GNSS\))?|VOR|GNSS|VISUAL)(?:\s*[YZ])?(?:\s*(?:OR|\/)\s*(?:ILS|LOC|RNP|RNAV|VOR|VISUAL))?)\s*(?:APCH|APPROACH)/);
+  if(m)r.apch=m[1].trim();
+  // 바람
+  m=T.match(/\bWIND\s+(\d{3}|VRB|VARIABLE|CALM)(?:\s*(?:DEG(?:REES)?|°))?\s*(?:\/|AT)?\s*(\d{1,3})?\s*(?:KT|KTS|KNOTS)?(?:\s*(?:GUSTS?|MAX|G)\s*(\d{1,3})\s*(?:KT|KTS|KNOTS)?)?/)
+    ||T.match(/\s(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/);
+  if(m){r.wdir=/VAR|VRB/.test(m[1])?"VRB":m[1]==="CALM"?"CALM":m[1];r.wspd=num(m[2]);r.wgst=num(m[3]);if(r.wdir==="CALM")r.wspd=0;}
+  m=T.match(/\b(\d{3})V(\d{3})\b/)||T.match(/\bVARIABLE\s+(?:BETWEEN|BTN)\s+(\d{3})\s*(?:DEG(?:REES)?)?\s*(?:AND|-)\s*(\d{3})/)||T.match(/\bVRB\s+(?:BTN|BETWEEN)\s+(\d{3})\s*(?:AND|-)\s*(\d{3})/);
+  if(m)r.wvar=m[1]+"°–"+m[2]+"°";
+  // 시정
+  if(/\bCAVOK\b/.test(T))r.cavok=true;
+  m=T.match(/\bVIS(?:IBILITY)?\s+(\d+(?:\.\d+)?)\s*(KM|KILOMETERS?|M|METERS?)?\b/);
+  if(m){var v=num(m[1]),u=(m[2]||"").charAt(0);r.vis=(u==="K"||(!u&&v<100))?v*1000:v;}
+  else{m=T.match(/KT\s+(?:\d{3}V\d{3}\s+)?(\d{4})\b/);if(m)r.vis=num(m[1]);}
+  m=T.match(/\bRVR[^.]*/);if(m)r.rvr=m[0].trim();
+  // 현재 일기
+  var WXW={"TS":"뇌우","TSRA":"뇌우·비","SHRA":"소나기","RA":"비","DZ":"이슬비","SN":"눈","SHSN":"소낙눈","SG":"쌀알눈","PL":"얼음싸라기","GR":"우박","GS":"싸락우박","BR":"박무","FG":"안개","FZFG":"착빙안개","HZ":"연무","FU":"연기","DU":"먼지","SA":"모래","SQ":"스콜","RASN":"진눈깨비","FZRA":"어는비","FZDZ":"어는이슬비"};
+  var wx=[];
+  (T.match(/\s(?:\+|-|VC)?(?:TS|SH|FZ|BL|DR|MI|BC|PR)?(?:RA|DZ|SN|SG|PL|GR|GS|BR|FG|HZ|FU|DU|SA|SQ|TS)+(?=\s)/g)||[]).forEach(function(w){
+    w=w.trim();if(/^(SA|TS)$/.test(w)&&!/\bWX\b|WEATHER/.test(T))return;
+    var core=w.replace(/^[+\-]|^VC/,""),ko=WXW[core]||WXW[core.slice(-2)]||"";
+    var it=(w[0]==="+"?"강한 ":w[0]==="-"?"약한 ":/^VC/.test(w)?"주변 ":"")+ko;
+    wx.push(w+(ko?" ("+it.trim()+")":""));
+  });
+  [["THUNDERSTORM","뇌우"],["SHOWERS?","소나기"],["LIGHT RAIN","약한 비"],["HEAVY RAIN","강한 비"],["\\bRAIN\\b","비"],["SNOW","눈"],["MIST","박무"],["\\bHAZE\\b","연무"],["\\bFOG\\b","안개"],["DRIZZLE","이슬비"]]
+    .forEach(function(p){if(new RegExp(p[0]).test(T)&&!wx.some(function(x){return x.indexOf(p[1])>=0;}))wx.push(p[1]);});
+  r.wx=wx;
+  // 구름
+  var cl=[];var re=/\b(FEW|SCT|BKN|OVC|SCATTERED|BROKEN|OVERCAST)\s*(\d{3,5})\s*(FT|FEET|M)?\s*(CB|TCU)?/g;
+  var AB={SCATTERED:"SCT",BROKEN:"BKN",OVERCAST:"OVC"};
+  while((m=re.exec(T))){var h=num(m[2]);if(!m[3]&&m[2].length===3)h*=100;if(m[3]==="M")h=Math.round(h*3.281/100)*100;
+    cl.push({c:AB[m[1]]||m[1],h:h,cb:m[4]||""});}
+  if(!cl.length){m=T.match(/\b(NSC|SKC|NCD|CLR|NO SIG(?:NIFICANT)? CLOUD)/);if(m)r.ncl=m[1];}
+  r.cloud=cl;
+  // 기온/이슬점
+  m=T.match(/\bT(?:EMP(?:ERATURE)?)?\s*(M?-?\d{1,2})\b[^.]{0,20}?\bDEW\s*(?:POINT|PT)?\s*(M?-?\d{1,2})/)||T.match(/\s(M?\d{2})\/(M?\d{2})\s/);
+  if(m){r.t=num(m[1]);r.td=num(m[2]);}
+  // QNH
+  m=T.match(/\bQNH\s*(\d{3,4})/)||T.match(/\bQ(\d{4})\b/);if(m)r.qnh=num(m[1]);
+  m=T.match(/\b(\d{2}\.\d{2})\s*(?:INS|INCHES|IN)\b/)||T.match(/\bA(\d{2})(\d{2})\b/);
+  if(m)r.inhg=m[2]?num(m[1]+"."+m[2]):num(m[1]);
+  if(r.qnh&&!r.inhg)r.inhg=Math.round(r.qnh*0.02953*100)/100;
+  // 전이고도/전이층
+  m=T.match(/\bTRANS(?:ITION)?\s*LEVEL\s*(?:FL)?\s*(\d{2,3})|\bTL\s*(?:FL)?\s*(\d{2,3})\b/);if(m)r.tl="FL"+(m[1]||m[2]);
+  m=T.match(/\bTRANS(?:ITION)?\s*ALT(?:ITUDE)?\s*(\d{3,5})/);if(m)r.ta=m[1]+"ft";
+  // 주의사항 (폐쇄·공사·윈드시어·조류 등)
+  var HOT=/\b(CLSD|CLOSED|U\/S|UNSERVICEABLE|NOT AVBL|NOT AVAILABLE|WIP|WORK IN PROGRESS|CONST|WS|WIND ?SHEAR|BIRD|BRAKING|RWYCC|CONTAMINATED|WET|SNOW|ICE|CAUTION|CRANE|OBST|DE-?ICING|LOW VIS|LVP)\b/;
+  var rmk=[];
+  raw.replace(/\s+/g," ").split(/\.\s+/).forEach(function(s){
+    s=s.trim().replace(/\.$/,"");if(!s)return;var U=s.toUpperCase();
+    if(/^(ADVISE|ACKNOWLEDGE|INFORM|CONFIRM)\b/.test(U)&&/INFO|ATIS/.test(U)){r.contact=s;return;}
+    if(HOT.test(U)||/\b(NOTAM|TWY|TAXIWAY|APRON|STAND|SPOT|PAPI|ILS|GP|LOC|LLZ|DME|VOR)\b/.test(U)&&/\b(CLSD|CLOSED|U\/S|OUT OF SERVICE|NOT AVBL|UNSERVICEABLE|WIP)\b/.test(U))
+      rmk.push({t:s,hot:/\b(WS|WIND ?SHEAR|CLSD|CLOSED|U\/S|LVP|ICE|CONTAMINATED)\b/.test(U)});
+  });
+  r.rmk=rmk;
+  return r;
+}
+
+function comp(wdir,wspd,rwy){
+  if(wdir==null||wspd==null||isNaN(+wdir))return"";
+  var base=rwy.slice(0,2),hdg=RWY_HDG[base]||(+base*10);
+  var a=(+wdir-hdg)*Math.PI/180,hw=Math.round(wspd*Math.cos(a)),xw=Math.round(wspd*Math.sin(a));
+  return rwy+": "+(hw>=0?"정풍 "+hw:"배풍 "+(-hw))+"kt · 측풍 "+Math.abs(xw)+"kt"+(xw?(xw>0?" (우)":" (좌)"):"");
+}
+
+function kv(k,v,s,wide){return '<div class="kv'+(wide?" wide":"")+'"><div class="k">'+k+'</div><div class="v">'+(v||"—")+'</div>'+(s?'<div class="s">'+s+'</div>':"")+'</div>';}
+
+function summary(p){
+  var h="";
+  var rw="";
+  if(p.arr.length)rw+=p.arr.map(function(x){return '<span><i>ARR</i>'+x+'</span>';}).join("");
+  if(p.dep.length)rw+=p.dep.map(function(x){return '<span><i>DEP</i>'+x+'</span>';}).join("");
+  if(!rw&&p.any.length)rw=p.any.map(function(x){return '<span>'+x+'</span>';}).join("");
+  h+=kv("사용 활주로",rw?'<div class="rwy">'+rw+'</div>':"",p.apch?"접근: "+esc(p.apch):"",true);
+  var wind=p.wdir==="CALM"||(p.wspd===0)?"CALM":p.wdir!=null?(p.wdir==="VRB"?"VRB":p.wdir+"°")+" / "+(p.wspd!=null?p.wspd:"?")+"kt"+(p.wgst?" G"+p.wgst:""):"";
+  var by={};(p.arr.concat(p.dep).length?p.arr.concat(p.dep):p.any).forEach(function(x){var b=x.slice(0,2);(by[b]=by[b]||[]).indexOf(x)<0&&by[b].push(x);});
+  var cs=Object.keys(by).map(function(b){var c=comp(p.wdir,p.wgst||p.wspd,b);return c?by[b].join("·")+c.slice(2):"";}).filter(Boolean);
+  h+=kv("바람",wind,(p.wvar?"변동 "+p.wvar+"<br>":"")+cs.join("<br>")+(p.wgst&&cs.length?"<br>(성분은 돌풍 기준)":""),false);
+  var vis=p.cavok?"CAVOK":p.vis!=null?(p.vis>=9999?"10km 이상":p.vis>=5000?(p.vis/1000)+"km":p.vis+"m"):"";
+  h+=kv("시정",vis,p.rvr?esc(p.rvr):(p.wx.length?esc(p.wx.join(", ")):""));
+  var cl=p.cloud.length?p.cloud.map(function(c){return c.c+" "+c.h.toLocaleString()+"ft"+(c.cb?" "+c.cb:"");}).join("<br>"):(p.ncl||(p.cavok?"NSC":""));
+  var ceil=p.cloud.filter(function(c){return c.c==="BKN"||c.c==="OVC";})[0];
+  h+=kv("구름",cl,ceil?"실링 "+ceil.h.toLocaleString()+"ft ("+Math.round(ceil.h*0.3048)+"m)":"");
+  var sp=(p.t!=null&&p.td!=null)?p.t-p.td:null;
+  h+=kv("기온 / 이슬점",p.t!=null?p.t+"° / "+(p.td!=null?p.td+"°":"?"):"",sp!=null?"차이 "+sp+"°"+(sp<=2?" — 안개·저시정 주의":""):"");
+  h+=kv("QNH",p.qnh?p.qnh+" hPa":"",p.inhg?p.inhg.toFixed(2)+" inHg":"");
+  if(p.tl||p.ta)h+=kv("전이",p.tl||"",p.ta?"전이고도 "+p.ta:"");
+  if(p.wx.length&&p.rvr)h+=kv("현재 일기",esc(p.wx.join(", ")),"",true);
+  var rm=p.rmk.length?'<ul class="rmk">'+p.rmk.map(function(x){return '<li'+(x.hot?' class="hot"':"")+'>'+esc(x.t)+'</li>';}).join("")+'</ul>':'<span class="s">특이사항 없음 (원문 확인)</span>';
+  return '<div class="card"><h2>요약</h2><div class="grid">'+h+'</div></div>'+
+    '<div class="card"><h2>주의 · 특이사항</h2>'+rm+(p.contact?'<div class="note">'+esc(p.contact)+'</div>':"")+'</div>';
+}
+
+function render(d){
+  var html="",list=d.atis||[];
+  var stale=d.updated?(Date.now()-new Date(d.updated))/60000:1e9;
+  var chk=d.checked?(Date.now()-new Date(d.checked))/60000:1e9;
+  var p0=list.length?parse(list[0].text):null;
+  ltr.innerHTML='<div>'+(p0&&p0.letter?p0.letter:"–")+'</div>'+(p0&&p0.letter?'':'');
+  var tag=chk>40?"dead":stale>45?"old":"";
+  sub.innerHTML=(p0&&p0.time?p0.time+" · ":"")+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
+    (d.checked?' <span style="font-size:12px">· 확인 '+ago(d.checked)+'</span>':"");
+  if(d.status!=="ok"&&d.error)html+='<div class="warnbox">'+esc(d.error)+(list.length?" — 아래는 마지막으로 받은 ATIS":"")+'</div>';
+  if(chk>40)html+='<div class="warnbox">자동 수집이 '+Math.round(chk)+'분째 멈춰 있어요. 최신이 아닐 수 있음.</div>';
+  list.forEach(function(it,i){
+    var p=i?parse(it.text):p0;
+    if(list.length>1)html+='<div class="lbl">'+esc(it.label||("ATIS "+(i+1)))+(p.letter?" · INFO "+p.letter:"")+'</div>';
+    html+=summary(p);
+    html+='<div class="card"><div class="row"><h2 style="margin:0">원문 (그대로)</h2><button class="mini" data-cp="'+i+'">복사</button></div>'+
+      '<pre id="raw'+i+'">'+esc(it.text)+'</pre></div>';
+  });
+  if(!list.length&&metar)html+='<div class="card"><h2>ATIS 없음 — 대신 최신 METAR</h2><pre>'+esc(metar)+'</pre></div>'+summary(parse(metar));
+  else if(metar)html+='<div class="card"><h2>참고 METAR</h2><pre>'+esc(metar)+'</pre></div>';
+  var hist=(d.history||[]).slice(list.length);
+  if(hist.length)html+='<div class="card"><details><summary>지난 ATIS '+hist.length+'개</summary>'+hist.map(function(h){
+    var p=parse(h.text);return '<div class="h"><div class="when">'+(p.letter?"INFO "+p.letter+" · ":"")+kst(h.seen)+' 수집</div><pre>'+esc(h.text)+'</pre></div>';}).join("")+'</details></div>';
+  out.innerHTML=html;
+  out.querySelectorAll("[data-cp]").forEach(function(b){b.onclick=function(){
+    var t=list[+b.dataset.cp].text;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="복사됨";setTimeout(function(){b.textContent="복사";},1500);})
+      .catch(function(){var r=document.createRange();r.selectNodeContents(document.getElementById("raw"+b.dataset.cp));var s=getSelection();s.removeAllRanges();s.addRange(r);});
+  };});
+}
+
+function load(){
+  var t="?t="+Date.now();
+  Promise.all([
+    fetch(SRC+t,{cache:"no-store"}).then(function(r){if(!r.ok)throw r.status;return r.json();}),
+    fetch(WX+t,{cache:"no-store"}).then(function(r){return r.json();}).catch(function(){return null;})
+  ]).then(function(a){
+    try{metar=a[1].airports.RKSS.metar||"";}catch(e){}
+    last=a[0];render(last);try{localStorage.setItem("atis-last",JSON.stringify({d:last,m:metar}));}catch(e){}
+  }).catch(function(){
+    var c=null;try{c=JSON.parse(localStorage.getItem("atis-last"));}catch(e){}
+    if(c){metar=c.m||"";render(c.d);out.insertAdjacentHTML("afterbegin",'<div class="warnbox">오프라인 — 저장해 둔 마지막 값</div>');}
+    else out.innerHTML='<div class="warnbox">ATIS 데이터를 아직 받지 못했어요. (첫 자동 수집 전이거나 네트워크 문제)</div>';
+  });
+}
+document.getElementById("rf").onclick=load;
+load();
+setInterval(function(){if(!document.hidden)load();},60000);
+setInterval(function(){if(last&&!document.hidden)render(last);},30000); // "n분 전" 표시만 갱신
+document.addEventListener("visibilitychange",function(){if(!document.hidden)load();});
+})();
+</script>
+</body></html>

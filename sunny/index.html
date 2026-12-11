@@ -15,7 +15,7 @@
 <style>
 :root{
   --bg:#ffffff; --line:#e3e6ea; --ink:#1b2430; --mute:#8a94a3;
-  --c90a:#155c3b; --e90:#173058; --c208:#2f8a22; --lim:#7d2320; --rkss:#c2540a;
+  --c90a:#155c3b; --e90:#173058; --c208:#2f8a22; --lim:#7d2320; --rkss:#c2540a; --atis:#0b6e82;
   --acc:var(--c90a);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -29,13 +29,13 @@ header .now{margin-left:auto;font-size:13px;font-weight:700;color:var(--acc);let
 main{flex:1;position:relative;min-height:0}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden}
 iframe.on{visibility:visible}
-nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;
+nav{flex:none;display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:#fff;
   padding:4px max(6px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 4px) max(6px,env(safe-area-inset-left))}
 nav button{appearance:none;border:0;background:none;font:inherit;color:var(--mute);
   display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 4px;border-radius:10px;cursor:pointer}
-nav .chip{min-width:44px;height:26px;padding:0 6px;border-radius:8px;display:grid;place-items:center;
+nav .chip{min-width:40px;height:26px;padding:0 6px;border-radius:8px;display:grid;place-items:center;
   font-size:12px;font-weight:800;letter-spacing:.02em;color:#fff;background:#c4cad3;transition:background .15s}
-nav .lbl{font-size:10.5px;font-weight:600}
+nav .lbl{font-size:10px;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
 nav button.on{color:var(--ink)}
 nav button.on .chip{background:var(--c)}
 @media (prefers-color-scheme:dark){
@@ -63,7 +63,8 @@ nav button.on .chip{background:var(--c)}
     {id:"e90",  path:"../e90/",       chip:"E90",  lbl:"체크리스트", title:"E90 CHECKLIST",  c:"var(--e90)"},
     {id:"c208", path:"../c208/",      chip:"C208", lbl:"체크리스트", title:"C208 CHECKLIST", c:"var(--c208)"},
     {id:"lim",  path:"../poh/",       chip:"LIMIT",lbl:"C90A 리미트", title:"C90A LIMITATION", c:"var(--lim)"},
-    {id:"rkss", path:"../rkss/",      chip:"RKSS", lbl:"김포·교신", title:"RKSS 김포",       c:"var(--rkss)"}
+    {id:"rkss", path:"../rkss/",      chip:"RKSS", lbl:"김포·교신", title:"RKSS 김포",       c:"var(--rkss)"},
+    {id:"atis", path:"../atis/",      chip:"ATIS", lbl:"김포 D-ATIS", title:"RKSS D-ATIS",    c:"var(--atis)"}
   ];
   var KEY="sunny-hub-tab";
   var stage=document.getElementById("stage"), tabs=document.getElementById("tabs"), now=document.getElementById("now");
