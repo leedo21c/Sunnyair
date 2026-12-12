@@ -49,6 +49,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);w
 .rwy{display:flex;flex-wrap:wrap;gap:6px}
 .rwy span{font:800 15px var(--sans);padding:4px 10px;border-radius:8px;background:var(--acc);color:var(--acc-ink)}
 .rwy span i{font-style:normal;font-weight:600;font-size:11px;opacity:.85;margin-right:4px}
+.fq{display:flex;flex-wrap:nowrap;gap:8px;margin-top:2px}
+.fq span{flex:1;min-width:0;white-space:nowrap;font:800 18px var(--mono);letter-spacing:-.01em}
+.fq span i{font:700 11.5px var(--sans);color:var(--mute);font-style:normal;margin-right:6px}
 ul.rmk{margin:0;padding-left:18px} ul.rmk li{margin:3px 0;font-size:14.5px}
 ul.rmk li.hot{color:var(--bad);font-weight:600}
 pre{margin:0;white-space:pre-wrap;font:14px/1.55 var(--mono);background:var(--soft);padding:10px 12px;border-radius:10px;user-select:text}
@@ -225,6 +228,7 @@ function summary(p){
   if(p.dep.length)rw+=p.dep.map(function(x){return '<span><i>DEP</i>'+x+'</span>';}).join("");
   if(!rw&&p.any.length)rw=p.any.map(function(x){return '<span>'+x+'</span>';}).join("");
   h+=kv("사용 활주로",rw?'<div class="rwy">'+rw+'</div>':"",p.apch?"접근: "+esc(p.apch):"",true);
+  if(p.freq&&p.freq.length)h+=kv("주파수",'<div class="fq">'+p.freq.map(function(f){var x=f.split(" ");return '<span><i>'+x[0]+'</i>'+x[1]+'</span>';}).join("")+'</div>',"",true);
   var wind=p.wdir==="CALM"||(p.wspd===0)?"CALM":p.wdir!=null?(p.wdir==="VRB"?"VRB":p.wdir+"°")+" / "+(p.wspd!=null?p.wspd:"?")+"kt"+(p.wgst?" G"+p.wgst:""):"";
   var by={};(p.arr.concat(p.dep).length?p.arr.concat(p.dep):p.any).forEach(function(x){var b=x.slice(0,2);(by[b]=by[b]||[]).indexOf(x)<0&&by[b].push(x);});
   var cs=Object.keys(by).map(function(b){var c=comp(p.wdir,p.wgst||p.wspd,b);return c?by[b].join("·")+c.slice(2):"";}).filter(Boolean);
@@ -238,7 +242,6 @@ function summary(p){
   h+=kv("기온 / 이슬점",p.t!=null?p.t+"° / "+(p.td!=null?p.td+"°":"?"):"",sp!=null?"차이 "+sp+"°"+(sp<=2?" — 안개·저시정 주의":""):"");
   h+=kv("QNH",p.qnh?p.qnh+" hPa":"",p.inhg?p.inhg.toFixed(2)+" inHg":"");
   if(p.tl||p.ta)h+=kv("전이",p.tl||"",p.ta?"전이고도 "+p.ta:"");
-  if(p.freq&&p.freq.length)h+=kv("주파수",p.freq.join("<br>"),"");
   if(p.trend)h+=kv("추세(TREND)",esc(p.trend),p.trend==="NOSIG"?"2시간 내 큰 변화 없음":"");
   if(p.wx.length&&p.rvr)h+=kv("현재 일기",esc(p.wx.join(", ")),"",true);
   var rm=p.rmk.length?'<ul class="rmk">'+p.rmk.map(function(x){return '<li'+(x.hot?' class="hot"':"")+'>'+esc(x.t)+'</li>';}).join("")+'</ul>':'<span class="s">특이사항 없음 (원문 확인)</span>';
@@ -311,7 +314,7 @@ function load(){
   });
 }
 // 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
-var BUILD="2026-12-12a";
+var BUILD="2026-12-12b";
 function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
 var rf=document.getElementById("rf");
