@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b5bab">
+<link rel="icon" href="../sunny/icon-192.png">
+<link rel="apple-touch-icon" href="../sunny/icon-180.png">
+<title>인공강우 · 한국/미국</title>
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#fff; --ink:#18202e; --mute:#5d6677; --line:#dde2ec;
+  --acc:#3b5bab; --acc-ink:#fff; --soft:#e8eefa;
+  --kr:#c0392b; --kr-bg:#fbeceb; --us:#1f4f9c; --us-bg:#e8f0fb;
+  --warn:#8a5a00; --warn-bg:#fff3dc;
+  --sans:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f131a; --surface:#171d27; --ink:#e7ebf3; --mute:#97a1b3; --line:#283041;
+  --acc:#7d9be6; --acc-ink:#0b1430; --soft:#1c2436;
+  --kr:#ff8f82; --kr-bg:#3a1a17; --us:#8db4ff; --us-bg:#16243d;
+  --warn:#f2c066; --warn-bg:#33270f; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:58px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);word-break:keep-all;overflow-wrap:anywhere}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding:10px max(14px,env(safe-area-inset-left)) 10px;border-bottom:1px solid var(--line)}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.chips a.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.wrap{max-width:780px;margin:0 auto;padding:6px max(14px,env(safe-area-inset-left)) 90px max(14px,env(safe-area-inset-right))}
+h1{font-size:21px;margin:14px 0 2px}
+.lead{color:var(--mute);font-size:13.5px;margin:0 0 6px}
+section{padding-top:8px}
+h2{font-size:18px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+h2 .f{flex:none;white-space:nowrap;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
+.f.kr{background:var(--kr-bg);color:var(--kr)} .f.us{background:var(--us-bg);color:var(--us)} .f.c{background:var(--soft);color:var(--acc)}
+h3{font-size:15px;margin:16px 0 6px;color:var(--acc)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+.card p{margin:6px 0}
+ul{margin:6px 0;padding-left:19px} li{margin:3px 0}
+.kpi{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0}
+@media (min-width:560px){.kpi{grid-template-columns:repeat(4,1fr)}}
+.kpi div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;line-height:1.2}
+.kpi span{font-size:12px;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-size:12.5px;color:var(--mute);white-space:nowrap}
+td.k{font-weight:700;white-space:nowrap}
+td.n{white-space:nowrap}
+.two{display:grid;gap:8px}@media (min-width:560px){.two{grid-template-columns:1fr 1fr}}
+.card h3 small{font-size:11px;color:var(--mute);font-weight:600}
+.tl{list-style:none;padding:0;margin:8px 0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:4px 0 6px 14px;margin:0}
+.tl li::before{content:"";position:absolute;left:-7px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--acc)}
+.tl b{display:inline-block;min-width:66px;font-family:var(--mono);font-size:13px}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.pilot{border-left:4px solid var(--acc)}
+.src{font-size:12px;color:var(--mute)}
+.src a{color:var(--acc)}
+ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:var(--acc)}
+.top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;display:none}
+.top.show{display:block}
+</style>
+</head>
+<body>
+<nav class="chips" id="chips">
+  <a href="#basic">기본 개념</a><a href="#kr">한국</a><a href="#nara">나라호</a><a href="#rfp">다중항공기 용역</a>
+  <a href="#us">미국</a><a href="#law">미국 규제</a><a href="#cmp">한·미 비교</a><a href="#refs">출처</a>
+</nav>
+<div class="wrap">
+<h1>인공강우 (Cloud Seeding)</h1>
+<p class="lead">한국·미국 운영 현황 정리 · 2026년 12월 기준 · 학습용</p>
+
+<!-- ===== 1. 기본 개념 ===== -->
+<section id="basic">
+<h2><span class="f c">BASIC</span>기본 개념</h2>
+<div class="card">
+  <p><b>인공강우는 "없는 비를 만드는" 기술이 아니라, 이미 비·눈을 내릴 수 있는 구름에서 <u>강수 효율을 높이는(증우·증설)</u> 기술</b>이에요. 맑은 날엔 불가능하고, 연구로 알려진 증우 효과는 대략 10% 안팎이에요.</p>
+</div>
+<div class="two">
+  <div class="card"><h3 style="margin:0 0 4px">❄️ 빙정핵 시딩 <small>Glaciogenic</small></h3>
+    <p><b>물질</b> 요오드화은(AgI), 드라이아이스</p>
+    <p><b>원리</b> 과냉각 물방울을 얼음결정으로 바꿔 눈·비 입자를 빨리 키움</p>
+    <p><b>조건</b> 찬 구름 · 시딩고도 <b>−4℃ 미만</b></p></div>
+  <div class="card"><h3 style="margin:0 0 4px">💧 흡습성 시딩 <small>Hygroscopic</small></h3>
+    <p><b>물질</b> 염화칼슘(CaCl₂), 염화나트륨(NaCl)</p>
+    <p><b>원리</b> 큰 응결핵 → 큰 물방울 → 충돌·병합으로 빗방울 성장</p>
+    <p><b>조건</b> 따뜻한 구름 · <b>−4℃ 이상</b></p></div>
+</div>
+<p class="src">−4℃ 기준: 국립기상과학원 다중항공기 인공강우 용역 제안요청서(2025.2) 2.1.1.3</p>
+<h3>시딩 방법 (항공기)</h3>
+<ul>
+  <li><b>불꽃형(Burn-in-place) 연소탄</b> — 날개 랙에 달고 태우면서 비행. 구름 아래(운저)나 구름 속에서 사용.</li>
+  <li><b>투하형(Ejectable) 연소탄</b> — 동체 랙에서 떨어뜨려 낙하하며 연소. 구름 위(운정)에서 위쪽 과냉각층에 직접 투입.</li>
+  <li><b>분말형</b> — 흡습성 분말 살포 (한국은 2025년 용역부터 분말시딩 항공기 개조 포함).</li>
+  <li>미국 서부는 <b>지상 발생기(ground generator)</b>로 산악 지형성 구름에 AgI를 올려 보내는 방식도 많이 씀.</li>
+</ul>
+</section>
+
+<!-- ===== 2. 한국 ===== -->
+<section id="kr">
+<h2><span class="f kr">KOREA</span>한국 — 국립기상과학원 중심</h2>
+<div class="card">
+  <p>기상청 <b>국립기상과학원(NIMS)</b>이 연구·실험을 주관하고, 김포공항 <b>기상항공기운영센터</b>에서 나라호를 직접 운영해요. 목적은 <b>산불 예방·가뭄 대비</b> 중심이에요.</p>
+</div>
+<div class="kpi">
+  <div><b>5.4 mm</b><span>2024 평균 증우량<br>(2023년 4.5 mm)</span></div>
+  <div><b>8.5 mm</b><span>일 최대 증우<br>(영동 약 1,000 km²)</span></div>
+  <div><b>86%</b><span>실험 효과 확인율<br>(2020–2024)</span></div>
+  <div><b>≈1 mm/h</b><span>항공기 1시간 비행당<br>증우 추정</span></div>
+</div>
+<h3>연도별 흐름</h3>
+<ul class="tl">
+  <li><b>2017.11</b> 기상항공기(King Air 350HW, HL5240 "나라호") 도입</li>
+  <li><b>2019.01</b> 서해상 미세먼지 저감 인공강우 실험 — AgI 연소탄 24발 살포, 지상 부근이 건조해 내륙 강우·미세먼지 저감 확인 못함</li>
+  <li><b>2019.11–12</b> 국제공동 구름관측·기상조절 실험 (NIMS, 미국 DMT, 한국 APM 등 5개 기관)</li>
+  <li><b>2023</b> 인공강우 항공실험 25회 · 한국–미국 노스다코타주 기술교류</li>
+  <li><b>2024</b> 실험 60회 · <b>국내 최초 항공기 4대 연계 연속실험</b>(공군 수송기 + 나라호 + 전용기 2대)</li>
+  <li><b>2025</b> 다중항공기 용역 발주(연 120회 계획, 분말시딩 개조 포함) · 강릉 가뭄 때도 실험</li>
+  <li><b>2026</b> 140회 계획, 11월 태국 항공기 공동실험 계획 · 8월 미국 노스다코타대와 전기장 이용 증우 실증(제주 구름물리실험챔버)</li>
+</ul>
+<h3>2024년 4대 연계 실험 예 (9월 2일, 강원 영동 산불예방)</h3>
+<div class="card">
+  <ol style="margin:4px 0;padding-left:20px">
+    <li>실험 전 관측 — 나라호</li>
+    <li>왕복 시딩 — 전용기 1</li>
+    <li>실험 후 관측 — 나라호</li>
+    <li>왕복 시딩 — 공군 수송기 → 전용기 2 → 전용기 1</li>
+  </ol>
+  <p>검증: 수치모의 확산 영역에서 강수(옥계 12.5 mm), 시딩 후 이슬비 입자 수농도 증가, 강수 성분 이동(강릉성산 → 대관령), 레이더 반사도 상대 증가 → <b>평균 5.45 mm 증우 추정(약 3,200만 톤)</b>.</p>
+  <p class="src">출처: 2024년 기상항공기 운영성과보고서(국립기상과학원) p.32</p>
+</div>
+<div class="note">2025년 강릉 가뭄 때 실험을 했지만, 기상청은 "비가 온 날 실험한 것"이며 가뭄 해소 효과는 미미하다고 설명했어요. 한국 인공강우는 아직 <b>연구·실험 단계</b>이고, 현업 운영 국가(미국 일부 주, 중국, UAE 등)와는 차이가 있어요.</div>
+</section>
+
+<!-- ===== 3. 나라호 ===== -->
+<section id="nara">
+<h2><span class="f kr">KOREA</span>기상항공기 나라호 (NARA)</h2>
+<div class="tw"><table>
+<tr><td class="k">기종 / 등록</td><td>Beechcraft King Air 350HW · <b>HL5240</b> (2017.11.08 도입)</td></tr>
+<tr><td class="k">최대 고도</td><td>32,000 ft (≈10 km)</td></tr>
+<tr><td class="k">최대 임무비행</td><td>5.5시간</td></tr>
+<tr><td class="k">탑승</td><td>5명 — 조종사 2, 장비운용자 2, 연구자 1</td></tr>
+<tr><td class="k">기지</td><td>김포공항 기상항공기운영센터 (2022.05 개소)</td></tr>
+<tr><td class="k">운영 방식</td><td>2017.07 운항·정비 외부 위탁 → <b>2022.01 직접 운영</b>(조종사·정비사 전문임기제 공무원)</td></tr>
+<tr><td class="k">시딩 장비</td><td>날개 불꽃형 랙(AgI·CaCl₂) <b>24발</b> · 동체 투하형 랙(AgI) <b>102발</b></td></tr>
+<tr><td class="k">구름 관측</td><td>CCP(구름입자), PIP(강수입자), CCN-200(응결핵), WCM(수함량), KPR 항공구름레이더(2023 도입) 등</td></tr>
+</table></div>
+<p>임무는 위험기상 선행관측(SW), 환경기상 감시(EM), 온실가스 감시(CM), <b>구름물리 관측과 기상조절(CP)</b> 4가지예요. 2024년 CP 임무는 13회(산불예방 10, 가뭄예방 3)였어요.</p>
+<p class="src">출처: 2024년 기상항공기 운영성과보고서 p.6–11, 32, 58</p>
+</section>
+
+<!-- ===== 4. RFP ===== -->
+<section id="rfp">
+<h2><span class="f kr">KOREA</span>다중항공기 인공강우 용역 (2025–2027)</h2>
+<p class="lead">「다중항공기 인공강우 항공실험 및 기상조절상황실 운영지원 용역」 제안요청서(2025.2, 수요기관 국립기상과학원)</p>
+<div class="tw"><table>
+<tr><th>연도</th><th>출격 실험</th><th>예산</th><th>비고</th></tr>
+<tr><td class="k">2025</td><td class="n">120회</td><td class="n">50억 원</td><td>분말시딩 항공기 개조비 포함</td></tr>
+<tr><td class="k">2026</td><td class="n">140회</td><td class="n">52억 원</td><td>11월 태국 항공기 공동실험(2억)</td></tr>
+<tr><td class="k">2027</td><td class="n">20회</td><td class="n">8.5억 원</td><td>계약일로부터 730일</td></tr>
+</table></div>
+<div class="card pilot">
+  <h3 style="margin-top:2px">✈️ 조종·항공기 요건 (조종사 관점)</h3>
+  <ul>
+    <li><b>항공기 3대 이상</b> — 6시간 이상 연속 시딩 확보</li>
+    <li><b>MTOW 3,600 kg 이상</b> 단발 또는 쌍발 <b>터보프롭</b>, <b>1소티 3시간 이상</b> 비행 가능</li>
+    <li>연소탄 장착·살포를 위한 <b>항공청 적법 개조 증명</b> + 소유/임차 서류</li>
+    <li>투입 인력 최소 17명: 조종사 6 · 정비사 6 · 기상요원 4 · 책임기술자 1<br>→ <b>항공기 1대당 기장 1, 부기장 1, 정비사 2</b></li>
+    <li>조종사는 계약 후 <b>30일 이내 인공강우 기본 이론교육</b>, <b>교통안전공단 항공안전교육 매년 이수</b></li>
+    <li>실험은 <b>주말·야간에도</b> 가능 · 공역 확보와 군 공역 사전 협조는 계약상대자 몫</li>
+    <li>조종·정비·보관·유류·토잉 비용과 항공기 보험(기체·탑승자·대인·대물)은 계약상대자 부담</li>
+  </ul>
+</div>
+<h3>실험 하루 흐름</h3>
+<ul>
+  <li><b>11:00–11:20 브리핑(평일)</b> — ① 디브리핑 → ② 기상상황(UM·KIM·ECMWF, 중기·단기) → ③ 실험계획(시딩·관측 라인, 투입 대수, 연소탄량) → ④ 토의</li>
+  <li>토의에서 <b>조종사</b>는 이륙시간·공역·NOTAM, <b>김포기상대</b>는 측풍·운저·강풍·안개, <b>항공기상청</b>은 항로상 난류·낙뢰를 확인</li>
+  <li><b>상황실</b>: 김포공항기상대 기상조절실험 상황실, 4명 이상 · 항공기와 실시간 음성·저용량 자료 통신</li>
+  <li>지상 검증: 검증차량(연직강우레이더 + 자동강수채수기), 수도권·보령댐·강원권 채수기 각 3소</li>
+  <li>보고: 실험 후 <b>5일 내 1차</b>, <b>30일 내 상세</b>, 연말(12/15) 종합 보고서</li>
+</ul>
+<p class="src">출처: 제안요청서 1.2, 2.1.1–2.1.4, 3.6</p>
+</section>
+
+<!-- ===== 5. 미국 ===== -->
+<section id="us">
+<h2><span class="f us">USA</span>미국 — 주(州) 단위 현업 운영</h2>
+<div class="card">
+  <p>미국은 연방 정부가 직접 하지 않고, <b>주 정부·전력회사·수자원 기관·카운티</b>가 돈을 내고 민간 업체(WMI, NAWC 등)가 운영하는 구조예요. GAO(미 회계감사원)에 따르면 <b>9개 주</b>가 사용 중이고, 연방의 관여·지원은 최소한이에요.</p>
+</div>
+<h3>대표 프로그램</h3>
+<div class="tw"><table>
+<tr><th>프로그램</th><th>목적</th><th>특징</th></tr>
+<tr><td class="k">노스다코타<br>NDCMP</td><td>우박 억제 + 증우 (여름)</td><td>1961년부터 매년 운영 · 세계 최장 항공 우박억제 사업 · 작물 우박피해 <b>45% 감소</b>, 강수 <b>5–10% 증가</b> 추정 · 비용 에이커당 $0.15(카운티 66%, 주 34%) · Cessna 340 → Piper Cheyenne II 등으로 운저·운정 시딩</td></tr>
+<tr><td class="k">아이다호<br>Idaho Power</td><td>수력발전용 적설 증가 (겨울)</td><td>1990년대 초 검토 시작 · 원격 지상발생기 + 계약 항공기(WMI) · Payette, Boise, Wood, Upper Snake 유역</td></tr>
+<tr><td class="k">SNOWIE<br>(2017, 아이다호)</td><td>연구</td><td>NSF 지원, 와이오밍대 King Air 연구기 + Idaho Power 시딩기 · 시딩 효과를 레이더로 정량 입증해 전 세계 관심을 다시 모은 계기</td></tr>
+<tr><td class="k">와이오밍<br>WWMPP</td><td>연구 (겨울)</td><td>2005–2014 주 정부 지원, 산맥 3곳 지형성 구름 시딩 타당성 · NCAR 평가</td></tr>
+<tr><td class="k">기타</td><td colspan="2">유타·콜로라도·캘리포니아·텍사스·네바다 등 서부 중심 · 콜로라도강 유역 적설 증가 사업</td></tr>
+</table></div>
+<div class="card pilot">
+  <h3 style="margin-top:2px">✈️ 미국 시딩 비행 특징</h3>
+  <ul>
+    <li><b>운저 시딩(base seeding)</b>: 상승기류가 있는 구름 밑에서 불꽃형 연소탄 연소 → 상승기류로 구름 속에 유입</li>
+    <li><b>운정 시딩(top seeding)</b>: 구름 위 과냉각층에서 투하형 연소탄 투하 — 노스다코타는 피스톤기보다 <b>상승률·속도 좋은 터보프롭</b>으로 교체</li>
+  </ul>
+</div>
+</section>
+
+<!-- ===== 6. 규제 ===== -->
+<section id="law">
+<h2><span class="f us">USA</span>미국 규제 · 최근 논란</h2>
+<ul>
+  <li><b>연방</b>: 기상조절 보고법(Weather Modification Reporting Act) — 미국에서 기상조절을 하려면 <b>NOAA에 사전·사후 보고</b>해야 함. NOAA는 보고만 받고 자금 지원·참여는 안 함.</li>
+  <li><b>GAO 지적</b>: 2025년 보고서는 보고 양식에 연소탄 성분·시딩량 같은 정보가 더 필요하다고 했고, 2026년 2월 보고서는 NOAA가 보고서 관리·공개 의무를 충분히 이행하지 못한다고 지적.</li>
+  <li><b>주</b>: 대부분 <b>면허·허가제</b>(노스다코타 등은 주법으로 위원회가 규제).</li>
+  <li><b>금지 움직임</b>: 2024년 <b>테네시</b>가 처음 금지, 2025년 <b>플로리다</b>(SB 56, 위반 신고·공항 월간보고 의무)와 <b>루이지애나</b>도 통과. 약 30개 주에서 비슷한 법안 발의 — 상당수가 "켐트레일" 음모론에서 출발했다는 비판도 있음.</li>
+  <li>2024년 UAE 홍수, 2025년 여름 미국 홍수 때 시딩 탓이라는 주장이 퍼졌지만, 기상학자·관계 당국은 시딩이 그 규모의 강수를 만들 수 없다고 설명.</li>
+</ul>
+</section>
+
+<!-- ===== 7. 비교 ===== -->
+<section id="cmp">
+<h2><span class="f c">VS</span>한·미 비교</h2>
+<div class="tw"><table>
+<tr><th></th><th>한국</th><th>미국</th></tr>
+<tr><td class="k">단계</td><td>연구·실험 (현업화 추진)</td><td>일부 주 현업 운영 수십 년</td></tr>
+<tr><td class="k">주체</td><td>국가(기상청 NIMS) + 용역 항공사</td><td>주·전력회사·카운티 + 민간 운영사</td></tr>
+<tr><td class="k">주 목적</td><td>산불 예방, 가뭄 대비</td><td>적설 증가(서부 수자원), 우박 억제, 증우</td></tr>
+<tr><td class="k">계절</td><td>봄·가을(산불), 가뭄 시기</td><td>겨울(산악 적설), 여름(대류운·우박)</td></tr>
+<tr><td class="k">수단</td><td>항공기 중심 (나라호 + 임차기 + 공군기), 분말 도입</td><td>항공기 + 지상 발생기</td></tr>
+<tr><td class="k">효과 표현</td><td>실험당 증우량(mm), 효과 확인율</td><td>시즌 % 증가, 피해 감소율, 비용 대비 편익</td></tr>
+<tr><td class="k">규제</td><td>항공법(개조·살포 인허가), 공역 협조</td><td>NOAA 보고 + 주 면허, 일부 주 금지</td></tr>
+</table></div>
+</section>
+
+<!-- ===== 출처 ===== -->
+<section id="refs">
+<h2><span class="f c">REF</span>출처</h2>
+<ol class="refs">
+  <li>국립기상과학원, 「다중항공기 인공강우 항공실험 및 기상조절상황실 운영지원 용역」 제안요청서 (2025.2)</li>
+  <li>국립기상과학원, 「2024년 기상항공기 운영성과보고서」</li>
+  <li><a href="https://www.ikld.kr/news/articleView.html?idxno=322047">국토일보 — 인공강우 실험 일 최대 8.5mm 증우 (2025 국정감사)</a></li>
+  <li><a href="https://v.daum.net/v/20250904030514242">동아일보 — 강릉 가뭄에 주목받는 인공강우 (2025.9)</a></li>
+  <li><a href="https://news.sbs.co.kr/news/endPage.do?news_id=N1008251619">SBS — 인공강우 항공기 10번 띄웠다…"과학적으로 해갈 불가"</a></li>
+  <li><a href="https://www.newsis.com/view/NISX20190227_0000571655">뉴시스 — 서해 인공강우 실험 결과 (2019.2)</a></li>
+  <li><a href="https://www.specialtimes.co.kr/news/articleView.html?idxno=450031">국립기상과학원·노스다코타대 전기장 인공증우 실증</a></li>
+  <li><a href="https://www.gao.gov/products/gao-25-107328">GAO-25-107328 Cloud Seeding Technology</a> · <a href="https://www.gao.gov/assets/890/889661.pdf">GAO-26-108013 (2026.2)</a></li>
+  <li><a href="https://www.dwr.nd.gov/arb/ndcmp/pdfs/facts.pdf">North Dakota Cloud Modification Project facts</a> · <a href="https://journalofweathermodification.scholasticahq.com/article/133088.pdf">NDCMP 운영 개선(J. Weather Modif.)</a></li>
+  <li><a href="https://idwr.idaho.gov/wp-content/uploads/sites/2/iwrb/CloudSeeding/Winter-2023-24-Idaho-Collaborative-Cloud-Seeding-Program-End-Of-Year-Final-Report-.pdf">Idaho Collaborative Cloud Seeding Program 2023–24</a></li>
+  <li><a href="https://www.nsf.gov/news/atmospheric-scientists-wrap-winter-cloud-seeding-project">NSF — SNOWIE</a> · <a href="https://ral.ucar.edu/node/2884">NCAR RAL — WWMPP·SNOWIE</a></li>
+  <li><a href="https://www.politifact.com/article/2025/jul/21/florida-weather-modification-airports-geoengineeri/">PolitiFact — Florida weather modification ban</a> · <a href="https://www.wptv.com/weather/weather-news/new-law-bans-cloud-seeding-weather-modification-in-florida">WPTV</a></li>
+</ol>
+<p class="src">학습용 요약입니다. 수치·제도는 바뀔 수 있으니 원문을 확인하세요.</p>
+</section>
+</div>
+<button class="top" id="top" type="button" aria-label="맨 위로">↑</button>
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('#chips a')),secs=chips.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var top=document.getElementById('top');
+  function on(){var y=window.scrollY+80,cur=0;secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i;});
+    chips.forEach(function(a,i){a.classList.toggle('on',i===cur);});top.classList.toggle('show',window.scrollY>600);}
+  chips.forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));window.scrollTo({top:t.offsetTop-54,behavior:'smooth'});
+    a.scrollIntoView({inline:'center',block:'nearest'});};});
+  top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  window.addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
+</body></html>
