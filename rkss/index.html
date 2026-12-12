@@ -69,8 +69,10 @@ tr:last-child td{border-bottom:none}
 td.n{font-weight:700;color:var(--head);font-variant-numeric:tabular-nums;white-space:nowrap}
 td.m,.m{font-family:var(--mono);font-size:13px}
 .fqt td{vertical-align:middle}
-.fqt td.n{width:1%;font-size:13px}
-.fqt td.m{width:1%;white-space:nowrap;font-size:15.5px;font-weight:800;color:var(--head);font-variant-numeric:tabular-nums}
+.fqt td.n{width:1%;font-size:0}
+.fqt td.n .tg{display:inline-block;min-width:44px;text-align:center;font:800 11.5px/1 var(--sans);letter-spacing:.04em;padding:5px 6px;border-radius:6px;background:var(--atc-bg);color:var(--atc)}
+.fqt td.n small.v{font-size:9.5px!important;color:var(--atc);text-align:center;margin-top:2px}
+.fqt td.m{width:1%;white-space:nowrap;font-size:15.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .fqt td.m .sl{font-weight:400;opacity:.5;margin:0 3px}
 .fqt td{padding-left:6px;padding-right:6px}
 .fqt td.n small.v{display:block;font-size:10px;opacity:.75}
@@ -222,17 +224,17 @@ AIP AD 2.20 6.1에 교차점별 잔여 활주로 길이가 있음. 교차점 이
 <h3>주요 주파수</h3>
 <div class="tw"><table class="fqt">
 <tr><th>기관</th><th>MHz</th><th>호출부호 · 용도</th></tr>
-<tr><td class="n">ATIS</td><td class="m">126.4</td><td><b>Gimpo Int'l Airport</b><small>출항 전 필수</small></td></tr>
-<tr><td class="n">DEL</td><td class="m">121.975</td><td><b>Gimpo Delivery</b><small>IFR 클리어런스 (PDC 가능)</small></td></tr>
-<tr><td class="n">APN</td><td class="m">130.875</td><td><b>Gimpo Apron</b><small>시동 · 지상이동 (주)</small></td></tr>
-<tr><td class="n">GND</td><td class="m">121.9<span class="sl">/</span>121.95</td><td><b>Gimpo Ground</b><small>유도로</small></td></tr>
-<tr><td class="n">TWR</td><td class="m">118.1</td><td><b>Gimpo Tower</b><small>이·착륙</small></td></tr>
-<tr><td class="n">DEP</td><td class="m">125.15</td><td><b>Seoul Departure</b><small>출항 후</small></td></tr>
-<tr><td class="n">APP</td><td class="m">119.1</td><td><b>Seoul Approach</b><small>입항 · IFR 캔슬 후</small></td></tr>
-<tr><td class="n">APP<small class="v">VFR</small></td><td class="m">123.25<span class="sl">/</span>123.8</td><td><b>Seoul Approach</b><small>VFR 항공기</small></td></tr>
-<tr><td class="n">ACC</td><td class="m">134.175</td><td><b>Daegu Control</b><small>항로 (강원 방면 예시)</small></td></tr>
-<tr><td class="n">APP</td><td class="m">124.6</td><td><b>Gangneung Approach</b><small>강릉 지역 임무</small></td></tr>
-<tr><td class="n">APP</td><td class="m">130.2<span class="sl">/</span>134.1</td><td><b>Wonju Approach</b><small>원주 지역 임무 · 레이더, 20 NM 밖에서 호출</small></td></tr>
+<tr><td class="n"><span class="tg">ATIS</span></td><td class="m">126.4</td><td><b>Gimpo Int'l Airport</b><small>출항 전 필수</small></td></tr>
+<tr><td class="n"><span class="tg">DEL</span></td><td class="m">121.975</td><td><b>Gimpo Delivery</b><small>IFR 클리어런스 (PDC 가능)</small></td></tr>
+<tr><td class="n"><span class="tg">APN</span></td><td class="m">130.875</td><td><b>Gimpo Apron</b><small>시동 · 지상이동 (주)</small></td></tr>
+<tr><td class="n"><span class="tg">GND</span></td><td class="m">121.9<span class="sl">/</span>121.95</td><td><b>Gimpo Ground</b><small>유도로</small></td></tr>
+<tr><td class="n"><span class="tg">TWR</span></td><td class="m">118.1</td><td><b>Gimpo Tower</b><small>이·착륙</small></td></tr>
+<tr><td class="n"><span class="tg">DEP</span></td><td class="m">125.15</td><td><b>Seoul Departure</b><small>출항 후</small></td></tr>
+<tr><td class="n"><span class="tg">APP</span></td><td class="m">119.1</td><td><b>Seoul Approach</b><small>입항 · IFR 캔슬 후</small></td></tr>
+<tr><td class="n"><span class="tg">APP</span><small class="v">VFR</small></td><td class="m">123.25<span class="sl">/</span>123.8</td><td><b>Seoul Approach</b><small>VFR 항공기</small></td></tr>
+<tr><td class="n"><span class="tg">ACC</span></td><td class="m">134.175</td><td><b>Daegu Control</b><small>항로 (강원 방면 예시)</small></td></tr>
+<tr><td class="n"><span class="tg">APP</span></td><td class="m">124.6</td><td><b>Gangneung Approach</b><small>강릉 지역 임무</small></td></tr>
+<tr><td class="n"><span class="tg">APP</span></td><td class="m">130.2<span class="sl">/</span>134.1</td><td><b>Wonju Approach</b><small>원주 지역 임무 · 레이더, 20 NM 밖에서 호출</small></td></tr>
 </table></div>
 <p class="src">출처: 11/3 수업 슬라이드 3–6, 13–14 · 수업 필기 1쪽.</p>
 </section>
