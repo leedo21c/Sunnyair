@@ -254,13 +254,15 @@ function render(d){
   var stale=d.updated?(Date.now()-new Date(d.updated))/60000:1e9;
   var chk=d.checked?(Date.now()-new Date(d.checked))/60000:1e9;
   var p0=list.length?parse(list[0].text):null;
-  var tag=chk>40?"dead":stale>45?"old":"";
+  var tag=chk>40&&!((new Date().getUTCHours()+9)%24>=23||(new Date().getUTCHours()+9)%24<5)?"dead":stale>45?"old":"";
   ltr.innerHTML=badge(p0&&p0.letter);
   sub.innerHTML=list.map(function(it){var p=parse(it.text);return (/DEP/i.test(it.label)?"DEP ":/ARR/i.test(it.label)?"ARR ":"")+(p.letter||"?")+" "+zk(p.time);}).join(" · ")+"<br>"+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
     (d.checked?' <span style="font-size:12px">· 서버 확인 '+ago(d.checked)+'</span>':"")+
     (readAt?' <span style="font-size:12px">· 불러옴 '+String(readAt.getHours()).padStart(2,"0")+":"+String(readAt.getMinutes()).padStart(2,"0")+":"+String(readAt.getSeconds()).padStart(2,"0")+'</span>':"");
   if(d.status!=="ok"&&d.error)html+='<div class="warnbox">'+esc(d.error)+(list.length?" — 아래는 마지막으로 받은 ATIS":"")+'</div>';
-  if(chk>40)html+='<div class="warnbox">자동 수집이 '+Math.round(chk)+'분째 멈춰 있어요. 최신이 아닐 수 있음.</div>';
+  var kh=(new Date().getUTCHours()+9)%24, curfew=kh>=23||kh<5;
+  if(curfew)html+='<div class="warnbox" style="background:var(--soft);color:var(--mute)">김포 커퓨(23:00–05:00 KST) — 이 시간엔 ATIS 업데이트를 쉬어요. 05시부터 다시 받아요.</div>';
+  else if(chk>40)html+='<div class="warnbox">자동 수집이 '+Math.round(chk)+'분째 멈춰 있어요. 최신이 아닐 수 있음.</div>';
   // ATIS보다 새 METAR가 나왔으면 최신 기상값을 먼저 보여 줌 (METAR는 30분마다 갱신)
   var mt=metar.match(/\b\d{2}(\d{2})(\d{2})Z\b/),mAge=null;
   if(mt){var n=new Date();mAge=(n.getUTCHours()*60+n.getUTCMinutes())-(+mt[1]*60+ +mt[2]);if(mAge<-5)mAge+=1440;}
@@ -314,7 +316,7 @@ function load(){
   });
 }
 // 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
-var BUILD="2026-12-12b";
+var BUILD="2026-12-13a";
 function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
 var rf=document.getElementById("rf");

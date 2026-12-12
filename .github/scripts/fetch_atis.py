@@ -197,6 +197,12 @@ def commit_push():
     print("푸시 실패")
 
 
+def in_curfew():
+    """김포 커퓨: 23:00–05:00 KST (14:00–20:00 UTC)"""
+    h = datetime.datetime.now(datetime.timezone.utc).hour
+    return 14 <= h < 20
+
+
 def main():
     # LOOP_MIN이 있으면 그 시간(분) 동안 EVERY_SEC 간격으로 계속 확인하며 바뀔 때마다 바로 커밋
     loop_min = float(os.environ.get("LOOP_MIN") or 0)
@@ -207,6 +213,12 @@ def main():
     try:
         while True:
             n += 1
+            if in_curfew() and not os.environ.get("IGNORE_CURFEW"):
+                # 김포 커퓨(23:00–05:00 KST)에는 확인·커밋을 쉰다
+                if time.time() + every > end:
+                    break
+                time.sleep(every)
+                continue
             try:
                 once(pg)
             except Exception as e:
