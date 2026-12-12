@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T01:30:28+00:00",
+ "updated": "2026-12-12T02:00:35+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 120100Z 03007KT 010V070 9999 SCT019 03/M02 Q1035 NOSIG",
+   "metar": "METAR RKSI 120130Z 04006KT 9999 SCT019 03/M01 Q1035 NOSIG",
    "taf": "TAF RKSI 112300Z 1200/1306 34007KT 9999 SCT030 TX05/1205Z TN01/1221Z TX09/1305Z BECMG 1212/1214 07006KT BECMG 1219/1221 01006KT",
    "notams": [
     {
@@ -184,8 +184,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -558,14 +557,6 @@
      "raw": "C2262/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612120200 C)2612120300\nE)RWY 04L/22R CLSD DUE TO WIP",
      "start": "2026-12-12T02:00:00.000Z",
      "end": "2026-12-12T03:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMRLC"
-    },
-    {
-     "num": "C2263/26",
-     "raw": "C2263/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612120100 C)2612120200\nE)RWY 04R/22L CLSD DUE TO WIP",
-     "start": "2026-12-12T01:00:00.000Z",
-     "end": "2026-12-12T02:00:00.000Z",
      "fir": "RKRR",
      "q": "QMRLC"
     },
@@ -3705,10 +3696,11 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ]
+   ],
+   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   }
  },
- "notam_checked": "2026-12-12T01:30:28+00:00",
- "notam_updated": "2026-12-12T01:30:28+00:00",
+ "notam_checked": "2026-12-12T02:00:35+00:00",
+ "notam_updated": "2026-12-12T02:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
