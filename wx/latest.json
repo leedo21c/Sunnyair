@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T08:30:29+00:00",
+ "updated": "2026-12-12T09:00:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 120800Z 32005KT CAVOK 04/M00 Q1032 NOSIG",
+   "metar": "METAR RKSI 120830Z 33006KT CAVOK 04/M00 Q1032 NOSIG",
    "taf": "TAF RKSI 120500Z 1206/1312 23005KT 9999 FEW025 TN01/1221Z TX08/1305Z BECMG 1209/1211 04006KT 6000 NSC BECMG 1221/1223 FEW040 BKN080 BECMG 1304/1306 34010KT CAVOK",
    "notams": [
     {
@@ -159,7 +159,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -528,8 +529,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -1170,26 +1170,10 @@
      "q": "QRDCA"
     },
     {
-     "num": "D3750/26",
-     "raw": "D3750/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/025/3335N12805E039\nA)RKRR B)2612070600 C)2612120900\nD)07 0600-0900, 11 12 0400-0900\nE)DANGER AREA RK D118 ACT\nF)SFC G)2500FT AMSL",
-     "start": "2026-12-07T06:00:00.000Z",
-     "end": "2026-12-12T09:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRDCA"
-    },
-    {
      "num": "D3751/26",
      "raw": "D3751/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/025/3536N12956E019\nA)RKRR B)2612070000 C)2612130800\nD)07 0000-0700, 08 0000-1200, 09 0100-0500, 10 0000-1200, 11\n0000-0700, 12 2300-13 0800\nE)DANGER AREA RK D119 ACT\nF)SFC G)2500FT AMSL",
      "start": "2026-12-07T00:00:00Z",
      "end": "2026-12-13T08:00:00Z",
-     "fir": "RKRR",
-     "q": "QRDCA"
-    },
-    {
-     "num": "D3752/26",
-     "raw": "D3752/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/050/3623N13027E026\nA)RKRR B)2612062300 C)2612120900\nD)06 2300-2359, 07-10 0000-0900 2300-2359, 11 0000-0100, 12 0300-0900\nE)DANGER AREA RK D120 ACT\nF)SFC G)5000FT AMSL",
-     "start": "2026-12-06T23:00:00.000Z",
-     "end": "2026-12-12T09:00:00.000Z",
      "fir": "RKRR",
      "q": "QRDCA"
     },
@@ -1224,14 +1208,6 @@
      "end": "PERM",
      "fir": "RKRR",
      "q": "QRPCA"
-    },
-    {
-     "num": "D3777/26",
-     "raw": "D3777/26 NOTAMN\nQ)RKRR/QRACA/IV/BO/W/025/050/3640N12938E016\nA)RKRR B)2612062300 C)2612120900\nD)06 2300-11 1100, 12 0000-0900\nE)CATA 7H ACT\nF)2500FT AGL G)5000FT AMSL",
-     "start": "2026-12-06T23:00:00Z",
-     "end": "2026-12-12T09:00:00Z",
-     "fir": "RKRR",
-     "q": "QRACA"
     },
     {
      "num": "D3779/26",
@@ -3620,7 +3596,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-12T08:30:29+00:00",
- "notam_updated": "2026-12-12T08:30:29+00:00",
+ "notam_checked": "2026-12-12T09:00:38+00:00",
+ "notam_updated": "2026-12-12T09:00:38+00:00",
  "notam_source": "FAA NMS (시험)"
 }
