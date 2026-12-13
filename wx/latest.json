@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T20:30:29+00:00",
+ "updated": "2026-12-13T21:00:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 132000Z 03010KT 9999 BKN040 06/01 Q1023 NOSIG",
+   "metar": "METAR RKSI 132030Z 03009KT 360V060 9999 BKN040 06/01 Q1023 NOSIG",
    "taf": "TAF RKSI 131700Z 1318/1424 02010KT 9999 SCT040 BKN070 TN04/1321Z TX08/1405Z TN02/1420Z BECMG 1320/1322 03015G25KT BKN040 TEMPO 1402/1408 03008KT FEW040 BKN060 BECMG 1409/1411 05010KT",
    "notams": [
     {
@@ -143,8 +143,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -160,7 +159,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -237,7 +237,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 132000Z 33006KT 9999 SCT022 BKN080 09/07 Q1019",
+   "metar": "SPECI RKPK 132046Z 03016G26KT 9999 BKN025 BKN080 10/07 Q1019 RMK CIG025",
    "taf": "TAF RKPK 131700Z 1318/1424 33006KT 4800 -RA BR BKN030 OVC080 TN07/1321Z TX10/1406Z BECMG 1321/1322 33012KT 9999 NSW BKN025",
    "notams": [
     {
@@ -255,22 +255,6 @@
      "end": "PERM",
      "fir": "RKRR",
      "q": "QPMCH"
-    },
-    {
-     "num": "A1307/26",
-     "raw": "A1307/26 NOTAMN\nQ)RKRR/QLXAS/IV/M/A/000/999/3511N12856E005\nA)RKPK B)2609141400 C)2612132100\nE)AMEND AIRAC AIP SUP 63/26 AS FLW\n\nDOMESTIC APRON TWY CL LGT U/S UP TO 500M DUE TO WIP",
-     "start": "2026-09-14T14:00:00Z",
-     "end": "2026-12-13T21:00:00Z",
-     "fir": "RKRR",
-     "q": "QLXAS"
-    },
-    {
-     "num": "A1566/26",
-     "raw": "A1566/26 NOTAMN\nQ)RKRR/QLXAS/IV/M/A/000/999/3511N12856E005\nA)RKPK B)2610281400 C)2612132100\nE)SOME PART OF TWY R CL LGT U/S DUE TO WIP",
-     "start": "2026-10-28T14:00:00Z",
-     "end": "2026-12-13T21:00:00Z",
-     "fir": "RKRR",
-     "q": "QLXAS"
     },
     {
      "num": "A1572/26",
@@ -584,8 +568,7 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -3442,14 +3425,6 @@
      "q": "QAFTT"
     },
     {
-     "num": "Z0943/26",
-     "raw": "Z0943/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612122100 C)2612132100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, NEW\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12122100   12132100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   12122100   12132100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12122100   12130300    FL150          FL600\n                12130700   12132100\n\n4 KARBU-LANAT   12122230   12130610    FL150          FL600\n                12131045   12132000                            )",
-     "start": "2026-12-12T21:00:00.000Z",
-     "end": "2026-12-13T21:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QARCS"
-    },
-    {
      "num": "Z0944/26",
      "raw": "Z0944/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612141300 C)2612142100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, NEW\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12141300   12142100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   12141300   12142100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12141300   12142100    FL150          FL600\n\n4 KARBU-LANAT   12141300   12142000    FL150          FL600",
      "start": "2026-12-14T13:00:00.000Z",
@@ -3460,7 +3435,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-13T20:30:29+00:00",
- "notam_updated": "2026-12-13T20:30:29+00:00",
+ "notam_checked": "2026-12-13T21:00:38+00:00",
+ "notam_updated": "2026-12-13T21:00:38+00:00",
  "notam_source": "FAA NMS (시험)"
 }
