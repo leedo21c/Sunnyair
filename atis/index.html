@@ -257,7 +257,7 @@ function render(d){
   var tag=chk>40&&!((new Date().getUTCHours()+9)%24>=23||(new Date().getUTCHours()+9)%24<5)?"dead":stale>45?"old":"";
   ltr.innerHTML=badge(p0&&p0.letter);
   sub.innerHTML=list.map(function(it){var p=parse(it.text);return (/DEP/i.test(it.label)?"DEP ":/ARR/i.test(it.label)?"ARR ":"")+(p.letter||"?")+" "+zk(p.time);}).join(" · ")+"<br>"+(d.updated?'<span class="age '+tag+'">'+ago(d.updated)+' 변경</span>':"")+
-    (d.checked?' <span style="font-size:12px">· 서버 확인 '+ago(d.checked)+'</span>':"")+
+    (d.checked?' <span style="font-size:12px">· 서버 확인 '+kst(d.checked).replace(" KST","")+' ('+ago(d.checked)+')</span>':"")+
     (readAt?' <span style="font-size:12px">· 불러옴 '+String(readAt.getHours()).padStart(2,"0")+":"+String(readAt.getMinutes()).padStart(2,"0")+":"+String(readAt.getSeconds()).padStart(2,"0")+'</span>':"");
   if(d.status!=="ok"&&d.error)html+='<div class="warnbox">'+esc(d.error)+(list.length?" — 아래는 마지막으로 받은 ATIS":"")+'</div>';
   var kh=(new Date().getUTCHours()+9)%24, curfew=kh>=23||kh<5;
@@ -279,6 +279,7 @@ function render(d){
       return;
     }
     html+='<div class="sech">'+(p.letter?'<span class="b" title="INFO '+(PW[p.letter]||p.letter)+'">'+p.letter+'</span>':'')+'<b>'+esc(lblKo(it.label||("ATIS "+(i+1))))+(p.letter?' <small class="pw">'+(PW[p.letter]||"")+'</small>':"")+'</b><span>'+zk(p.time)+(ia!=null?" · "+(ia<60?ia+"분":Math.floor(ia/60)+"시간 "+(ia%60)+"분")+" 전":"")+'</span></div>';
+    if(ia!=null&&ia>65&&ia<=90&&!/DEP/i.test(it.label))html+='<div class="warnbox">다음 ATIS가 출처에 아직 안 올라왔어요(서버는 2분마다 확인 중). 바람·QNH는 위 최신 METAR도 함께 확인하세요.</div>';
     if(ia!=null&&ia>90)html+='<div class="warnbox">이 ATIS는 '+zk(p.time)+' 발행 — 오래된 정보일 수 있음 (출처 갱신 지연)</div>';
     html+=summary(p);
     html+='<div class="card"><div class="row"><h2 style="margin:0">원문 (그대로)</h2><button class="mini" data-cp="'+i+'">복사</button></div>'+
@@ -316,7 +317,7 @@ function load(){
   });
 }
 // 페이지 자체가 새로 배포되면(브라우저 캐시 10분 무시) 자동으로 새 버전으로 바꿔 끼움
-var BUILD="2026-12-13a";
+var BUILD="2026-12-14a";
 function selfUpdate(){fetch("index.html?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){
   var m=t.match(/var BUILD="([^"]+)"/);if(m&&m[1]!==BUILD)location.replace("index.html?v="+encodeURIComponent(m[1]));}).catch(function(){});}
 var rf=document.getElementById("rf");
