@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:30:28+00:00",
+ "updated": "2026-12-13T02:00:44+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -108,7 +108,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 130100Z 04011KT CAVOK 03/M01 Q1029 NOSIG",
+   "metar": "METAR RKSI 130130Z 04011KT CAVOK 03/M01 Q1028 NOSIG",
    "taf": "TAF RKSI 122300Z 1300/1406 04006KT 9999 FEW040 BKN070 TX08/1305Z TN04/1321Z TX08/1405Z BECMG 1305/1307 34010KT BECMG 1311/1313 03015G25KT SCT030 BECMG 1403/1405 02010KT BKN025",
    "notams": [
     {
@@ -143,7 +143,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -159,8 +160,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -745,7 +745,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -3402,54 +3403,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5743/26",
-     "raw": "E5743/26 NOTAMC E5560/26\nQ)RKRR/QRTCN/IV/BO/W/000/050/3720N12443E016\nA)RKRR B)2612100143\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:43:00.000Z",
-     "end": "2026-12-13T01:43:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
-     "num": "E5744/26",
-     "raw": "E5744/26 NOTAMC E5561/26\nQ)RKRR/QRTCN/IV/BO/W/010/060/3730N12450E017\nA)RKRR B)2612100144\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:44:00Z",
-     "end": "2026-12-13T01:44:00Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
-     "num": "E5745/26",
-     "raw": "E5745/26 NOTAMC E5562/26\nQ)RKRR/QRTCN/IV/BO/W/060/070/3730N12513E013\nA)RKRR B)2612100144\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:44:00.000Z",
-     "end": "2026-12-13T01:44:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
-     "num": "E5746/26",
-     "raw": "E5746/26 NOTAMC E5563/26\nQ)RKRR/QRTCN/V/BO/W/000/050/3720N12443E016\nA)RKRR B)2612100144\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:44:00.000Z",
-     "end": "2026-12-13T01:44:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
-     "num": "E5747/26",
-     "raw": "E5747/26 NOTAMC E5564/26\nQ)RKRR/QRTCN/IV/BO/W/010/060/3730N12450E017\nA)RKRR B)2612100145\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:45:00.000Z",
-     "end": "2026-12-13T01:45:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
-     "num": "E5748/26",
-     "raw": "E5748/26 NOTAMC E5565/26\nQ)RKRR/QRTCN/IV/BO/W/060/070/3730N12513E013\nA)RKRR B)2612100145\nE)TEMPO RESTRICTED AREA NOTAM CNL",
-     "start": "2026-12-10T01:45:00Z",
-     "end": "2026-12-13T01:45:00Z",
-     "fir": "RKRR",
-     "q": "QRTCN"
-    },
-    {
      "num": "E5749/26",
      "raw": "E5749/26 NOTAMC E5434/26\nQ)RKRR/QRTXX/IV/BO/W/000/130/3716N12452E031\nA)RKRR B)2612110508\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
      "start": "2026-12-11T05:08:00.000Z",
@@ -3572,7 +3525,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-13T01:30:28+00:00",
- "notam_updated": "2026-12-13T01:30:28+00:00",
+ "notam_checked": "2026-12-13T02:00:44+00:00",
+ "notam_updated": "2026-12-13T02:00:44+00:00",
  "notam_source": "FAA NMS (시험)"
 }
