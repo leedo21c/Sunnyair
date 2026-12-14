@@ -1,7 +1,7 @@
 {
  "icao": "RKSS",
  "source": "atis.guru",
- "checked": "2026-12-14T07:23:38+00:00",
+ "checked": "2026-12-14T07:26:24+00:00",
  "updated": "2026-12-14T07:19:30+00:00",
  "atis": [
   {
@@ -113,6 +113,6 @@
    "src": "atis.guru"
   }
  ],
- "status": "fail",
- "error": "ATIS를 받지 못함 (atis.guru: TimeoutError('Page.goto: Timeout 45000ms exceeded.\\nCall log:\\n  - navigating to \"https://atis.guru/atis/RKSS?t=17972330)"
+ "status": "ok",
+ "error": ""
 }
