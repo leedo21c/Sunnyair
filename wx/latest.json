@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T04:30:34+00:00",
+ "updated": "2026-12-14T05:00:39+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -103,13 +103,12 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 140400Z 04011KT CAVOK 08/M00 Q1024 NOSIG",
+   "metar": "METAR RKSI 140430Z 03011KT CAVOK 09/00 Q1025 NOSIG",
    "taf": "TAF RKSI 132300Z 1400/1506 05010KT CAVOK TX08/1405Z TN02/1420Z TX07/1505Z BECMG 1407/1409 9999 BKN040 BECMG 1504/1506 11008KT",
    "notams": [
     {
@@ -119,14 +118,6 @@
      "end": "2026-12-23T15:00:00.000Z",
      "fir": "RKRR",
      "q": "QFAXX"
-    },
-    {
-     "num": "A1835/26",
-     "raw": "A1835/26 NOTAMC A1831/26\nQ)RKRR/QFMAK/IV/BO/A/000/999/3728N12626E005\nA)RKSI B)2612110422\nE)TDWR(TERMINAL DOPPLER WEATHER RADAR) RESUMED NML OPS",
-     "start": "2026-12-11T04:22:00.000Z",
-     "end": "2026-12-14T04:22:00.000Z",
-     "fir": "RKRR",
-     "q": "QFMAK"
     },
     {
      "num": "A1856/26",
@@ -152,8 +143,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -169,8 +159,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -195,7 +184,7 @@
      "q": "QPICH"
     }
    ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -243,13 +232,12 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "SPECI RKPK 140413Z 03015G25KT 9999 -RA BKN028 BKN060 10/06 Q1022 RMK CIG028",
+   "metar": "SPECI RKPK 140440Z 03015G25KT 9999 BKN028 BKN060 10/05 Q1022 RMK CIG028",
    "taf": "TAF RKPK 132300Z 1400/1506 03008G18KT 9999 BKN025 BKN060 TX11/1406Z TN06/1421Z BECMG 1405/1406 03012KT",
    "notams": [
     {
@@ -380,8 +368,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -485,8 +472,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -518,8 +504,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -567,8 +552,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -593,7 +577,7 @@
      "q": "QMRLC"
     }
    ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -625,8 +609,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -738,8 +721,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -3108,70 +3090,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5721/26",
-     "raw": "E5721/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3706N12754E006\nA)RKRR B)2612140730 C)2612180800\nD)14 16 18 0730-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n2NM EITHER SIDE OF LINE\n370228N1275305E-370731N1275225E-370746N1275609E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T07:30:00.000Z",
-     "end": "2026-12-18T08:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5722/26",
-     "raw": "E5722/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3705N12758E006\nA)RKRR B)2612140730 C)2612180800\nD)14 16 18 0730-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n1NM EITHER SIDE OF LINE 370746N1275609E-370233N1280024E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T07:30:00.000Z",
-     "end": "2026-12-18T08:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5723/26",
-     "raw": "E5723/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3659N12757E007\nA)RKRR B)2612140730 C)2612180800\nD)14 16 18 0730-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n1NM EITHER SIDE OF LINE\n370101N1275313E-365604N1275339E-365619N1275710E-370233N1280024E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T07:30:00.000Z",
-     "end": "2026-12-18T08:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5724/26",
-     "raw": "E5724/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/050/400/3615N12741E035\nA)RKRR B)2612140800 C)2612182200\nD)14 0800-0930 1930-2100, 16 18 0800-0930 2030-2200\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n363500N1270700E-363500N1272200E-362200N1274300E-355600N1281500E-35580\n0N1272200E-355900N1270400E-363500N1270700E\nF)5000FT AMSL G)FL400",
-     "start": "2026-12-14T08:00:00.000Z",
-     "end": "2026-12-18T22:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5725/26",
-     "raw": "E5725/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/300/450/3644N12542E041\nA)RKRR B)2612140930 C)2612182030\nD)14 0930-1930, 16 18 0930-2030\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n1NM EITHER SIDE OF LINE\n364755N1250848E-364800N1245400E-364000N1245400E-364755N1250848E-36475\n9N1261504E-364800N1263000E-363915N1263000E-364759N1261504E-364755N125\n0848E\nF)FL300 G)FL450",
-     "start": "2026-12-14T09:30:00.000Z",
-     "end": "2026-12-18T20:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5726/26",
-     "raw": "E5726/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3651N12759E009\nA)RKRR B)2612142115 C)2612182300\nD)14 2115-2200, 16 18 2215-2300\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n5NM EITHER SIDE OF LINE\n365637N1280351E-365227N1280335E-364855N1280354E-364608N1275745E-36460\n5N1275432E-365604N1275336E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T21:15:00.000Z",
-     "end": "2026-12-18T23:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5727/26",
-     "raw": "E5727/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3702N12758E010\nA)RKRR B)2612142145 C)2612182330\nD)14 2145-2230, 16 18 2245-2330\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n2NM EITHER SIDE OF LINE\n365604N1275336E-370731N1275225E-370746N1275609E-365637N1280351E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T21:45:00.000Z",
-     "end": "2026-12-18T23:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5728/26",
-     "raw": "E5728/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3654N12755E010\nA)RKRR B)2612142145 C)2612182330\nD)14 2145-2230, 16 18 2245-2330\nE)TEMPO RESTRICTED AREA ACT AS FLW:\n1NM EITHER SIDE OF LINE\n365637N1280351E-365227N1280335E-364855N1280354E-364608N1275745E-36460\n5N1275432E-370101N1275313E\nF)SFC G)7000FT AMSL",
-     "start": "2026-12-14T21:45:00.000Z",
-     "end": "2026-12-18T23:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E5729/26",
      "raw": "E5729/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/020/3552N12929E003\nA)RKRR B)2612172230 C)2612180800\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n355330N1292634E-355340N1292826E-355310N1293101E-355036N1292945E-35501\n2N1292745E-355330N1292634E\nF)GND G)2000FT AMSL",
      "start": "2026-12-17T22:30:00.000Z",
@@ -3232,22 +3150,6 @@
      "raw": "E5736/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/330/3629N12552E027\nA)RKRR B)2612141000 C)2612161230\nD)1000-1230\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n364100N1253600E-363159N1253600E-363159N1252400E-361700N1252400E-36170\n0N1253600E-361700N1261900E-364100N1261900E-364100N1253600E\nF)SFC G)FL330",
      "start": "2026-12-14T10:00:00.000Z",
      "end": "2026-12-16T12:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5737/26",
-     "raw": "E5737/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/100/3629N12605E014\nA)RKRR B)2612150700 C)2612171000\nD)0700-1000\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n364111N1261159E-363627N1261602E-362014N1261602E-362014N1260600E-36294\n2N1255412E-363810N1255412E-363810N1255953E-364038N1261024E-364111N126\n1159E\nF)SFC G)10000FT AMSL",
-     "start": "2026-12-15T07:00:00.000Z",
-     "end": "2026-12-17T10:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5738/26",
-     "raw": "E5738/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/100/3613N12611E023\nA)RKRR B)2612170530 C)2612180800\nD)17 0530-0730, 18 0600-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n363409N1261133E-363136N1260538E-355454N1260824E-355159N1261001E-35545\n1N1261144E-363117N1261714E-363409N1261133E\nF)SFC G)10000FT AMSL",
-     "start": "2026-12-17T05:30:00.000Z",
-     "end": "2026-12-18T08:00:00.000Z",
      "fir": "RKRR",
      "q": "QRTCA"
     },
@@ -3372,6 +3274,166 @@
      "q": "QRTCA"
     },
     {
+     "num": "E5760/26",
+     "raw": "E5760/26 NOTAMC E5721/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3706N12754E006\nA)RKRR B)2612140437\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:37:00.000Z",
+     "end": "2026-12-17T04:37:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5761/26",
+     "raw": "E5761/26 NOTAMC E5722/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3705N12758E006\nA)RKRR B)2612140438\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:38:00.000Z",
+     "end": "2026-12-17T04:38:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5762/26",
+     "raw": "E5762/26 NOTAMC E5723/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3659N12757E007\nA)RKRR B)2612140439\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:39:00.000Z",
+     "end": "2026-12-17T04:39:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5763/26",
+     "raw": "E5763/26 NOTAMC E5724/26\nQ)RKRR/QRTXX/IV/BO/W/050/400/3615N12741E035\nA)RKRR B)2612140441\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:41:00.000Z",
+     "end": "2026-12-17T04:41:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5764/26",
+     "raw": "E5764/26 NOTAMC E5725/26\nQ)RKRR/QRTXX/IV/BO/W/300/450/3644N12542E041\nA)RKRR B)2612140442\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:42:00.000Z",
+     "end": "2026-12-17T04:42:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5765/26",
+     "raw": "E5765/26 NOTAMC E5726/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3651N12759E009\nA)RKRR B)2612140442\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:42:00.000Z",
+     "end": "2026-12-17T04:42:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5766/26",
+     "raw": "E5766/26 NOTAMC E5727/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3702N12758E010\nA)RKRR B)2612140443\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:43:00.000Z",
+     "end": "2026-12-17T04:43:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5767/26",
+     "raw": "E5767/26 NOTAMC E5728/26\nQ)RKRR/QRTXX/IV/BO/W/000/070/3654N12755E010\nA)RKRR B)2612140443\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:43:00.000Z",
+     "end": "2026-12-17T04:43:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5768/26",
+     "raw": "E5768/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3706N12754E006\nA)RKRR B)2612180730 C)2612180800\nE)TEMPO RESTRICTED AREA ACT AS FLW\n2NM EITHER SIDE OF CENTER LINE\n370228N1275305E-370731N1275225E-370746N1275609E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T07:30:00.000Z",
+     "end": "2026-12-18T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5769/26",
+     "raw": "E5769/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3705N12758E006\nA)RKRR B)2612180730 C)2612180800\nE)TEMPO RESTRICTED AREA ACT AS FLW\n1NM EITHER SIDE OF CENTER LINE\n370746N1275609E-370233N1280024E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T07:30:00.000Z",
+     "end": "2026-12-18T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5770/26",
+     "raw": "E5770/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3659N12756E007\nA)RKRR B)2612180730 C)2612180800\nE)TEMPO RESTRICTED AREA ACT AS FLW\n1NM EITHER SIDE OF CENTER LINE\n370101N1275313E-365604N1275339E-365619N1275710E-370233N1280024E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T07:30:00.000Z",
+     "end": "2026-12-18T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5771/26",
+     "raw": "E5771/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/050/400/3615N12741E035\nA)RKRR B)2612180800 C)2612182200\nD)0800-0930 2030-2200\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n363500N1270700E-363500N1272200E-362200N1274300E-355600N1281500E-\n355800N1272200E-355900N1270400E-363500N1270700E\nF)5000FT AMSL G)FL400",
+     "start": "2026-12-18T08:00:00Z",
+     "end": "2026-12-18T22:00:00Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5772/26",
+     "raw": "E5772/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/300/450/3648N12509E002\nA)RKRR B)2612180930 C)2612182030\nE)TEMPO RESTRICTED AREA ACT AS FLW\n1NM EITHER SIDE OF CENTER LINE\n364755N1250848E-364800N1245400E-364000N1245400E-364755N1250848E-\n364759N1261504E-364800N1263000E-363915N1263000E-364759N1261504E-\n364755N1250848E\nF)FL300 G)FL450",
+     "start": "2026-12-18T09:30:00.000Z",
+     "end": "2026-12-18T20:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5773/26",
+     "raw": "E5773/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3652N12759E009\nA)RKRR B)2612182215 C)2612182300\nE)TEMPO RESTRICTED AREA ACT AS FLW\n0NM EITHER SIDE OF CENTER LINE\n365637N1280351E-365227N1280335E-364855N1280354E-364608N1275745E-\n364605N1275432E-365604N1275336E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T22:15:00.000Z",
+     "end": "2026-12-18T23:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5774/26",
+     "raw": "E5774/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3701N12757E010\nA)RKRR B)2612182245 C)2612182330\nE)TEMPO RESTRICTED AREA ACT AS FLW\n2NM EITHER SIDE OF CENTER LINE\n365604N1275336E-370731N1275225E-370746N1275609E-365637N1280351E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T22:45:00.000Z",
+     "end": "2026-12-18T23:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5775/26",
+     "raw": "E5775/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3653N12758E011\nA)RKRR B)2612182245 C)2612182330\nE)TEMPO RESTRICTED AREA ACT AS FLW\n1NM EITHER SIDE OF CENTER LINE\n365637N1280351E-365227N1280335E-364855N1280354E-364608N1275745E-\n364605N1275432E-370101N1275313E\nF)SFC G)7000FT AMSL",
+     "start": "2026-12-18T22:45:00.000Z",
+     "end": "2026-12-18T23:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5776/26",
+     "raw": "E5776/26 NOTAMC E5737/26\nQ)RKRR/QRTXX/IV/BO/W/000/100/3629N12605E014\nA)RKRR B)2612140449\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:49:00.000Z",
+     "end": "2026-12-17T04:49:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5777/26",
+     "raw": "E5777/26 NOTAMC E5738/26\nQ)RKRR/QRTXX/IV/BO/W/000/100/3613N12611E023\nA)RKRR B)2612140449\nE)TEMPO RESTRICTED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-14T04:49:00.000Z",
+     "end": "2026-12-17T04:49:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTXX"
+    },
+    {
+     "num": "E5778/26",
+     "raw": "E5778/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/330/3629N12605E014\nA)RKRR B)2612150700 C)2612171000\nD)0700-1000\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n364111N1261159E-363627N1261602E-362014N1261602E-362014N1260600E-\n362942N1255412E-363810N1255412E-363810N1255953E-364038N1261024E-\n364111N1261159E\nF)SFC G)FL330",
+     "start": "2026-12-15T07:00:00Z",
+     "end": "2026-12-17T10:00:00Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
+     "num": "E5779/26",
+     "raw": "E5779/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/999/3613N12611E023\nA)RKRR B)2612170530 C)2612180800\nD)17 0530-0730, 18 0600-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n363409N1261133E-363136N1260538E-355454N1260824E-355159N1261001E-\n355451N1261144E-363117N1261714E-363409N1261133E\nF)SFC G)UNL",
+     "start": "2026-12-17T05:30:00.000Z",
+     "end": "2026-12-18T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRTCA"
+    },
+    {
      "num": "G4040/26",
      "raw": "G4040/26 NOTAMR G4039/26\nQ)RKRR/QKKKK/K/K/K/000/999/3535N12700E999\nA)RKRR B)2611302354 C)2701011500EST\nE)CHECKLIST\nYEAR=2026 NIL\n\nLATEST PUBLICATIONS\nAIP AMDT : 12/26\nAIP SUP : 91/26\nAIC : 40/26\nAIRAC AIP AMDT : 12/26 (WEF 1600 UTC 23 DEC 2026)\nAIRAC AIP SUP : 95/26 (WEF 1600 UTC 23 DEC 2026)\n\nCHECKLIST OF SUP AND AIC\nAIRAC AIP SUP : 2/23, 102/25, 35/26, 41/26, 45/26, 46/26, 56/26,\n62/26, 63/26, 65/26, 69/26, 70/26, 71/26, 80/26, 81/26, 82/26,\n83/26, 84/26, 88/26, 92/26, 93/26, 94/26, 95/26\n\nAIP SUP : 23/10, 67/25, 80/25, 82/25, 83/25, 101/25, 2/26, 16/26,\n20/26, 36/26, 38/26, 47/26, 48/26, 52/26, 53/26, 54/26, 59/26,\n60/26, 61/26, 66/26, 67/26, 68/26, 72/26, 73/26, 74/26, 75/26,\n76/26, 77/26, 78/26, 79/26, 85/26, 86/26, 87/26, 89/26, 90/26, 91/26\n\nAIC : 5/21,  7/21,  2/25,  6/25,  9/25,  1/26,  8/26, 10/26, 11/26,\n16/26, 18/26, 20/26, 21/26, 22/26, 25/26, 26/26, 27/26, 28/26,\n29/26, 30/26, 32/26, 33/26, 34/26, 35/26, 36/26, 37/26, 38/26, 40/26",
      "start": "2026-11-30T23:54:00Z",
@@ -3451,11 +3513,10 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ],
-   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   }
  },
- "notam_checked": "2026-12-14T04:30:34+00:00",
- "notam_updated": "2026-12-14T04:00:37+00:00",
+ "notam_checked": "2026-12-14T05:00:39+00:00",
+ "notam_updated": "2026-12-14T05:00:39+00:00",
  "notam_source": "FAA NMS (시험)"
 }
