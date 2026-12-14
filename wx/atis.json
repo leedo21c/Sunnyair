@@ -1,7 +1,7 @@
 {
  "icao": "RKSS",
  "source": "atis.guru",
- "checked": "2026-12-14T06:41:50+00:00",
+ "checked": "2026-12-14T06:43:55+00:00",
  "updated": "2026-12-14T06:41:50+00:00",
  "atis": [
   {
@@ -113,6 +113,6 @@
    "src": "atis.guru"
   }
  ],
- "status": "ok",
- "error": ""
+ "status": "fail",
+ "error": "ATIS를 받지 못함 (atis.guru: 본문 못 찾음)"
 }
