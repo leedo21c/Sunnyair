@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T22:30:21+00:00",
+ "updated": "2026-12-15T23:00:29+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -87,12 +87,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSS HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 152200Z 14011KT 9999 BKN040 BKN100 07/03 Q1026 NOSIG",
+   "metar": "METAR RKSI 152230Z 14011KT 9999 FEW015 BKN040 OVC090 07/04 Q1026 NOSIG",
    "taf": "TAF RKSI 151700Z 1518/1624 14010KT 9999 BKN040 BKN070 TN05/1520Z TX07/1605Z TN04/1621Z TEMPO 1518/1520 -RA BECMG 1601/1603 6000 -RA FEW010 BKN025 OVC060 BECMG 1610/1612 24007KT 4000 BECMG 1613/1615 30007KT BECMG 1619/1621 6000",
    "notams": [
     {
@@ -260,7 +261,7 @@
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
    "metar": "METAR RKPK 152200Z 03008KT 9999 -RA FEW030 OVC060 09/04 Q1027",
-   "taf": "TAF AMD RKPK 151920Z 1519/1624 03006KT 9999 -RA SCT030 OVC060 TX11/1606Z TN08/1621Z BECMG 1606/1607 4800 -RA BR BKN015 OVC030 BECMG 1620/1621 06006KT 9999 NSW BKN030 BECMG 1623/1624 30006G16KT SCT030",
+   "taf": "TAF RKPK 151700Z 1518/1624 03006KT CAVOK TN07/1521Z TX11/1605Z BECMG 1605/1606 9000 -RA BKN030 OVC050 BECMG 1609/1610 4800 -RA BR BKN015 OVC030 BECMG 1620/1621 30006KT 9999 NSW BKN030 BECMG 1623/1624 30006G16KT SCT030",
    "notams": [
     {
      "num": "A1273/26",
@@ -395,7 +396,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 152200Z 06003KT 9000 -RA BKN020 OVC030 05/03 Q1028",
+   "metar": "SPECI RKTU 152230Z 04001KT 9000 -RA FEW020 OVC030 05/03 Q1028 RMK CIG030",
    "taf": "TAF AMD RKTU 152120Z 1521/1624 12006KT 4800 -RA BR BKN020 OVC030 TX08/1521Z TN07/1606Z BECMG 1606/1607 1600 BKN015 OVC030",
    "notams": [
     {
@@ -606,7 +607,8 @@
      "fir": "RKRR",
      "q": "QMRLC"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKPU": {
    "fir": false,
@@ -3817,7 +3819,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-15T22:30:21+00:00",
- "notam_updated": "2026-12-15T22:30:21+00:00",
+ "notam_checked": "2026-12-15T23:00:29+00:00",
+ "notam_updated": "2026-12-15T23:00:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
