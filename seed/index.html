@@ -380,12 +380,10 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
         .bindTooltip(esc(st.name)+(st.control?' (대조)':''),{permanent:true,direction:dir,offset:[dir==='right'?6:-6,0],className:'lbl-st'});
       pts.push([st.lat,st.lon]);
     });
-    // 꼭 봐야 하는 공역(R110·실험 MOA)이 실험 지역 가까이 있으면 화면에 같이 넣음
-    if(pts.length){var c0=pts.reduce(function(a,p){return [a[0]+p[0]/pts.length,a[1]+p[1]/pts.length];},[0,0]);
-      air.forEach(function(a){if(!a.must)return;(a.polys||[]).forEach(function(poly){
-        var c=poly.reduce(function(q,p){return [q[0]+p[0]/poly.length,q[1]+p[1]/poly.length];},[0,0]);
-        if(Math.abs(c[0]-c0[0])<0.7&&Math.abs(c[1]-c0[1])<0.9)poly.forEach(function(p){pts.push(p);});});});}
-    if(pts.length)map.fitBounds(pts,{padding:[24,40],maxZoom:10});
+    // 처음 화면: 시딩 라인 중심, 줌 10 고정
+    var lp=[]; Object.keys(lines).forEach(function(k){var l=lines[k]; if(l.from&&l.to)lp.push(l.from,l.to);});
+    if(lp.length){var lb=L.latLngBounds(lp); map.setView(lb.getCenter(),10);}
+    else if(pts.length)map.fitBounds(pts,{padding:[24,40],maxZoom:10});
   }
   function render(s){
     var ex=s.experiment||{}, ch=s.change||{}, ev=s.eval||{}, h='';
