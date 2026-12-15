@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T21:30:21+00:00",
+ "updated": "2026-12-15T22:00:24+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 152100Z 13011KT 9999 BKN025 BKN110 07/03 Q1026 NOSIG",
+   "metar": "METAR RKSI 152130Z 13011KT 9999 BKN025 BKN100 07/03 Q1026 NOSIG",
    "taf": "TAF RKSI 151700Z 1518/1624 14010KT 9999 BKN040 BKN070 TN05/1520Z TX07/1605Z TN04/1621Z TEMPO 1518/1520 -RA BECMG 1601/1603 6000 -RA FEW010 BKN025 OVC060 BECMG 1610/1612 24007KT 4000 BECMG 1613/1615 30007KT BECMG 1619/1621 6000",
    "notams": [
     {
@@ -396,7 +396,7 @@
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
    "metar": "METAR RKTU 152100Z 03004KT 8000 -RA BKN020 OVC030 05/03 Q1027",
-   "taf": "TAF RKTU 151700Z 1518/1624 12006KT 4800 -RA BKN030 BKN100 TN04/1521Z TX07/1606Z BECMG 1606/1607 1600 -RA BR BKN015 BKN030",
+   "taf": "TAF AMD RKTU 152120Z 1521/1624 12006KT 4800 -RA BR BKN020 OVC030 TX08/1521Z TN07/1606Z BECMG 1606/1607 1600 BKN015 OVC030",
    "notams": [
     {
      "num": "A1279/26",
@@ -453,14 +453,6 @@
      "end": "2026-12-17T01:31:00Z",
      "fir": "RKRR",
      "q": "QICXX"
-    },
-    {
-     "num": "A1862/26",
-     "raw": "A1862/26 NOTAMN\nQ)RKRR/QMXLC/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2612151100 C)2612152200\nE)TWY E BTN TWY E1 AND TWY E2 CLSD DUE TO WIP",
-     "start": "2026-12-15T11:00:00.000Z",
-     "end": "2026-12-15T22:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMXLC"
     },
     {
      "num": "A1867/26",
@@ -3825,7 +3817,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-15T21:30:21+00:00",
- "notam_updated": "2026-12-15T21:30:21+00:00",
+ "notam_checked": "2026-12-15T22:00:24+00:00",
+ "notam_updated": "2026-12-15T22:00:24+00:00",
  "notam_source": "FAA NMS (시험)"
 }
