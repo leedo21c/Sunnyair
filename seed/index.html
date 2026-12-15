@@ -410,7 +410,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
       h+='<div class="card chg"><h3 style="margin-top:0">최근 계획 변경 <small>'+esc(fmtAt(ch.at))+' · '+esc(ch.by)+'</small></h3><ul>'+
          ch.items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
     }
-    h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (1시간 간격) · 착빙은 상황판에서 확인 · '+
+    h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (05–23시 매시 정각) · 착빙은 상황판에서 확인 · '+
        '<button class="lnk" id="lo" type="button">비밀번호 지우기</button></p>';
     box.innerHTML=h;
     drawMap(ex,lines,s.airspace||[],s.routes||[]);
