@@ -315,8 +315,9 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     if(map){map.remove();map=null;}
     var dark=matchMedia('(prefers-color-scheme: dark)').matches;
     map=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false});
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',
-      {subdomains:'abcd',maxZoom:12,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+    // 키 없이 쓰는 Esri 회색 바탕지도 (어두운 화면/밝은 화면)
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+(dark?'World_Dark_Gray_Base':'World_Light_Gray_Base')+'/MapServer/tile/{z}/{y}/{x}',
+      {maxZoom:16,attribution:'Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
     var pts=[];
     Object.keys(lines).sort().forEach(function(k){
       var l=lines[k]; if(!l.from||!l.to)return;
@@ -324,13 +325,18 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
       L.marker(l.from,{icon:L.divIcon({className:'',html:'<span class="ln" style="background:'+esc(l.color)+'">'+esc(k)+'</span>',iconSize:[24,18],iconAnchor:[12,9]})}).addTo(map);
       pts.push(l.from,l.to);
     });
-    (ex.stations||[]).forEach(function(st){
+    var placed=[];
+    (ex.stations||[]).slice().sort(function(a,b){return b.lat-a.lat;}).forEach(function(st){
       var c=st.control?'#ff5a5a':'#5aa0ff';
+      // 가까운 관측소끼리 이름이 겹치지 않게 좌우로 번갈아 배치
+      var near=placed.filter(function(q){return Math.abs(q.lat-st.lat)<0.03&&Math.abs(q.lon-st.lon)<0.08;});
+      var dir=near.some(function(q){return q.dir==='right';})?'left':'right';
+      placed.push({lat:st.lat,lon:st.lon,dir:dir});
       L.circleMarker([st.lat,st.lon],{radius:6,color:c,weight:3,fillColor:dark?'#111':'#fff',fillOpacity:1}).addTo(map)
-        .bindTooltip(esc(st.name)+(st.control?' (대조)':''),{permanent:true,direction:'right',offset:[6,0],className:'lbl-st'});
+        .bindTooltip(esc(st.name)+(st.control?' (대조)':''),{permanent:true,direction:dir,offset:[dir==='right'?6:-6,0],className:'lbl-st'});
       pts.push([st.lat,st.lon]);
     });
-    if(pts.length)map.fitBounds(pts,{padding:[24,24],maxZoom:10});
+    if(pts.length)map.fitBounds(pts,{padding:[34,60],maxZoom:10});
   }
   function render(s){
     var ex=s.experiment||{}, ch=s.change||{}, ev=s.eval||{}, h='';
