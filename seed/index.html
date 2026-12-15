@@ -65,16 +65,42 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 .top{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:44px;height:44px;border-radius:50%;
   border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;display:none}
 .top.show{display:block}
+
+/* 오늘 실험 (상황판 자동 요약) */
+#plan .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--acc);margin-right:4px}
+#plan .big{font-size:17px;font-weight:800;margin:2px 0}
+#plan .sub{color:var(--mute);font-size:13px}
+#plan .sor{border-top:1px solid var(--line);padding:9px 0 7px}
+#plan .sor:first-of-type{border-top:0}
+#plan .sor .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+#plan .sor .id{font-family:var(--mono);font-weight:800;color:var(--acc)}
+#plan .sor .ac{font-family:var(--mono);font-weight:700}
+#plan .times{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+#plan .times div{background:var(--soft);border-radius:8px;padding:5px 8px}
+#plan .times span{display:block;font-size:11px;color:var(--mute)}
+#plan .times b{font-family:var(--mono);font-size:15px}
+#plan .ok{color:#1f8a4c;font-weight:700} #plan .ng{color:var(--kr);font-weight:700}
+#plan .chg li{font-size:13.5px}
+#plan form{display:flex;gap:8px;margin-top:8px}
+#plan input{flex:1;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#plan button{font:inherit;font-weight:700;padding:8px 14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink)}
+#plan .lnk{background:none;color:var(--mute);font-size:12px;padding:0;text-decoration:underline}
 </style>
 </head>
 <body>
 <nav class="chips" id="chips">
-  <a href="#basic">기본 개념</a><a href="#kr">한국</a><a href="#nara">나라호</a><a href="#rfp">다중항공기 용역</a>
+  <a href="#plan">오늘 실험</a><a href="#basic">기본 개념</a><a href="#kr">한국</a><a href="#nara">나라호</a><a href="#rfp">다중항공기 용역</a>
   <a href="#us">미국</a><a href="#law">미국 규제</a><a href="#cmp">한·미 비교</a><a href="#refs">출처</a>
 </nav>
 <div class="wrap">
 <h1>인공강우 (Cloud Seeding)</h1>
 <p class="lead">한국·미국 운영 현황 정리 · 2026년 12월 기준 · 학습용</p>
+
+<!-- ===== 0. 오늘 실험 (맥북 SunnySeed가 1시간마다 상황판에서 요약해 암호화 업로드) ===== -->
+<section id="plan">
+<h2><span class="f c">PLAN</span>오늘 실험</h2>
+<div id="planBox"><div class="card sub">불러오는 중…</div></div>
+</section>
 
 <!-- ===== 1. 기본 개념 ===== -->
 <section id="basic">
@@ -270,6 +296,68 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     a.scrollIntoView({inline:'center',block:'nearest'});};});
   top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
   window.addEventListener('scroll',on,{passive:true});on();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('planBox'), PK='seed-plan-pass';
+  function g(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function st(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function b64(s){var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;}
+  function decrypt(d,pass){
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(d.salt),iterations:d.iter,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+    }).then(function(key){return crypto.subtle.decrypt({name:'AES-GCM',iv:b64(d.iv)},key,b64(d.ct));})
+      .then(function(buf){return JSON.parse(new TextDecoder().decode(buf));});
+  }
+  function ask(msg){
+    box.innerHTML='<div class="card"><p class="sub">'+(msg||'상황판 요약은 암호화되어 있어요. 열람 비밀번호를 한 번만 넣으면 이 기기에 기억돼요.')+'</p>'+
+      '<form id="pf"><input id="pp" type="password" autocomplete="current-password" placeholder="열람 비밀번호"><button>열기</button></form></div>';
+    document.getElementById('pf').onsubmit=function(e){e.preventDefault();var v=document.getElementById('pp').value;if(v){st(PK,v);load();}};
+  }
+  function fmtAt(ms){if(!ms)return'';var d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  function render(s){
+    var ex=s.experiment||{}, ch=s.change||{}, ev=s.eval||{}, h='';
+    h+='<div class="card pilot"><div class="big">'+esc(ex.title)+'</div>'+
+       '<div class="sub">'+esc(ex.date)+' · 시딩 고도 '+esc(ex.altitude)+'</div>';
+    (ex.sorties||[]).forEach(function(o){
+      h+='<div class="sor"><div class="h"><span class="id">'+esc(o.id)+'</span><span class="ac">'+esc(o.aircraft)+'</span>'+
+         '<span class="sub">'+esc((o.crew||[]).join('·'))+'</span></div>'+
+         '<div class="times"><div><span>이륙</span><b>'+esc(o.takeoff)+'</b></div><div><span>시딩 시작</span><b>'+esc(o.start)+'</b></div><div><span>종료</span><b>'+esc(o.end)+'</b></div></div>'+
+         '<div class="sub">'+esc(o.line)+'라인 · '+esc(o.agent)+(o.altitude&&o.altitude!==ex.altitude?' · '+esc(o.altitude):'')+'</div></div>';
+    });
+    h+='</div>';
+    if(ev&&ev.date){
+      var p=ev.pass||{}, mk=function(ok,t){return '<span class="'+(ok?'ok':'ng')+'">'+(ok?'✓ ':'✗ ')+t+'</span>';};
+      h+='<div class="card"><h3 style="margin-top:0">적합도 <small>'+esc(ev.date)+' · 상황판 판정</small></h3>'+
+         '<p><b>'+(ev.suitable?'<span class="ok">적합</span>':'<span class="ng">부적합</span>')+'</b></p><p>'+
+         mk(p.rain,'예보강수 '+(ev.fcstRain==null?'-':ev.fcstRain+'mm'))+'<br>'+
+         mk(p.slw,'과냉각수 '+(ev.slw==null?'-':ev.slw+'g/kg')+(ev.slwTemp==null?'':' ('+Number(ev.slwTemp).toFixed(1)+'℃)'))+'<br>'+
+         mk(p.wind,'850hPa '+(ev.wind850Kt==null?'-':Math.round(ev.wind850Dir)+'° '+Math.round(ev.wind850Kt)+'kt'))+'</p></div>';
+    }
+    if(ch.items&&ch.items.length){
+      h+='<div class="card chg"><h3 style="margin-top:0">최근 계획 변경 <small>'+esc(fmtAt(ch.at))+' · '+esc(ch.by)+'</small></h3><ul>'+
+         ch.items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
+    }
+    h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (1시간 간격) · 착빙·NOTAM은 상황판에서 확인 · '+
+       '<button class="lnk" id="lo" type="button">비밀번호 지우기</button></p>';
+    box.innerHTML=h;
+    document.getElementById('lo').onclick=function(){st(PK,null);ask();};
+  }
+  function load(){
+    fetch('plan.enc.json?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(r.status===404)throw{none:1}; if(!r.ok)throw new Error('HTTP '+r.status); return r.json();
+    }).then(function(d){
+      var pass=g(PK); if(!pass){ask();return;}
+      return decrypt(d,pass).then(render,function(){st(PK,null);ask('비밀번호가 맞지 않아요. 다시 넣어 주세요.');});
+    }).catch(function(e){
+      box.innerHTML='<div class="card sub">'+(e&&e.none?'아직 올라온 요약이 없어요. 맥북에서 install.command를 실행하면 1시간 안에 나타나요.':'요약을 불러오지 못했어요 (오프라인일 수 있어요).')+'</div>';
+    });
+  }
+  load();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});
 })();
 </script>
 </body></html>

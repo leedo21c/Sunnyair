@@ -29,6 +29,20 @@ header .now{margin-left:auto;font-size:13px;font-weight:700;color:var(--acc);let
 main{flex:1;position:relative;min-height:0}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;visibility:hidden}
 iframe.on{visibility:visible}
+#bell{display:none;appearance:none;border:1px solid var(--line);background:none;font-size:15px;line-height:1;
+  width:32px;height:28px;border-radius:8px;cursor:pointer;color:var(--ink)}
+#bell.show{display:block}
+#bell.on{border-color:var(--seed);background:color-mix(in srgb,var(--seed) 15%,transparent)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet.on{display:flex}
+.sheet>div{background:var(--bg);color:var(--ink);width:100%;max-width:520px;border-radius:16px 16px 0 0;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));font-size:14.5px;line-height:1.55}
+.sheet h4{margin:0 0 8px;font-size:16px}
+.sheet p{margin:6px 0}
+.sheet .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.sheet button{appearance:none;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--line);color:var(--ink)}
+.sheet button.pri{background:var(--seed);color:#fff}
+.sheet code{font-size:12px;word-break:break-all}
 nav{flex:none;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);background:#fff;
   padding:4px max(6px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 4px) max(6px,env(safe-area-inset-left))}
 nav button{appearance:none;border:0;background:none;font:inherit;color:var(--mute);
@@ -50,7 +64,9 @@ nav button.on .chip{background:var(--c)}
 <header>
   <img src="logo.png" alt="Sunny Air">
   <span class="now" id="now"></span>
+  <button id="bell" type="button" aria-label="인공강우 계획 변경 알림">🔔</button>
 </header>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div>
 <main id="stage"></main>
 <nav id="tabs" aria-label="앱"></nav>
 
@@ -68,6 +84,7 @@ nav button.on .chip{background:var(--c)}
     {id:"seed", path:"../seed/",      chip:"SEED", lbl:"인공강우",   title:"CLOUD SEEDING",  c:"var(--seed)"}
   ];
   var KEY="sunny-hub-tab";
+  var bell=document.getElementById("bell");
   var stage=document.getElementById("stage"), tabs=document.getElementById("tabs"), now=document.getElementById("now");
   var frames={}, btns={};
   var base=new URL(".",location.href);
@@ -111,6 +128,7 @@ nav button.on .chip{background:var(--c)}
     Object.keys(btns).forEach(function(k){btns[k].classList.toggle("on",k===a.id);btns[k].setAttribute("aria-current",k===a.id?"page":"false");});
     document.documentElement.style.setProperty("--acc",a.c);
     now.textContent=a.title;
+    bell.classList.toggle("show",a.id==="seed");
     set(KEY,a.id);
   }
 
@@ -126,11 +144,59 @@ nav button.on .chip{background:var(--c)}
     tabs.appendChild(b); btns[a.id]=b;
   });
 
-  show(get(KEY)||"c90a");
+  var qtab=new URLSearchParams(location.search).get("tab");
+  show(qtab||get(KEY)||"c90a");
+  if(qtab)history.replaceState(null,"",location.pathname);
+  if(navigator.serviceWorker)navigator.serviceWorker.addEventListener("message",function(e){if(e.data&&e.data.tab)show(e.data.tab);});
   // 나머지 앱도 뒤에서 미리 불러와 오프라인 캐시를 채워 둠
   setTimeout(function(){APPS.forEach(load);},1200);
 
   if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+
+  // ===== 인공강우 계획 변경 알림 켜기 =====
+  // 맥북 스크립트(SunnySeed)가 이 공개키에 맞는 개인키로 알림을 보냅니다.
+  var VAPID="BPt3UUNJSalBY_J3pXCJg2-s4Ke4hS6AzSku49xuR-cquWvHWf4nUQ8cIStVfrJLtWAotrg5dqdog2cowvpbpFk";
+  var sheet=document.getElementById("sheet"), sb=document.getElementById("sheetBody");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function open(html,btns){
+    sb.innerHTML=html+'<div class="row"></div>';
+    var row=sb.querySelector(".row");
+    (btns||[{t:"닫기"}]).forEach(function(b){var x=document.createElement("button");x.type="button";x.textContent=b.t;if(b.pri)x.className="pri";
+      x.onclick=function(){if(!b.keep)sheet.classList.remove("on");if(b.fn)b.fn();};row.appendChild(x);});
+    sheet.classList.add("on");
+  }
+  sheet.addEventListener("click",function(e){if(e.target===sheet)sheet.classList.remove("on");});
+  function key(){var s=VAPID.replace(/-/g,"+").replace(/_/g,"/");s+="===".slice((s.length+3)%4);var r=atob(s),u=new Uint8Array(r.length);for(var i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;}
+  function refreshBell(){
+    if(!("serviceWorker" in navigator))return;
+    navigator.serviceWorker.ready.then(function(reg){return reg.pushManager&&reg.pushManager.getSubscription();})
+      .then(function(sub){bell.classList.toggle("on",!!sub);}).catch(function(){});
+  }
+  refreshBell();
+  function share(sub){
+    var txt=JSON.stringify(sub);
+    var file=new File([txt],"push_subscription.json",{type:"application/json"});
+    var how='<p><b>파일 앱 → iCloud Drive → 0. 써니항공 OE → Sunny</b> 폴더에 저장한 뒤, 맥북에서 <b>install.command</b>를 다시 실행하면 끝나요.</p>';
+    open('<h4>🔔 알림 켜짐</h4><p>이 기기의 알림 주소를 맥북에 전달해야 해요.</p>'+how,[
+      {t:"파일로 저장",pri:true,keep:true,fn:function(){
+        if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({files:[file]}).catch(function(){});
+        else{var a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();}
+      }},
+      {t:"복사",keep:true,fn:function(){navigator.clipboard&&navigator.clipboard.writeText(txt);}},
+      {t:"닫기"}]);
+  }
+  bell.addEventListener("click",function(){
+    var standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+    if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window)){
+      open('<h4>알림을 쓸 수 없어요</h4><p>'+(standalone?'iOS 16.4 이상에서 지원돼요.':'Safari에서 <b>공유 → 홈 화면에 추가</b>로 설치한 써니앱에서 열어 주세요.')+'</p>');return;
+    }
+    Notification.requestPermission().then(function(p){
+      if(p!=="granted"){open('<h4>알림이 꺼져 있어요</h4><p>설정 → 알림 → Sunny Air에서 허용해 주세요.</p>');return;}
+      return navigator.serviceWorker.ready.then(function(reg){
+        return reg.pushManager.getSubscription().then(function(s){return s||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key()});});
+      }).then(function(sub){bell.classList.add("on");share(sub.toJSON());});
+    }).catch(function(e){open('<h4>알림 설정 실패</h4><p><code>'+esc(e&&e.message||e)+'</code></p>');});
+  });
 })();
 </script>
 </body>
