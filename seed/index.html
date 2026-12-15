@@ -75,7 +75,12 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 #plan .sor{border-left:5px solid var(--sc);border-radius:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px 8px;margin:8px 0}
 #plan .sor .h .id{color:var(--sc)}
 #plan .ln{display:inline-block;min-width:22px;text-align:center;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
-.mapbox{margin:8px 0}
+#plan .mapwrap{position:relative}
+#plan .mapwrap #pmap{margin:0}
+#plan .maplock{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);z-index:500;background:rgba(20,24,34,.85);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:700;padding:9px 15px;border-radius:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#plan .mapwrap.live .maplock{bottom:auto;top:10px;left:10px;transform:none;font-size:12px;padding:6px 10px}
+#plan .mapwrap.live #pmap{outline:2px solid var(--acc);outline-offset:-2px}
+.mapbox{margin:12px 0 8px}
 .mapbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:700;font-size:14.5px}
 .mapbox>summary::-webkit-details-marker{display:none}
 .mapbox>summary span{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--acc)}
@@ -325,7 +330,13 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     var el=document.getElementById('pmap'); if(!el||!window.L)return;
     if(map){map.remove();map=null;}
     var dark=matchMedia('(prefers-color-scheme: dark)').matches;
-    map=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false});
+    map=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false,dragging:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false});
+    // 스크롤할 때 지도가 따라 움직이지 않게 기본은 잠금, 버튼으로 조작 켜기/끄기
+    var lockBtn=document.getElementById('mapLock'), live=false, wrap=el.parentNode;
+    function setLive(on){live=on;['dragging','touchZoom','doubleClickZoom'].forEach(function(k){if(map[k])on?map[k].enable():map[k].disable();});
+      wrap.classList.toggle('live',on); if(lockBtn)lockBtn.textContent=on?'🔒 지도 잠그기':'👆 눌러서 지도 움직이기';}
+    setLive(false);
+    if(lockBtn)lockBtn.onclick=function(e){e.preventDefault();setLive(!live);};
     map.setView([37.65,128.8],9); // 레이어 추가 전 기준 위치 (마지막에 fitBounds로 맞춤)
     // 키 없이 쓰는 Esri 회색 바탕지도 (어두운 화면/밝은 화면)
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/'+(dark?'World_Dark_Gray_Base':'World_Light_Gray_Base')+'/MapServer/tile/{z}/{y}/{x}',
@@ -395,10 +406,6 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     var lines=ex.lines||{}, SC=['#f59e0b','#14b8a6','#a855f7','#ec4899','#84cc16','#0ea5e9'];
     h+='<div class="card pilot"><div class="big">'+esc(ex.title)+'</div>'+
        '<div class="sub">'+esc(ex.date)+' · 시딩 고도 '+esc(ex.altitude)+' · '+(ex.sorties||[]).length+'소티</div></div>';
-    if(Object.keys(lines).length||(ex.stations||[]).length){
-      h+='<details class="mapbox" id="mapbox"'+(mapOpen?' open':'')+'><summary>🗺 시딩 라인 지도 <span>'+(mapOpen?'접기':'눌러서 보기')+'</span></summary><div id="pmap"></div><div class="leg">'+Object.keys(lines).sort().map(function(k){return '<span><i style="background:'+esc(lines[k].color)+'"></i>'+esc(k)+'라인</span>';}).join('')+
-         '<span><i class="dot" style="background:#5aa0ff"></i>실험군 관측소</span>'+((s.airspace||[]).length?'<span><i style="background:#ff9f43"></i>공역·항로 (오른쪽 위에서 켜고 끄기)</span>':'')+'<span><i class="dot" style="background:#ff5a5a"></i>대조군</span></div></details>';
-    }
     (ex.sorties||[]).forEach(function(o,i){
       var lc=(lines[o.line]||{}).color||'#888';
       h+='<div class="sor" style="--sc:'+SC[i%SC.length]+'"><div class="h"><span class="id">'+esc(o.id)+'</span><span class="ac">'+esc(o.aircraft)+'</span>'+
@@ -406,6 +413,10 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
          '<div class="times"><div><span>이륙</span><b>'+esc(o.takeoff)+'</b></div><div><span>시딩 시작</span><b>'+esc(o.start)+'</b></div><div><span>종료</span><b>'+esc(o.end)+'</b></div></div>'+
          '<div class="sub"><span class="ln" style="background:'+esc(lc)+'">'+esc(o.line)+'</span>'+esc(o.agent)+(o.altitude&&o.altitude!==ex.altitude?' · '+esc(o.altitude):'')+'</div></div>';
     });
+    if(Object.keys(lines).length||(ex.stations||[]).length){
+      h+='<details class="mapbox" id="mapbox"'+(mapOpen?' open':'')+'><summary>🗺 시딩 라인 지도 <span>'+(mapOpen?'접기':'눌러서 보기')+'</span></summary><div class="mapwrap"><div id="pmap"></div><button type="button" id="mapLock" class="maplock">👆 눌러서 지도 움직이기</button></div><div class="leg">'+Object.keys(lines).sort().map(function(k){return '<span><i style="background:'+esc(lines[k].color)+'"></i>'+esc(k)+'라인</span>';}).join('')+
+         '<span><i class="dot" style="background:#5aa0ff"></i>실험군 관측소</span>'+((s.airspace||[]).length?'<span><i style="background:#ff9f43"></i>공역·항로 (오른쪽 위에서 켜고 끄기)</span>':'')+'<span><i class="dot" style="background:#ff5a5a"></i>대조군</span></div></details>';
+    }
     if(ev&&ev.date){
       var p=ev.pass||{}, mk=function(ok,t){return '<span class="'+(ok?'ok':'ng')+'">'+(ok?'✓ ':'✗ ')+t+'</span>';};
       h+='<div class="card"><h3 style="margin-top:0">적합도 <small>'+esc(ev.date)+' · 상황판 판정</small></h3>'+
