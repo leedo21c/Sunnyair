@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T19:30:31+00:00",
+ "updated": "2026-12-15T20:00:25+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 151900Z 13010KT 9999 BKN030 BKN100 07/03 Q1027 NOSIG",
+   "metar": "METAR RKSI 151930Z 13009KT 9999 BKN030 BKN120 07/03 Q1027 NOSIG",
    "taf": "TAF RKSI 151700Z 1518/1624 14010KT 9999 BKN040 BKN070 TN05/1520Z TX07/1605Z TN04/1621Z TEMPO 1518/1520 -RA BECMG 1601/1603 6000 -RA FEW010 BKN025 OVC060 BECMG 1610/1612 24007KT 4000 BECMG 1613/1615 30007KT BECMG 1619/1621 6000",
    "notams": [
     {
@@ -237,14 +237,6 @@
      "end": "2027-02-26T16:00:00Z",
      "fir": "RKRR",
      "q": "QICCT"
-    },
-    {
-     "num": "A1859/26",
-     "raw": "A1859/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/AW/000/005/3331N12630E004\nA)RKPC B)2612151400 C)2612152000\nE)DRONE ACT(DRONE DETECTION SYSTEM INSPECTION) WILL TAKE PLACE AS\nFLW :\nA CIRCLE RADIUS 3.2NM CENTERED ON 333044N1262934E\n\nRMK : START TIMES MAY BE ADJUSTED AFTER THE END OF SKED FLT OPS\nF)SFC G)492FT AGL",
-     "start": "2026-12-15T14:00:00.000Z",
-     "end": "2026-12-15T20:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QWULW"
     },
     {
      "num": "A1869/26",
@@ -3865,7 +3857,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-15T19:30:31+00:00",
- "notam_updated": "2026-12-15T19:30:31+00:00",
+ "notam_checked": "2026-12-15T20:00:25+00:00",
+ "notam_updated": "2026-12-15T20:00:25+00:00",
  "notam_source": "FAA NMS (시험)"
 }
