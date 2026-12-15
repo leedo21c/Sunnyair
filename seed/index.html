@@ -343,7 +343,12 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     (routes||[]).forEach(function(r){
       var main=r.id==='G597', col=main?'#e879f9':(r.kind==='domestic'?'#9aa4b2':'#c0a8d8');
       var ll=r.points.map(function(p){return [p[1],p[2]];});
-      L.polyline(ll,{color:col,weight:main?2.5:1.2,opacity:main?.95:.7,dashArray:r.kind==='domestic'?'4 4':null})
+      var ki=main?r.points.findIndex(function(p){return p[0]==='KAE';}):-1;
+      if(ki>=0){ // G597: KAE까지 실선, KAE 동쪽은 더 얇은 점선
+        L.polyline(ll.slice(0,ki+1),{color:col,weight:1.8,opacity:.95}).bindTooltip('G597',{sticky:true}).addTo(gRT);
+        if(ki<ll.length-1)L.polyline(ll.slice(ki),{color:col,weight:1,opacity:.85,dashArray:'5 5'}).bindTooltip('G597 (KAE 동쪽)',{sticky:true}).addTo(gRT);
+      } else
+      L.polyline(ll,{color:col,weight:main?1.8:1.2,opacity:main?.95:.7,dashArray:r.kind==='domestic'?'4 4':null})
         .bindTooltip(esc(r.id),{sticky:true}).addTo(gRT);
       if(ll.length>1){var m=Math.floor((ll.length-1)/2),a1=ll[m],a2=ll[m+1];
         L.marker([(a1[0]+a2[0])/2,(a1[1]+a2[1])/2],{interactive:false,icon:L.divIcon({className:'',html:'<span class="lbl-rt" style="color:'+col+'">'+esc(r.id)+'</span>',iconSize:[40,14],iconAnchor:[20,7]})}).addTo(gRT);}
