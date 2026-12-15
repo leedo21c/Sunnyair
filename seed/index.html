@@ -75,7 +75,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 #plan .sor{border-left:5px solid var(--sc);border-radius:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px 8px;margin:8px 0}
 #plan .sor .h .id{color:var(--sc)}
 #plan .ln{display:inline-block;min-width:22px;text-align:center;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
-#pmap{height:300px;border-radius:14px;border:1px solid var(--line);margin:8px 0;z-index:0}
+#pmap{height:380px;border-radius:14px;border:1px solid var(--line);margin:8px 0;z-index:0}
 #plan .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute);margin:4px 2px}
 #plan .leg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
 #plan .leg i.dot{width:9px;height:9px;border-radius:50%}
@@ -83,6 +83,9 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 .lbl-st::before{display:none}
 .lbl-air{background:none;border:0;box-shadow:none;font-size:10px;font-weight:700;color:var(--mute);padding:0}
 .lbl-air::before{display:none}
+.lbl-fix{background:none;border:0;box-shadow:none;font-size:9.5px;font-weight:700;color:var(--mute);padding:0;font-family:var(--mono)}
+.lbl-fix::before{display:none}
+.lbl-rt{font-size:10px;font-weight:800;font-family:var(--mono);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
 #pmap .leaflet-control-layers{font-size:12.5px;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 #plan .sor .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #plan .sor .id{font-family:var(--mono);font-weight:800;color:var(--acc)}
@@ -313,7 +316,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
   }
   function fmtAt(ms){if(!ms)return'';var d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
   var map=null;
-  function drawMap(ex,lines,air){
+  function drawMap(ex,lines,air,routes){
     var el=document.getElementById('pmap'); if(!el||!window.L)return;
     if(map){map.remove();map=null;}
     var dark=matchMedia('(prefers-color-scheme: dark)').matches;
@@ -327,17 +330,32 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     var AC={P:'#ff4d4d',R:'#ff9f43',D:'#f2c94c',MOA:'#56b4e9'};
     var gRD=L.layerGroup(), gMOA=L.layerGroup();
     air.forEach(function(a){
-      var c=AC[a.kind]||'#999', moa=a.kind==='MOA';
+      var c=AC[a.kind]||'#999', moa=a.kind==='MOA'&&!a.must; // 실험 지역 MOA(5·6·11·30·31)는 늘 표시
       (a.polys||[]).forEach(function(poly,i){
-        var pg=L.polygon(poly,{color:c,weight:1.5,opacity:.9,fillColor:c,fillOpacity:moa?.05:.12,dashArray:moa?'6 4':null})
+        var pg=L.polygon(poly,{color:c,weight:1.5,opacity:.9,fillColor:c,fillOpacity:a.kind==='MOA'?.05:.12,dashArray:a.kind==='MOA'?'6 4':null})
           .bindPopup('<b>'+esc(a.id)+'</b><br>'+esc(a.limits));
         if(i===0)pg.bindTooltip(esc(a.id),{permanent:true,direction:'center',className:'lbl-air',opacity:1});
         pg.addTo(moa?gMOA:gRD);
       });
     });
-    if(air.length){
-      gRD.addTo(map);
-      var ov={}; ov['<span style="color:#ff9f43">■</span> 금지·제한·위험']=gRD; ov['<span style="color:#56b4e9">■</span> MOA']=gMOA;
+    // 항로·픽스 (G597 강조)
+    var gRT=L.layerGroup(), fixDone={};
+    (routes||[]).forEach(function(r){
+      var main=r.id==='G597', col=main?'#e879f9':(r.kind==='domestic'?'#9aa4b2':'#c0a8d8');
+      var ll=r.points.map(function(p){return [p[1],p[2]];});
+      L.polyline(ll,{color:col,weight:main?2.5:1.2,opacity:main?.95:.7,dashArray:r.kind==='domestic'?'4 4':null})
+        .bindTooltip(esc(r.id),{sticky:true}).addTo(gRT);
+      if(ll.length>1){var m=Math.floor((ll.length-1)/2),a1=ll[m],a2=ll[m+1];
+        L.marker([(a1[0]+a2[0])/2,(a1[1]+a2[1])/2],{interactive:false,icon:L.divIcon({className:'',html:'<span class="lbl-rt" style="color:'+col+'">'+esc(r.id)+'</span>',iconSize:[40,14],iconAnchor:[20,7]})}).addTo(gRT);}
+      r.points.forEach(function(p){
+        if(fixDone[p[0]])return; fixDone[p[0]]=1;
+        L.circleMarker([p[1],p[2]],{radius:3,color:col,weight:1.5,fillColor:col,fillOpacity:1}).addTo(gRT)
+          .bindTooltip(esc(p[0]),{permanent:true,direction:'top',offset:[0,-3],className:'lbl-fix'});
+      });
+    });
+    if(air.length||(routes||[]).length){
+      gRD.addTo(map); gRT.addTo(map);
+      var ov={}; ov['<span style="color:#ff9f43">■</span> 공역 (P·R·D·실험 MOA)']=gRD; ov['<span style="color:#e879f9">━</span> 항로·픽스']=gRT; ov['<span style="color:#56b4e9">■</span> 그 밖의 MOA']=gMOA;
       L.control.layers(null,ov,{collapsed:true,position:'topright'}).addTo(map);
     }
     Object.keys(lines).sort().forEach(function(k){
@@ -357,7 +375,12 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
         .bindTooltip(esc(st.name)+(st.control?' (대조)':''),{permanent:true,direction:dir,offset:[dir==='right'?6:-6,0],className:'lbl-st'});
       pts.push([st.lat,st.lon]);
     });
-    if(pts.length)map.fitBounds(pts,{padding:[34,60],maxZoom:10});
+    // 꼭 봐야 하는 공역(R110·실험 MOA)이 실험 지역 가까이 있으면 화면에 같이 넣음
+    if(pts.length){var c0=pts.reduce(function(a,p){return [a[0]+p[0]/pts.length,a[1]+p[1]/pts.length];},[0,0]);
+      air.forEach(function(a){if(!a.must)return;(a.polys||[]).forEach(function(poly){
+        var c=poly.reduce(function(q,p){return [q[0]+p[0]/poly.length,q[1]+p[1]/poly.length];},[0,0]);
+        if(Math.abs(c[0]-c0[0])<0.7&&Math.abs(c[1]-c0[1])<0.9)poly.forEach(function(p){pts.push(p);});});});}
+    if(pts.length)map.fitBounds(pts,{padding:[24,40],maxZoom:10});
   }
   function render(s){
     var ex=s.experiment||{}, ch=s.change||{}, ev=s.eval||{}, h='';
@@ -366,7 +389,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
        '<div class="sub">'+esc(ex.date)+' · 시딩 고도 '+esc(ex.altitude)+' · '+(ex.sorties||[]).length+'소티</div></div>';
     if(Object.keys(lines).length||(ex.stations||[]).length){
       h+='<div id="pmap"></div><div class="leg">'+Object.keys(lines).sort().map(function(k){return '<span><i style="background:'+esc(lines[k].color)+'"></i>'+esc(k)+'라인</span>';}).join('')+
-         '<span><i class="dot" style="background:#5aa0ff"></i>실험군 관측소</span>'+((s.airspace||[]).length?'<span><i style="background:#ff9f43"></i>공역 (오른쪽 위에서 MOA 켜기)</span>':'')+'<span><i class="dot" style="background:#ff5a5a"></i>대조군</span></div>';
+         '<span><i class="dot" style="background:#5aa0ff"></i>실험군 관측소</span>'+((s.airspace||[]).length?'<span><i style="background:#ff9f43"></i>공역·항로 (오른쪽 위에서 켜고 끄기)</span>':'')+'<span><i class="dot" style="background:#ff5a5a"></i>대조군</span></div>';
     }
     (ex.sorties||[]).forEach(function(o,i){
       var lc=(lines[o.line]||{}).color||'#888';
@@ -390,7 +413,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (1시간 간격) · 착빙은 상황판에서 확인 · '+
        '<button class="lnk" id="lo" type="button">비밀번호 지우기</button></p>';
     box.innerHTML=h;
-    drawMap(ex,lines,s.airspace||[]);
+    drawMap(ex,lines,s.airspace||[],s.routes||[]);
     document.getElementById('lo').onclick=function(){st(PK,null);ask();};
   }
   function load(){
