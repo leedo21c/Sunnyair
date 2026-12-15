@@ -49,9 +49,10 @@ def open_browser():
     from playwright.sync_api import sync_playwright
     pw = sync_playwright().start()
     b = pw.chromium.launch(args=["--no-sandbox"])
-    pg = b.new_page(user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
-                    locale="en-US")
-    return pw, b, pg
+    return pw, b, b  # 페이지는 매번 새 컨텍스트로 연다(scrape)
+
+
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 
 # 여러 사이트에서 받아 도착/출발 ATIS별로 '가장 최신 발행'을 고른다
@@ -62,7 +63,18 @@ if os.environ.get("ATIS_EXTRA"):  # 시험용 추가 주소: "이름|URL,이름|
     SOURCES += [tuple(x.split("|", 1)) for x in os.environ["ATIS_EXTRA"].split(",") if "|" in x]
 
 
-def scrape(pg, url):
+def scrape(b, url):
+    # 같은 브라우저 탭을 계속 쓰면 사이트가 예전 ATIS를 계속 보여 주는 문제가 있어
+    # 매번 쿠키·저장소·서비스워커 없는 새 컨텍스트로 연다
+    ctx = b.new_context(user_agent=UA, locale="en-US", service_workers="block")
+    try:
+        pg = ctx.new_page()
+        return _scrape(pg, url)
+    finally:
+        ctx.close()
+
+
+def _scrape(pg, url):
     pg.goto(url + ("&" if "?" in url else "?") + "t=" + str(int(time.time())), wait_until="domcontentloaded", timeout=45000)
     res, none_msg = None, False
     for i in range(30):  # 최대 약 30초 대기 (자바스크립트 렌더링)
@@ -133,7 +145,7 @@ def once(pg):
     for name, url in SOURCES:
         try:
             res, none_msg = scrape(pg, url)
-            texts = split_items((res or {}).get("items", []))
+            texts = [t for t in split_items((res or {}).get("items", [])) if re.search(r"\bATIS\b", t, re.I) and not t.upper().lstrip().startswith("METAR")]
             if not texts:
                 none_cnt += none_msg
                 errs.append(name + (": 없음" if none_msg else ": 본문 못 찾음"))
