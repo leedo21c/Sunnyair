@@ -107,7 +107,8 @@ nav button.on .chip{background:var(--c)}
     if(!doc)return;
     var root=new URL("../",base).href;
     doc.querySelectorAll("a[href]").forEach(function(a){
-      var u; try{u=new URL(a.getAttribute("href"),doc.baseURI).href.split("#")[0];}catch(e){return;}
+      var raw=a.getAttribute("href"); if(raw.charAt(0)==="#")return; // 페이지 안 이동(칩)은 그대로 둠
+      var u; try{u=new URL(raw,doc.baseURI).href.split("#")[0];}catch(e){return;}
       var hit=null; APPS.forEach(function(x){if(appURL[x.id]===u)hit=x.id;});
       if(hit){a.addEventListener("click",function(ev){ev.preventDefault();show(hit);});a.dataset.hub="1";}
       else if(u===root){a.dataset.hub="1";}

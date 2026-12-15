@@ -6,6 +6,8 @@
 <link rel="icon" href="../sunny/icon-192.png">
 <link rel="apple-touch-icon" href="../sunny/icon-180.png">
 <title>인공강우 · 한국/미국</title>
+<link rel="stylesheet" href="leaflet/leaflet.css">
+<script src="leaflet/leaflet.js"></script>
 <style>
 :root{
   --bg:#f3f5fa; --surface:#fff; --ink:#18202e; --mute:#5d6677; --line:#dde2ec;
@@ -31,7 +33,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);
 .wrap{max-width:780px;margin:0 auto;padding:6px max(14px,env(safe-area-inset-left)) 90px max(14px,env(safe-area-inset-right))}
 h1{font-size:21px;margin:14px 0 2px}
 .lead{color:var(--mute);font-size:13.5px;margin:0 0 6px}
-section{padding-top:8px}
+section{padding-top:8px;scroll-margin-top:56px}
 h2{font-size:18px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
 h2 .f{flex:none;white-space:nowrap;font-size:11.5px;font-weight:800;padding:3px 7px;border-radius:6px;letter-spacing:.04em}
 .f.kr{background:var(--kr-bg);color:var(--kr)} .f.us{background:var(--us-bg);color:var(--us)} .f.c{background:var(--soft);color:var(--acc)}
@@ -70,8 +72,15 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 #plan .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--soft);color:var(--acc);margin-right:4px}
 #plan .big{font-size:17px;font-weight:800;margin:2px 0}
 #plan .sub{color:var(--mute);font-size:13px}
-#plan .sor{border-top:1px solid var(--line);padding:9px 0 7px}
-#plan .sor:first-of-type{border-top:0}
+#plan .sor{border-left:5px solid var(--sc);border-radius:12px;background:var(--surface);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 12px 8px;margin:8px 0}
+#plan .sor .h .id{color:var(--sc)}
+#plan .ln{display:inline-block;min-width:22px;text-align:center;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 6px;margin-right:4px}
+#pmap{height:300px;border-radius:14px;border:1px solid var(--line);margin:8px 0;z-index:0}
+#plan .leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute);margin:4px 2px}
+#plan .leg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+#plan .leg i.dot{width:9px;height:9px;border-radius:50%}
+.lbl-st{background:none;border:0;box-shadow:none;font-size:11px;font-weight:700;color:var(--ink);padding:0;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.lbl-st::before{display:none}
 #plan .sor .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 #plan .sor .id{font-family:var(--mono);font-weight:800;color:var(--acc)}
 #plan .sor .ac{font-family:var(--mono);font-weight:700}
@@ -89,7 +98,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 </head>
 <body>
 <nav class="chips" id="chips">
-  <a href="#plan">오늘 실험</a><a href="#basic">기본 개념</a><a href="#kr">한국</a><a href="#nara">나라호</a><a href="#rfp">다중항공기 용역</a>
+  <a href="#plan">오늘 실험</a><a href="#basic">기본 개념</a><a href="#kr">한국</a><a href="#rfp">다중항공기 용역</a>
   <a href="#us">미국</a><a href="#law">미국 규제</a><a href="#cmp">한·미 비교</a><a href="#refs">출처</a>
 </nav>
 <div class="wrap">
@@ -132,7 +141,7 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 <section id="kr">
 <h2><span class="f kr">KOREA</span>한국 — 국립기상과학원 중심</h2>
 <div class="card">
-  <p>기상청 <b>국립기상과학원(NIMS)</b>이 연구·실험을 주관하고, 김포공항 <b>기상항공기운영센터</b>에서 나라호를 직접 운영해요. 목적은 <b>산불 예방·가뭄 대비</b> 중심이에요.</p>
+  <p>기상청 <b>국립기상과학원(NIMS)</b>이 연구·실험을 주관하고, 김포공항에서 항공기로 시딩 실험을 해요. 목적은 <b>산불 예방·가뭄 대비</b> 중심이에요.</p>
 </div>
 <div class="kpi">
   <div><b>5.4 mm</b><span>2024 평균 증우량<br>(2023년 4.5 mm)</span></div>
@@ -142,7 +151,6 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 </div>
 <h3>연도별 흐름</h3>
 <ul class="tl">
-  <li><b>2017.11</b> 기상항공기(King Air 350HW, HL5240 "나라호") 도입</li>
   <li><b>2019.01</b> 서해상 미세먼지 저감 인공강우 실험 — AgI 연소탄 24발 살포, 지상 부근이 건조해 내륙 강우·미세먼지 저감 확인 못함</li>
   <li><b>2019.11–12</b> 국제공동 구름관측·기상조절 실험 (NIMS, 미국 DMT, 한국 APM 등 5개 기관)</li>
   <li><b>2023</b> 인공강우 항공실험 25회 · 한국–미국 노스다코타주 기술교류</li>
@@ -162,23 +170,6 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
   <p class="src">출처: 2024년 기상항공기 운영성과보고서(국립기상과학원) p.32</p>
 </div>
 <div class="note">2025년 강릉 가뭄 때 실험을 했지만, 기상청은 "비가 온 날 실험한 것"이며 가뭄 해소 효과는 미미하다고 설명했어요. 한국 인공강우는 아직 <b>연구·실험 단계</b>이고, 현업 운영 국가(미국 일부 주, 중국, UAE 등)와는 차이가 있어요.</div>
-</section>
-
-<!-- ===== 3. 나라호 ===== -->
-<section id="nara">
-<h2><span class="f kr">KOREA</span>기상항공기 나라호 (NARA)</h2>
-<div class="tw"><table>
-<tr><td class="k">기종 / 등록</td><td>Beechcraft King Air 350HW · <b>HL5240</b> (2017.11.08 도입)</td></tr>
-<tr><td class="k">최대 고도</td><td>32,000 ft (≈10 km)</td></tr>
-<tr><td class="k">최대 임무비행</td><td>5.5시간</td></tr>
-<tr><td class="k">탑승</td><td>5명 — 조종사 2, 장비운용자 2, 연구자 1</td></tr>
-<tr><td class="k">기지</td><td>김포공항 기상항공기운영센터 (2022.05 개소)</td></tr>
-<tr><td class="k">운영 방식</td><td>2017.07 운항·정비 외부 위탁 → <b>2022.01 직접 운영</b>(조종사·정비사 전문임기제 공무원)</td></tr>
-<tr><td class="k">시딩 장비</td><td>날개 불꽃형 랙(AgI·CaCl₂) <b>24발</b> · 동체 투하형 랙(AgI) <b>102발</b></td></tr>
-<tr><td class="k">구름 관측</td><td>CCP(구름입자), PIP(강수입자), CCN-200(응결핵), WCM(수함량), KPR 항공구름레이더(2023 도입) 등</td></tr>
-</table></div>
-<p>임무는 위험기상 선행관측(SW), 환경기상 감시(EM), 온실가스 감시(CM), <b>구름물리 관측과 기상조절(CP)</b> 4가지예요. 2024년 CP 임무는 13회(산불예방 10, 가뭄예방 3)였어요.</p>
-<p class="src">출처: 2024년 기상항공기 운영성과보고서 p.6–11, 32, 58</p>
 </section>
 
 <!-- ===== 4. RFP ===== -->
@@ -290,10 +281,10 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
 (function(){
   var chips=[].slice.call(document.querySelectorAll('#chips a')),secs=chips.map(function(a){return document.querySelector(a.getAttribute('href'));});
   var top=document.getElementById('top');
-  function on(){var y=window.scrollY+80,cur=0;secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i;});
+  function on(){var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=90)cur=i;});
     chips.forEach(function(a,i){a.classList.toggle('on',i===cur);});top.classList.toggle('show',window.scrollY>600);}
-  chips.forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));window.scrollTo({top:t.offsetTop-54,behavior:'smooth'});
-    a.scrollIntoView({inline:'center',block:'nearest'});};});
+  chips.forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+    var bar=a.parentNode;bar.scrollTo({left:a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2,behavior:'smooth'});};});
   top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
   window.addEventListener('scroll',on,{passive:true});on();
 })();
@@ -318,17 +309,45 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
     document.getElementById('pf').onsubmit=function(e){e.preventDefault();var v=document.getElementById('pp').value;if(v){st(PK,v);load();}};
   }
   function fmtAt(ms){if(!ms)return'';var d=new Date(ms);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+  var map=null;
+  function drawMap(ex,lines){
+    var el=document.getElementById('pmap'); if(!el||!window.L)return;
+    if(map){map.remove();map=null;}
+    var dark=matchMedia('(prefers-color-scheme: dark)').matches;
+    map=L.map(el,{zoomControl:false,attributionControl:true,scrollWheelZoom:false});
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/'+(dark?'dark_all':'light_all')+'/{z}/{x}/{y}{r}.png',
+      {subdomains:'abcd',maxZoom:12,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+    var pts=[];
+    Object.keys(lines).sort().forEach(function(k){
+      var l=lines[k]; if(!l.from||!l.to)return;
+      L.polyline([l.from,l.to],{color:l.color,weight:5,opacity:.95}).addTo(map);
+      L.marker(l.from,{icon:L.divIcon({className:'',html:'<span class="ln" style="background:'+esc(l.color)+'">'+esc(k)+'</span>',iconSize:[24,18],iconAnchor:[12,9]})}).addTo(map);
+      pts.push(l.from,l.to);
+    });
+    (ex.stations||[]).forEach(function(st){
+      var c=st.control?'#ff5a5a':'#5aa0ff';
+      L.circleMarker([st.lat,st.lon],{radius:6,color:c,weight:3,fillColor:dark?'#111':'#fff',fillOpacity:1}).addTo(map)
+        .bindTooltip(esc(st.name)+(st.control?' (대조)':''),{permanent:true,direction:'right',offset:[6,0],className:'lbl-st'});
+      pts.push([st.lat,st.lon]);
+    });
+    if(pts.length)map.fitBounds(pts,{padding:[24,24],maxZoom:10});
+  }
   function render(s){
     var ex=s.experiment||{}, ch=s.change||{}, ev=s.eval||{}, h='';
+    var lines=ex.lines||{}, SC=['#f59e0b','#14b8a6','#a855f7','#ec4899','#84cc16','#0ea5e9'];
     h+='<div class="card pilot"><div class="big">'+esc(ex.title)+'</div>'+
-       '<div class="sub">'+esc(ex.date)+' · 시딩 고도 '+esc(ex.altitude)+'</div>';
-    (ex.sorties||[]).forEach(function(o){
-      h+='<div class="sor"><div class="h"><span class="id">'+esc(o.id)+'</span><span class="ac">'+esc(o.aircraft)+'</span>'+
+       '<div class="sub">'+esc(ex.date)+' · 시딩 고도 '+esc(ex.altitude)+' · '+(ex.sorties||[]).length+'소티</div></div>';
+    if(Object.keys(lines).length||(ex.stations||[]).length){
+      h+='<div id="pmap"></div><div class="leg">'+Object.keys(lines).sort().map(function(k){return '<span><i style="background:'+esc(lines[k].color)+'"></i>'+esc(k)+'라인</span>';}).join('')+
+         '<span><i class="dot" style="background:#5aa0ff"></i>실험군 관측소</span><span><i class="dot" style="background:#ff5a5a"></i>대조군</span></div>';
+    }
+    (ex.sorties||[]).forEach(function(o,i){
+      var lc=(lines[o.line]||{}).color||'#888';
+      h+='<div class="sor" style="--sc:'+SC[i%SC.length]+'"><div class="h"><span class="id">'+esc(o.id)+'</span><span class="ac">'+esc(o.aircraft)+'</span>'+
          '<span class="sub">'+esc((o.crew||[]).join('·'))+'</span></div>'+
          '<div class="times"><div><span>이륙</span><b>'+esc(o.takeoff)+'</b></div><div><span>시딩 시작</span><b>'+esc(o.start)+'</b></div><div><span>종료</span><b>'+esc(o.end)+'</b></div></div>'+
-         '<div class="sub">'+esc(o.line)+'라인 · '+esc(o.agent)+(o.altitude&&o.altitude!==ex.altitude?' · '+esc(o.altitude):'')+'</div></div>';
+         '<div class="sub"><span class="ln" style="background:'+esc(lc)+'">'+esc(o.line)+'</span>'+esc(o.agent)+(o.altitude&&o.altitude!==ex.altitude?' · '+esc(o.altitude):'')+'</div></div>';
     });
-    h+='</div>';
     if(ev&&ev.date){
       var p=ev.pass||{}, mk=function(ok,t){return '<span class="'+(ok?'ok':'ng')+'">'+(ok?'✓ ':'✗ ')+t+'</span>';};
       h+='<div class="card"><h3 style="margin-top:0">적합도 <small>'+esc(ev.date)+' · 상황판 판정</small></h3>'+
@@ -341,9 +360,10 @@ ol.refs{font-size:12.5px;padding-left:20px;color:var(--mute)} ol.refs a{color:va
       h+='<div class="card chg"><h3 style="margin-top:0">최근 계획 변경 <small>'+esc(fmtAt(ch.at))+' · '+esc(ch.by)+'</small></h3><ul>'+
          ch.items.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul></div>';
     }
-    h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (1시간 간격) · 착빙·NOTAM은 상황판에서 확인 · '+
+    h+='<p class="src">상황판 자동 요약 · 갱신 '+esc((s.updated||'').replace('T',' ').slice(0,16))+' (1시간 간격) · 착빙은 상황판에서 확인 · '+
        '<button class="lnk" id="lo" type="button">비밀번호 지우기</button></p>';
     box.innerHTML=h;
+    drawMap(ex,lines);
     document.getElementById('lo').onclick=function(){st(PK,null);ask();};
   }
   function load(){
