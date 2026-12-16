@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-16T19:30:24+00:00",
+ "updated": "2026-12-16T20:00:28+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 161900Z 36002KT 9000 -RA SCT007 BKN020 OVC060 05/05 Q1018 NOSIG",
+   "metar": "SPECI RKSS 161931Z 36004KT 4500 -RA SCT007 BKN020 OVC060 05/05 Q1018 NOSIG",
    "taf": "TAF RKSS 161700Z 1618/1724 28007KT 6000 -RA SCT008 BKN025 OVC070 TN04/1621Z TX06/1706Z TNM02/1722Z BECMG 1622/1624 NSW BKN040 BECMG 1703/1705 28015G25KT 9999 SCT045 BECMG 1710/1712 30006KT",
    "notams": [
     {
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 161900Z 28010KT 280V360 9000 4000SE -RA SCT007 BKN020 OVC070 05/05 Q1018 WS R15R R33L R15L R33R NOSIG",
+   "metar": "METAR RKSI 161930Z 31018KT 9999 -RA SCT009 BKN025 OVC070 05/04 Q1019 NOSIG",
    "taf": "TAF AMD RKSI 161912Z 1619/1724 30010KT 6000 -RA FEW010 BKN025 OVC060 TN04/1621Z TX06/1705Z TNM01/1721Z TEMPO 1619/1622 30015G30KT BECMG 1623/1701 30015G25KT 9999 NSW BKN040 BECMG 1703/1705 SCT040 BECMG 1713/1715 32008KT",
    "notams": [
     {
@@ -199,7 +199,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -260,7 +261,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 161900Z 32010KT 6000 -RA FEW008 BKN015 OVC040 08/07 Q1018",
+   "metar": "SPECI RKPK 161928Z 32009KT 6000 -RA FEW010 BKN020 OVC040 08/07 Q1017 RMK CIG020",
    "taf": "TAF RKPK 161700Z 1618/1724 33010KT 4800 -RA BR BKN010 OVC030 TN08/1621Z TX10/1706Z BECMG 1618/1619 33006G16KT 9999 NSW BECMG 1621/1622 SCT030 SCT200 BECMG 1702/1703 33010G20KT BECMG 1708/1709 33006G16KT",
    "notams": [
     {
@@ -471,8 +472,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -673,14 +673,6 @@
      "q": "QFWAS"
     },
     {
-     "num": "A1824/26",
-     "raw": "A1824/26 NOTAMN\nQ)RKRR/QCSAS/I/BO/AE/000/999/3459N12623E060\nA)RKJB B)2612141200 C)2612162000\nD)1200-2000\nE)SSR U/S DUE TO INSPECTION",
-     "start": "2026-12-14T12:00:00.000Z",
-     "end": "2026-12-16T20:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QCSAS"
-    },
-    {
      "num": "A1864/26",
      "raw": "A1864/26 NOTAMC A1822/26\nQ)RKRR/QNMCN/IV/BO/AE/000/999/3459N12623E025\nA)RKJB B)2612150220\nE)VOR/DME MUN 111.000MHZ/CH47X RESUMED NML OPS",
      "start": "2026-12-15T02:20:00.000Z",
@@ -736,8 +728,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -4274,14 +4265,6 @@
      "q": "QARCS"
     },
     {
-     "num": "Z0947/26",
-     "raw": "Z0947/26 NOTAMN\nQ)RKRR/QNMAS/IV/BO/E/000/999/3638N12820E025\nA)RKRR B)2612161400 C)2612162000\nE)VOR/DME CUN 114.800MHZ/CH95X U/S DUE TO MAINT\n1. USE 363755N1281931E INSTEAD OF CUN\n2. AIRCRAFT EQUIPPED WITH VOR ONLY REQUEST RADAR VECTOR TO\n   DAEGU/INCHEON ACC BEFORE FLYING ON THE AIRWAYS WITHIN THE CUN\n   COVERAGE\n3. CAN NOT USE DME/DME NAVIGATION ON AIRWAY USING CUN AS CRITICAL\n   DME",
-     "start": "2026-12-16T14:00:00Z",
-     "end": "2026-12-16T20:00:00Z",
-     "fir": "RKRR",
-     "q": "QNMAS"
-    },
-    {
      "num": "Z0949/26",
      "raw": "Z0949/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612171300 C)2612172100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, NEW\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12171300   12172100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   12171300   12172100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12171300   12172100    FL150          FL600\n\n4 KARBU-LANAT   12171300   12172000    FL150          FL600",
      "start": "2026-12-17T13:00:00.000Z",
@@ -4292,7 +4275,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-16T19:30:24+00:00",
- "notam_updated": "2026-12-16T19:30:24+00:00",
+ "notam_checked": "2026-12-16T20:00:28+00:00",
+ "notam_updated": "2026-12-16T20:00:28+00:00",
  "notam_source": "FAA NMS (시험)"
 }
