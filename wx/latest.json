@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T05:30:23+00:00",
+ "updated": "2026-12-17T06:00:23+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -92,7 +92,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 170500Z 30009KT 270V330 9999 SCT025 BKN050 05/00 Q1022 NOSIG",
+   "metar": "METAR RKSI 170530Z 29008KT 260V330 9999 SCT025 BKN050 05/00 Q1022 NOSIG",
    "taf": "TAF RKSI 170500Z 1706/1812 30015G25KT 9999 BKN040 TNM01/1721Z TX03/1805Z BECMG 1707/1709 SCT040 BECMG 1716/1718 33010KT",
    "notams": [
     {
@@ -120,6 +120,14 @@
      "q": "QFMAU"
     },
     {
+     "num": "A1876/26",
+     "raw": "A1876/26 NOTAMN\nQ)RKRR/QMGAS/IV/BO/A/000/999/3728N12626E005\nA)RKSI B)2612210000 C)2612210800\nE)FTGS(FOLLOW THE GREENS) PROCEDURES U/S DUE TO WIP",
+     "start": "2026-12-21T00:00:00.000Z",
+     "end": "2026-12-21T08:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QMGAS"
+    },
+    {
      "num": "Z0870/26",
      "raw": "Z0870/26 NOTAMN\nQ)RKRR/QFATT/IV/BO/A/000/999/3728N12626E005\nA)RKSI B)2612231600 C)2701061600\nE)TRIGGER NOTAM - PERM AIRAC AIP AMDT 12/26 WEF 1600 UTC 23 DEC 2026\n- INFORMATION OF MAINTENANCE APRON AND WITHDRAWAL OF ACFT STAND\n  NR 711.\n- INFORMATION OF SPEED RESTRICTIONS AND INITIAL RADIO CALL\n  PROCEDURES WITH SEOUL APPROACH.",
      "start": "2026-12-23T16:00:00Z",
@@ -135,15 +143,15 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -375,12 +383,13 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "SPECI RKTU 170502Z 29008KT 9999 -RA BKN025 OVC040 05/00 Q1022 RMK CIG025",
+   "metar": "SPECI RKTU 170534Z 28010KT 9999 -RA FEW018 BKN025 OVC035 05/01 Q1022 RMK CIG025",
    "taf": "TAF RKTU 170500Z 1706/1812 27006G16KT 9999 BKN030 TN00/1721Z TX05/1806Z BECMG 1708/1709 27006KT",
    "notams": [
     {
@@ -440,6 +449,38 @@
      "q": "QMRAK"
     },
     {
+     "num": "A1877/26",
+     "raw": "A1877/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612182230 C)2612200200\nD)2230-0200\nE)RWY 06L/24R CLSD DUE TO WIP",
+     "start": "2026-12-18T22:30:00.000Z",
+     "end": "2026-12-20T02:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QMRLC"
+    },
+    {
+     "num": "A1878/26",
+     "raw": "A1878/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612220000 C)2612220020\nE)RWY 06R/24L CLSD DUE TO WIP",
+     "start": "2026-12-22T00:00:00.000Z",
+     "end": "2026-12-22T00:20:00.000Z",
+     "fir": "RKRR",
+     "q": "QMRLC"
+    },
+    {
+     "num": "A1879/26",
+     "raw": "A1879/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612220000 C)2612220020\nE)RWY 06L/24R CLSD DUE TO WIP",
+     "start": "2026-12-22T00:00:00Z",
+     "end": "2026-12-22T00:20:00Z",
+     "fir": "RKRR",
+     "q": "QMRLC"
+    },
+    {
+     "num": "A1880/26",
+     "raw": "A1880/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/W/000/005/3643N12730E005\nA)RKTU B)2612220000 C)2612220020\nE)DRONE ACTIVITIES WILL TAKE PLACE AS FLW\nA CIRCLE RADIUS 0.5NM CENTERED ON 364314.3N1273024.5E(RKTU)\nRMK: OPERATIONS WILL BE CONDUCTED UNDER SUPERVISION OF\n     AIR TRAFFIC C0NTROL TWR\nF)SFC G)500FT AGL",
+     "start": "2026-12-22T00:00:00.000Z",
+     "end": "2026-12-22T00:20:00.000Z",
+     "fir": "RKRR",
+     "q": "QWULW"
+    },
+    {
      "num": "M0576/26",
      "raw": "M0576/26 NOTAMC M0568/26\n  Q)RKRR/QWUCN//////\n  A) RKTU\n  B) 2612162255\n  C) CANCEL\n  E) UAV NOTAM CNL\n\n NOTAM REQUEST QUALITY CHECKLIST\n RKTU BOPS SW/0432003432 NOTAMC 2612162255\n 1)S 2)S 3)S 4)S 5)S 6)S 7)S",
      "start": "2026-12-16T22:55:00Z",
@@ -495,8 +536,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -4148,7 +4188,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-17T05:30:23+00:00",
- "notam_updated": "2026-12-17T05:30:23+00:00",
+ "notam_checked": "2026-12-17T06:00:23+00:00",
+ "notam_updated": "2026-12-17T06:00:23+00:00",
  "notam_source": "FAA NMS (시험)"
 }
