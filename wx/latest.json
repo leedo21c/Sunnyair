@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T22:30:22+00:00",
+ "updated": "2026-12-17T23:00:29+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 172200Z 34014KT CAVOK 01/M09 Q1029 NOSIG",
+   "metar": "METAR RKSI 172230Z 34014KT CAVOK 01/M10 Q1030 NOSIG",
    "taf": "TAF RKSI 171700Z 1718/1824 33015G30KT 9999 BKN040 TN00/1721Z TX02/1805Z TNM03/1821Z BECMG 1719/1721 SCT040 BECMG 1722/1724 33010KT CAVOK",
    "notams": [
     {
@@ -118,7 +118,8 @@
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -150,8 +151,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -207,7 +207,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -319,8 +320,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -4347,7 +4347,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-17T22:30:22+00:00",
- "notam_updated": "2026-12-17T22:30:22+00:00",
+ "notam_checked": "2026-12-17T23:00:29+00:00",
+ "notam_updated": "2026-12-17T23:00:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
