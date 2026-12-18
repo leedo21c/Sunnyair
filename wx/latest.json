@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T00:30:20+00:00",
+ "updated": "2026-12-18T01:00:32+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -40,6 +40,14 @@
      "q": "QMPLC"
     },
     {
+     "num": "A1881/26",
+     "raw": "A1881/26 NOTAMN\nQ)RKRR/QWOLW/IV/M/AW/000/064/3733N12648E005\nA)RKSS B)2612291100 C)2612311505\nD)29 30 1100-1300, 31 1455-1505\nE)LASER LIGHT SHOW WILL TAKE PLACE AS FLW NEAR LOTTE WORLD TOWER,\nVICINITY OF GIMPO INTL AP\n1. A CIRCLE RADIUS 2NM CENTERED ON 373045N1270609E\n2. BEAMS OF VERTICAL SCAN RANGE : 90DEG\n3. COLOR : GREEN\n4. POWER : 3W(4UNIT)\n5. THE BEAM IS BRIGHT ENOUGH TO CAUSE A DISTRACTION INTERFERING WITH\n   CRITICAL TASK PERFORMANCE WITHIN A VERTICAL DISTANCE OF 6254FT AGL\n   AND HORIZONTAL DISTANCE OF 2NM FROM LASER SOURCE\n6. IMMEDIATE TERMINATION UPON ATC REQUEST. TEL:010-4427-0766\nF)GND G)6400FT AMSL",
+     "start": "2026-12-29T11:00:00.000Z",
+     "end": "2026-12-31T15:05:00.000Z",
+     "fir": "RKRR",
+     "q": "QWOLW"
+    },
+    {
      "num": "V0491/26",
      "raw": "V0491/26 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3733N12647E005\nA) RKSS\nB) 2610291736\nC) 2702171600\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED ILS OR LOC RWY 32L.",
      "start": "2026-10-29T17:36:00Z",
@@ -68,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 180000Z 33011KT CAVOK 01/M07 Q1032 NOSIG",
+   "metar": "METAR RKSI 180030Z 32013KT CAVOK 01/M06 Q1032 NOSIG",
    "taf": "TAF RKSI 172300Z 1800/1906 33015G25KT CAVOK TX02/1805Z TNM04/1821Z TX01/1905Z BECMG 1801/1803 33010KT BECMG 1903/1905 33015G25KT",
    "notams": [
     {
@@ -207,7 +215,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -535,8 +544,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -551,6 +559,30 @@
      "end": "2027-01-30T15:00:00Z",
      "fir": "RKRR",
      "q": "QPIAU"
+    },
+    {
+     "num": "A1882/26",
+     "raw": "A1882/26 NOTAMN\nQ)RKRR/QCAAS/IV/BO/AE/000/999/3804N12840E005\nA)RKNY B)2612191030 C)2612201230\nD)1030-1230\nE)MLAT(MULTILATERATION) U/S DUE TO WIP",
+     "start": "2026-12-19T10:30:00.000Z",
+     "end": "2026-12-20T12:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QCAAS"
+    },
+    {
+     "num": "A1883/26",
+     "raw": "A1883/26 NOTAMN\nQ)RKRR/QICAS/I/NBO/A/000/999/3804N12840E005\nA)RKNY B)2612191030 C)2612201230\nD)1030-1230\nE)ILS RWY33 U/S DUE TO WIP",
+     "start": "2026-12-19T10:30:00.000Z",
+     "end": "2026-12-20T12:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QICAS"
+    },
+    {
+     "num": "A1884/26",
+     "raw": "A1884/26 NOTAMN\nQ)RKRR/QFTAS/I/BO/A/000/999/3804N12840E005\nA)RKNY B)2612191030 C)2612201230\nE)RWY 33 TDZ RVR U/S DUE TO WIP",
+     "start": "2026-12-19T10:30:00.000Z",
+     "end": "2026-12-20T12:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QFTAS"
     }
    ]
   },
@@ -4344,10 +4376,11 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ]
+   ],
+   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   }
  },
- "notam_checked": "2026-12-18T00:30:20+00:00",
- "notam_updated": "2026-12-18T00:30:20+00:00",
+ "notam_checked": "2026-12-18T01:00:32+00:00",
+ "notam_updated": "2026-12-18T01:00:32+00:00",
  "notam_source": "FAA NMS (시험)"
 }
