@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T20:30:42+00:00",
+ "updated": "2026-12-18T21:00:49+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -77,7 +77,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 182000Z 35012KT CAVOK M02/M13 Q1032 NOSIG",
+   "metar": "METAR RKSI 182030Z 36009KT CAVOK M03/M13 Q1032 NOSIG",
    "taf": "TAF RKSI 181700Z 1818/1924 34010KT CAVOK TNM03/1821Z TX01/1905Z TNM05/1921Z TEMPO 1904/1913 34015G25KT",
    "notams": [
     {
@@ -4503,7 +4503,7 @@
    "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   }
  },
- "notam_checked": "2026-12-18T20:30:42+00:00",
+ "notam_checked": "2026-12-18T21:00:49+00:00",
  "notam_updated": "2026-12-18T20:00:28+00:00",
  "notam_source": "FAA NMS (시험)"
 }
