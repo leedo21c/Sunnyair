@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T08:40:43+00:00",
+ "updated": "2026-12-20T09:00:27+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -127,7 +127,8 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ]
+   ],
+   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNW": {
    "fir": false,
@@ -159,8 +160,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -405,7 +405,7 @@
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 200800Z 30006KT 9999 BKN050 BKN100 04/M03 Q1025",
+   "metar": "SPECI RKTN 200840Z 30006KT 9999 -RA BKN030 OVC100 04/M02 Q1025 RMK CIG030",
    "taf": "TAF RKTN 200500Z 2006/2112 27008KT 9999 BKN030 TNM01/2021Z TX07/2106Z BECMG 2011/2012 30008KT 4800 -RA BR BECMG 2017/2018 9999 NSW SCT030",
    "notams": [
     {
@@ -513,8 +513,7 @@
      "fir": "RKRR",
      "q": "QFTAS"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -4237,7 +4236,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-20T08:40:43+00:00",
- "notam_updated": "2026-12-20T08:40:43+00:00",
+ "notam_checked": "2026-12-20T09:00:27+00:00",
+ "notam_updated": "2026-12-20T09:00:27+00:00",
  "notam_source": "FAA NMS (시험)"
 }
