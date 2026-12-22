@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T18:30:26+00:00",
+ "updated": "2026-12-22T19:00:29+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -84,7 +84,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 221800Z 13006KT 8000 SCT030 BKN200 05/02 Q1030 NOSIG",
+   "metar": "METAR RKSI 221830Z 12006KT 8000 SCT040 BKN200 05/02 Q1029 NOSIG",
    "taf": "TAF RKSI 221700Z 2218/2324 15007KT 9999 BKN045 TN03/2221Z TX08/2305Z TN00/2322Z BECMG 2304/2306 SCT045 BECMG 2309/2310 BKN040 BECMG 2313/2315 35007KT BECMG 2322/2324 05010KT",
    "notams": [
     {
@@ -159,8 +159,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -333,7 +332,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 221800Z 29001KT 4800 BR NSC M02/M03 Q1031",
+   "metar": "SPECI RKTU 221835Z 11001KT 4000 BR NSC M01/M03 Q1031 RMK CIG200",
    "taf": "TAF RKTU 221700Z 2218/2324 27006KT 4800 BR NSC TNM03/2221Z TX09/2306Z BECMG 2219/2220 3200 BECMG 2300/2301 4800 SCT030 BKN200 BECMG 2302/2303 9999 NSW",
    "notams": [
     {
@@ -480,7 +479,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -528,8 +528,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -4060,7 +4059,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-22T18:30:26+00:00",
- "notam_updated": "2026-12-22T18:30:26+00:00",
+ "notam_checked": "2026-12-22T19:00:29+00:00",
+ "notam_updated": "2026-12-22T19:00:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
