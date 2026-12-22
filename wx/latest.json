@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T11:00:29+00:00",
+ "updated": "2026-12-22T11:30:38+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 221000Z 14004KT CAVOK 03/M02 Q1030 NOSIG",
-   "taf": "TAF RKSS 220500Z 2206/2312 27005KT 9999 SCT045 TN02/2221Z TX08/2306Z TEMPO 2206/2208 21005KT BECMG 2209/2211 13005KT BKN045 BECMG 2304/2306 24005KT BECMG 2308/2310 SCT045",
+   "metar": "METAR RKSS 221100Z 15005KT 130V190 CAVOK 04/M02 Q1030 NOSIG",
+   "taf": "TAF RKSS 221100Z 2212/2318 15005KT 6000 BKN045 TN02/2221Z TX08/2306Z BECMG 2300/2302 04005KT BECMG 2303/2305 20005KT 9999 BECMG 2312/2314 32005KT BKN030",
    "notams": [
     {
      "num": "A1591/26",
@@ -79,13 +79,14 @@
      "fir": "RKRR",
      "q": "QWMLW"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 221030Z 14005KT CAVOK 05/M00 Q1030 NOSIG",
-   "taf": "TAF RKSI 220500Z 2206/2312 25006KT 9999 SCT040 TN03/2221Z TX08/2305Z BECMG 2209/2211 15007KT BKN040 BECMG 2305/2307 25006KT SCT040",
+   "metar": "METAR RKSI 221100Z 13005KT CAVOK 06/M00 Q1030 NOSIG",
+   "taf": "TAF RKSI 221100Z 2212/2318 15007KT 9999 BKN045 TN03/2221Z TX08/2305Z BECMG 2304/2306 SCT045 BECMG 2309/2311 BKN040 BECMG 2313/2315 35007KT",
    "notams": [
     {
      "num": "A1592/26",
@@ -119,14 +120,16 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKNN": {
    "fir": false,
    "name": "",
    "metar": "",
    "taf": "",
-   "notams": []
+   "notams": [],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKNW": {
    "fir": false,
@@ -159,13 +162,13 @@
      "q": "QPICH"
     }
    ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 221000Z 17005KT 120V180 9999 BKN035 08/02 Q1030 NOSIG",
-   "taf": "TAF RKPC 220500Z 2206/2312 05006KT 9999 SCT035 BKN120 TN07/2220Z TX12/2305Z BECMG 2208/2210 17005KT TEMPO 2215/2223 11006KT BECMG 2223/2224 08010KT BKN035 BKN080",
+   "metar": "METAR RKPC 221100Z 17005KT 110V210 9999 FEW035 07/02 Q1030 NOSIG",
+   "taf": "TAF RKPC 221100Z 2212/2318 17005KT 9999 SCT035 TN07/2220Z TX12/2305Z TEMPO 2218/2224 11007KT BECMG 2300/2301 08010KT BKN035 BKN080",
    "notams": [
     {
      "num": "A1544/26",
@@ -207,13 +210,14 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 221000Z 29001KT CAVOK 05/M03 Q1031",
-   "taf": "TAF RKPK 220500Z 2206/2312 33006KT 9999 SCT030 SCT200 TNM03/2221Z TX09/2306Z BECMG 2305/2306 SCT030 BKN100",
+   "metar": "METAR RKPK 221100Z 03003KT CAVOK 03/M03 Q1031",
+   "taf": "TAF RKPK 221100Z 2212/2318 33006KT CAVOK TNM03/2221Z TX09/2306Z BECMG 2306/2307 SCT030 BKN100",
    "notams": [
     {
      "num": "A1273/26",
@@ -327,13 +331,14 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 221000Z 23005KT CAVOK 05/M02 Q1030",
-   "taf": "TAF RKTU 220500Z 2206/2312 27006KT 9999 BKN040 BKN200 TNM03/2221Z TX09/2306Z BECMG 2215/2216 4800 BR SCT030 BKN200 BECMG 2220/2221 24006KT 3200 SCT030 BKN180 BECMG 2300/2301 4800 BECMG 2301/2302 9999 NSW",
+   "metar": "METAR RKTU 221100Z 21002KT 9000 NSC 03/M03 Q1031",
+   "taf": "TAF RKTU 221100Z 2212/2318 24006KT CAVOK TNM03/2221Z TX09/2306Z",
    "notams": [
     {
      "num": "A1279/26",
@@ -399,13 +404,14 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 221000Z 11001KT CAVOK 03/M03 Q1030",
-   "taf": "TAF RKTN 220500Z 2206/2312 30008KT CAVOK TNM02/2221Z TX09/2306Z",
+   "metar": "METAR RKTN 221100Z 09001KT CAVOK 01/M03 Q1031",
+   "taf": "TAF RKTN 221100Z 2212/2318 30006KT 9999 SCT030 BKN200 TNM02/2221Z TX09/2306Z",
    "notams": [
     {
      "num": "A1891/26",
@@ -423,7 +429,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKJJ": {
    "fir": false,
@@ -496,13 +503,13 @@
      "q": "QPIAU"
     }
    ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 220900Z 26008KT 230V300 CAVOK 05/M06 Q1028 NOSIG",
-   "taf": "TAF RKNY 220500Z 2206/2312 27008KT CAVOK TN02/2221Z TX09/2305Z BECMG 2209/2211 27015G25KT BECMG 2223/2301 27008KT BECMG 2309/2311 27015G25KT",
+   "metar": "METAR RKNY 221100Z 26006KT 230V290 9999 FEW070 04/M06 Q1028 NOSIG",
+   "taf": "TAF RKNY 221100Z 2212/2318 27015G25KT CAVOK TN02/2221Z TX09/2305Z BECMG 2223/2301 27008KT BECMG 2309/2311 27015G25KT",
    "notams": [
     {
      "num": "A1604/26",
@@ -512,7 +519,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKPU": {
    "fir": false,
@@ -544,13 +552,14 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 221000Z 10002KT CAVOK 04/02 Q1030 NOSIG",
-   "taf": "TAF RKJB 220500Z 2206/2312 26006KT 9999 SCT035 BKN180 TN01/2221Z TX10/2305Z BECMG 2211/2213 09006KT 6000 BECMG 2302/2304 15006KT CAVOK BECMG 2310/2312 09006KT 6000 NSC",
+   "metar": "METAR RKJB 221100Z 08005KT 9000 NSC 02/00 Q1031 NOSIG",
+   "taf": "TAF RKJB 221100Z 2212/2318 09005KT 6000 SCT035 BKN200 TN01/2221Z TX10/2305Z BECMG 2301/2303 15005KT 9999 BECMG 2311/2313 09005KT 6000 BKN040",
    "notams": [
     {
      "num": "A1374/26",
@@ -624,7 +633,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   },
   "RKRR": {
    "fir": true,
@@ -4096,10 +4106,11 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ]
+   ],
+   "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   }
  },
- "notam_checked": "2026-12-22T11:00:29+00:00",
+ "notam_checked": "2026-12-22T11:30:38+00:00",
  "notam_updated": "2026-12-22T11:00:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
