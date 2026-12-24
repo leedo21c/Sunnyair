@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T21:30:24+00:00",
+ "updated": "2026-12-24T22:00:29+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -76,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 242100Z 32014KT CAVOK 02/M07 Q1020 NOSIG",
+   "metar": "METAR RKSI 242130Z 32013KT CAVOK 02/M08 Q1019 NOSIG",
    "taf": "TAF RKSI 241700Z 2418/2524 34006KT 6000 NSC TN01/2422Z TX02/2503Z TNM11/2521Z BECMG 2423/2501 33015G25KT CAVOK BECMG 2503/2505 32020G35KT BECMG 2513/2515 33015G25KT BECMG 2518/2520 33010KT",
    "notams": [
     {
@@ -95,8 +95,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -303,7 +302,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTU": {
    "fir": false,
@@ -364,7 +364,7 @@
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 242100Z 07001KT 6000 -RA FEW010 BKN050 OVC100 06/05 Q1017",
+   "metar": "SPECI RKTN 242135Z 33003KT 6000 FEW010 FEW050 BKN110 05/05 Q1016 RMK CIG110",
    "taf": "TAF AMD RKTN 241925Z 2419/2524 30006KT 8000 -RA BKN030 OVC100 TX05/2506Z TNM11/2521Z BECMG 2421/2422 30008KT 9999 NSW BKN030 BECMG 2423/2424 30006G16KT SCT030 BECMG 2502/2503 30010G20KT BECMG 2509/2510 30006KT",
    "notams": [
     {
@@ -3723,7 +3723,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-24T21:30:24+00:00",
- "notam_updated": "2026-12-24T21:30:24+00:00",
+ "notam_checked": "2026-12-24T22:00:29+00:00",
+ "notam_updated": "2026-12-24T22:00:29+00:00",
  "notam_source": "FAA NMS (시험)"
 }
