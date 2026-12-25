@@ -42,7 +42,8 @@
     '.qz .pill{font-size:11.5px;font-weight:700;border-radius:99px;padding:1px 8px;border:1px solid}' +
     '.qz .pill.ok{color:var(--done)} .qz .pill.ng{color:var(--key)}' +
     '.qz details[open]{padding-bottom:12px}' +
-    '.qz .empty{margin-top:16px}';
+    '.qz .empty{margin-top:16px}' +
+    '.qz .nextq{display:block;width:100%;margin-top:14px;padding:13px;font-size:15px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -119,7 +120,8 @@
               (answered < n ? '<span class="note" style="margin:0">아직 안 푼 문제가 있어요. 위 동그라미를 눌러 이동하세요.</span>' : '<span class="note" style="margin:0">내일 오전 6시에 새 문제가 올라와요.</span>') +
               '<div class="row"><a class="btn pri" href="#quiz-notes">복기노트</a><button type="button" class="btn" id="qfirst">처음부터 보기</button></div></div>';
           } else {
-            h += '<div class="lb">문제</div>' + qHtml(q) + '<div class="lb">보기</div>' + optHtml(q, d.ans[q.id]);
+            h += '<div class="lb">문제</div>' + qHtml(q) + '<div class="lb">보기</div>' + optHtml(q, d.ans[q.id])
+            if(d.ans[q.id] != null) h += '<button type="button" class="btn pri nextq" id="qnext2">' + (i === n - 1 ? '결과 보기 ›' : '다음 문제 ›') + '</button>';
           }
           h += '<p class="note" style="text-align:center;margin-top:16px">문제은행 ' + bank.length + '문제 · 아직 안 본 문제 ' + bank.filter(function(x){ return !s.hist[x.id]; }).length + '개</p>';
           root.innerHTML = h;
@@ -127,6 +129,7 @@
           document.getElementById('qprev').onclick = function(){ goI(i - 1); };
           document.getElementById('qnext').onclick = function(){ goI(i + 1); };
           root.querySelectorAll('.dots button').forEach(function(b){ b.onclick = function(){ goI(+b.dataset.j); }; });
+          var n2 = document.getElementById('qnext2'); if(n2) n2.onclick = function(){ goI(i + 1); };
           var f = document.getElementById('qfirst'); if(f) f.onclick = function(){ goI(0); };
           root.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
             if(d.ans[q.id] != null) return;
