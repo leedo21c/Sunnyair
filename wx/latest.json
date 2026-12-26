@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:30:35+00:00",
+ "updated": "2026-12-26T18:00:34+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -77,7 +77,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 261700Z 35011KT CAVOK M09/M19 Q1027 NOSIG",
+   "metar": "METAR RKSI 261730Z 36010KT CAVOK M09/M18 Q1027 NOSIG",
    "taf": "TAF RKSI 261700Z 2618/2724 35010KT 9999 SCT030 TNM10/2621Z TX00/2705Z TNM02/2721Z BECMG 2621/2623 07008KT FEW010 BKN030 BECMG 2700/2702 14012KT BECMG 2704/2706 27015G25KT 6000 -SN BECMG 2712/2714 35008KT NSW TEMPO 2717/2721 32010KT -SN",
    "notams": [
     {
@@ -527,7 +527,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "SPECI RKJB 261722Z AUTO 07005KT 040V100 0550 R01/0550U SN NCD M05/M06 Q1026",
+   "metar": "SPECI RKJB 261752Z AUTO 08009KT 0800 R01/0800U SN ///007/// M06/M07 Q1026",
    "taf": "TAF RKJB 261700Z 2618/2724 31017G35KT 0800 SHSN SCT010 BKN025 OVC060 TNM07/2622Z TX03/2706Z TN02/2722Z BECMG 2621/2623 09006KT 4000 -SHSN TEMPO 2700/2703 0800 SHSN BECMG 2703/2705 28007KT 6000 -SHSNRA BKN035 BECMG 2706/2708 9999 NSW",
    "notams": [
     {
@@ -3727,7 +3727,7 @@
    "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   }
  },
- "notam_checked": "2026-12-26T17:30:35+00:00",
+ "notam_checked": "2026-12-26T18:00:34+00:00",
  "notam_updated": "2026-12-26T16:30:24+00:00",
  "notam_source": "FAA NMS (시험)"
 }
