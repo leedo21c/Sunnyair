@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T01:34:59+00:00",
+ "updated": "2026-12-26T02:00:27+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -377,8 +377,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -418,7 +417,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -441,14 +441,6 @@
      "end": "2026-12-26T02:10:00.000Z",
      "fir": "RKRR",
      "q": "QPIXX"
-    },
-    {
-     "num": "C2316/26",
-     "raw": "C2316/26 NOTAMN\nQ)RKRR/QPIAU/I/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612260000 C)2612260200\nE)SURVEILLANCE APCH TO RWY 04R/22L, RWY 04L/22R ARE U/S DUE TO MAINT",
-     "start": "2026-12-26T00:00:00.000Z",
-     "end": "2026-12-26T02:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
     },
     {
      "num": "V0560/26",
@@ -3746,10 +3738,11 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ]
+   ],
+   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   }
  },
- "notam_checked": "2026-12-26T01:34:59+00:00",
- "notam_updated": "2026-12-26T01:34:59+00:00",
+ "notam_checked": "2026-12-26T02:00:27+00:00",
+ "notam_updated": "2026-12-26T02:00:27+00:00",
  "notam_source": "FAA NMS (시험)"
 }
