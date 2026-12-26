@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T14:49:59+00:00",
+ "updated": "2026-12-26T15:00:30+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -95,7 +95,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -111,8 +112,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -160,7 +160,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -200,8 +201,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -462,7 +462,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 261400Z AUTO 26013KT 9999 NCD M08/M26 Q1022",
+   "metar": "SPECI RKNY 261455Z AUTO 28023KT 9999 NCD M08/M26 Q1020",
    "taf": "TAF RKNY 261100Z 2612/2718 27017G35KT CAVOK TNM09/2621Z TX00/2705Z BECMG 2616/2617 26015G25KT BECMG 2623/2701 26008KT BECMG 2710/2712 20006KT",
    "notams": [
     {
@@ -3716,7 +3716,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-26T14:49:59+00:00",
- "notam_updated": "2026-12-26T14:49:59+00:00",
+ "notam_checked": "2026-12-26T15:00:30+00:00",
+ "notam_updated": "2026-12-26T15:00:30+00:00",
  "notam_source": "FAA NMS (시험)"
 }
