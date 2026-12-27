@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T11:30:24+00:00",
+ "updated": "2026-12-27T12:00:31+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -62,21 +62,13 @@
      "end": "2027-02-03T16:00:00.000Z",
      "fir": "RKRR",
      "q": "QFATT"
-    },
-    {
-     "num": "Z0957/26",
-     "raw": "Z0957/26 NOTAMN\nQ)RKRR/QWMLW/IV/BO/AW/000/002/3736N12647E001\nA)RKSS B)2612220900 C)2612271200\nD)22 27 0900-1200\nE)FIREWORKS WILL TAKE PLACE AS FLW ON A CRUISE SHIP AT ARA WATERWAY\nGIMPO TERMINAL, VICINITY OF GIMPO INTL AP:\n1. A CIRCLE RADIUS 100M CENTERED ON 373547N1264720E\n2. MAX ALT : 40M (132FT AMSL)\n3. RMK : 10 MIN DURATION ONCE A DAY BTN 0900-1200UTC\n4. IMMEDIATE TERMINATION UPON ATC REQUEST\nF)SFC G)132FT AMSL",
-     "start": "2026-12-22T09:00:00.000Z",
-     "end": "2026-12-27T12:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QWMLW"
     }
    ]
   },
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 271100Z 25014KT 9999 BKN045 02/M06 Q1020 NOSIG",
+   "metar": "METAR RKSI 271130Z 25014KT 9999 BKN045 02/M06 Q1020 NOSIG",
    "taf": "TAF RKSI 271100Z 2712/2818 26015G25KT 6000 FEW012 BKN035 TNM02/2723Z TX02/2805Z BECMG 2716/2718 29012KT 2500 -SN SCT008 OVC020 BECMG 2719/2721 34010KT 6000 NSW SCT030 BECMG 2808/2810 04005KT FEW015 BKN035 BECMG 2812/2814 SCT030",
    "notams": [
     {
@@ -89,7 +81,7 @@
     },
     {
      "num": "SWRK0012",
-     "raw": "SWRK0012 RKSI 12271054 COR\n (SNOWTAM 0012\n RKSI\n 12270912 15L 5/5/5 100/100/100 NR/NR/NR WET/WET/WET\n 12270817 15R 5/5/5 100/100/100 NR/NR/NR DRY SNOW/DRY SNOW/DRY SNOW\n 12270555 16L 5/5/5 100/100/100 NR/NR/NR DRY SNOW/DRY SNOW/DRY SNOW\n 12271054 16R 5/5/5 100/100/100 NR/NR/NR WET/WET/WET)",
+     "raw": "SWRK0012 RKSI 12271150 COR\n (SNOWTAM 0012\n RKSI\n 12270912 15L 5/5/5 100/100/100 NR/NR/NR WET/WET/WET\n 12270817 15R 5/5/5 100/100/100 NR/NR/NR DRY SNOW/DRY SNOW/DRY SNOW\n 12271150 16L 5/5/5 100/100/100 NR/NR/NR WET/WET/WET\n 12271054 16R 5/5/5 100/100/100 NR/NR/NR WET/WET/WET)",
      "start": "2026-12-27T09:12:00.000Z",
      "end": "2026-12-27T17:12:00.000Z",
      "fir": "",
@@ -175,14 +167,13 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
    "metar": "METAR RKPC 271100Z 31014KT 280V350 9999 -RA BKN030 BKN070 05/M00 Q1025 WS ALL RWY NOSIG",
-   "taf": "TAF RKPC 271100Z 2712/2818 30015G25KT 9999 FEW015 BKN035 BKN070 TN04/2712Z TX10/2805Z TEMPO 2712/2715 6000 -SHRASN BECMG 2715/2717 28010KT BECMG 2813/2815 34006KT",
+   "taf": "TAF AMD RKPC 271150Z 2712/2818 30015G25KT 9999 FEW015 BKN035 BKN070 TN04/2712Z TX10/2805Z TEMPO 2712/2715 30018G35KT 6000 -SHRASN BECMG 2715/2717 28010KT BECMG 2813/2815 34006KT",
    "notams": [
     {
      "num": "A1628/26",
@@ -216,7 +207,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -488,7 +480,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -2865,22 +2858,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5915/26",
-     "raw": "E5915/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/070/430/3434N12750E038\nA)RKRR B)2612212250 C)2612271130\nD)21 2250-2330, 23 0100-0230, 24 2250-2330, 25 26 1000-1130\n2250-2330, 27 1000-1130\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n350000N1271814E-350000N1282230E-344930N1282130E-340847N1271813E-35000\n0N1271814E\nRMK : EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\nF)7000FT AMSL G)FL430",
-     "start": "2026-12-21T22:50:00Z",
-     "end": "2026-12-27T11:30:00Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5916/26",
-     "raw": "E5916/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/070/430/3526N12755E029\nA)RKRR B)2612212250 C)2612271130\nD)21 2250-2330, 23 0100-0230, 24 2250-2330, 25 26 1000-1130\n2250-2330, 27 1000-1130\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n353810N1272850E-353940N1282410E-353745N1282550E-351515N1282350E-35140\n0N1272400E-353810N1272850E\nRMK : 1. EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\n      2. EXCLUDING THE AREA THAT OVERLAP WITH ATS RTE V547/Y657\nF)7000FT AMSL G)FL430",
-     "start": "2026-12-21T22:50:00.000Z",
-     "end": "2026-12-27T11:30:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E5927/26",
      "raw": "E5927/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3613N12923E004\nA)RKRR B)2612290130 C)2612300500\nE)TEMPO RESTRICTED AREA ACT AS FLW\nA CIRCLE RADIUS 3NM CENTERED ON 361319N1292242E\nF)SFC G)7000FT AMSL",
      "start": "2026-12-29T01:30:00.000Z",
@@ -3584,11 +3561,10 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ],
-   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   }
  },
- "notam_checked": "2026-12-27T11:30:24+00:00",
- "notam_updated": "2026-12-27T11:30:24+00:00",
+ "notam_checked": "2026-12-27T12:00:31+00:00",
+ "notam_updated": "2026-12-27T12:00:31+00:00",
  "notam_source": "FAA NMS (시험)"
 }
