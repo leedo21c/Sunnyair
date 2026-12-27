@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27T09:00:29+00:00",
+ "updated": "2026-12-27T09:19:45+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "SPECI RKSS 270847Z 13004KT 0700 R14R/1700D R14L/1700D SN SCT008 BKN025 OVC080 M03/M03 Q1021 NOSIG",
+   "metar": "METAR RKSS 270900Z 13005KT 3000 -SN SCT010 BKN025 OVC080 M04/M04 Q1021 NOSIG",
    "taf": "TAF AMD RKSS 270700Z 2707/2812 18007KT 4000 BR SCT045 TXM01/2706Z TNM04/2722Z TX03/2806Z TEMPO 2707/2709 1500 -SN FEW010 BKN025 BECMG 2709/2711 25007KT TEMPO 2713/2715 -SN FEW010 BKN025 BECMG 2719/2721 30007KT 3000 -SN FEW010 BKN025 BECMG 2722/2724 33006KT 6000 NSW SCT045",
    "notams": [
     {
@@ -76,7 +76,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 270830Z 28011KT 5000 -SN SCT010 BKN035 OVC080 M00/M01 Q1020 NOSIG",
+   "metar": "METAR RKSI 270900Z 28016KT 8000 -SN SCT013 BKN030 OVC075 01/M03 Q1020 NOSIG",
    "taf": "TAF RKSI 270500Z 2706/2812 17010KT 3500 -SN FEW012 BKN025 TNM02/2723Z TX02/2805Z TEMPO 2706/2708 23012KT 1600 SCT008 OVC018 BECMG 2709/2711 26015G25KT 6000 NSW TEMPO 2712/2714 4000 -SN BECMG 2715/2717 29012KT 2500 -SN BECMG 2719/2721 35007KT 6000 NSW SCT030",
    "notams": [
     {
@@ -119,7 +119,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -188,7 +189,7 @@
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 270800Z 31017G28KT 280V350 9999 -RA BKN035 OVC070 05/M02 Q1023 WS R13 R31 NOSIG",
+   "metar": "METAR RKPC 270900Z 31014KT 280V350 9999 -RA BKN025 BKN070 04/M00 Q1024 WS ALL RWY NOSIG",
    "taf": "TAF AMD RKPC 270620Z 2706/2812 28015G25KT 9999 -RA FEW015 BKN035 BKN070 TN03/2706Z TX10/2805Z TEMPO 2706/2710 29017G35KT 6000 -SHRASN BECMG 2712/2714 27011KT NSW",
    "notams": [
     {
@@ -229,7 +230,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 270800Z 23004KT 9999 FEW050 01/M10 Q1022",
+   "metar": "METAR RKPK 270900Z 23003KT 9999 FEW050 00/M09 Q1022",
    "taf": "TAF RKPK 270500Z 2706/2812 30006KT 9999 SCT030 TNM02/2721Z TX06/2806Z BECMG 2712/2713 27006KT BKN030 BECMG 2802/2803 27012KT BECMG 2808/2809 27006KT",
    "notams": [
     {
@@ -333,7 +334,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 270800Z 25012KT 9999 BKN040 M01/M09 Q1022",
+   "metar": "METAR RKTU 270900Z 25008KT 9999 BKN040 M02/M08 Q1022",
    "taf": "TAF RKTU 270500Z 2706/2812 27006KT 9999 SCT030 TNM06/2721Z TX01/2806Z BECMG 2709/2710 BKN030",
    "notams": [
     {
@@ -413,7 +414,7 @@
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 270800Z 33003KT CAVOK 01/M12 Q1022",
+   "metar": "METAR RKTN 270900Z 03002KT CAVOK M01/M11 Q1022",
    "taf": "TAF RKTN 270500Z 2706/2812 27008KT 9999 SCT030 TNM03/2721Z TX05/2806Z BECMG 2707/2708 27006KT BKN030",
    "notams": [
     {
@@ -440,8 +441,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -462,6 +462,14 @@
      "raw": "C2334/26 NOTAMN\nQ)RKRR/QFAXX/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612270207 C)2612270925\nE)RKJJ RWY CONDITION INFP\n\n- DATE/TIME OF OBS : 12271025\n- LOWER RUNWAY DESIGNATION NUMBER : 04R\n- RUNWAY CONDITION CODE : 5/5/5\n- PERCENT COVERAGE CONTAMINANT FOR EACH RUNWAY THIRD : 25/25/25\n- DEPTH(MM) OF LOOSE CONTAMINANT : NR/NR/NR\n- CONDITION DESCRIPTION OVER TOTAL RUNWAY LENGTH : WET/DRY/DRY",
      "start": "2026-12-27T02:07:00.000Z",
      "end": "2026-12-27T09:25:00.000Z",
+     "fir": "RKRR",
+     "q": "QFAXX"
+    },
+    {
+     "num": "C2335/26",
+     "raw": "C2335/26 NOTAMN\nQ)RKRR/QFAXX/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2612270905 C)2612271625\nE)RKJJ RWY CONDITION INFO\nDATE/TIME OF ASSESSMENT : 12270825\nRWY : 04R\nRWY CONDITION : 5 /5/5\nPERCENT COVERAGE CONTAMINANT FOR EACH RUNWAY THIRD : NR/NR/NR\nDEPTH OF LOOSE CONTAMINANT : NR/NR/NR\nCONDITION DESCRIPTION OVER TOTAL RUNWAY LENGTH : WET/WET/WET",
+     "start": "2026-12-27T09:05:00.000Z",
+     "end": "2026-12-27T16:25:00.000Z",
      "fir": "RKRR",
      "q": "QFAXX"
     },
@@ -502,7 +510,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 270800Z 30015KT 250V320 9999 SCT045 M02/M12 Q1017 NOSIG",
+   "metar": "METAR RKNY 270900Z 31008G18KT 9999 SCT045 BKN190 M02/M11 Q1017 NOSIG",
    "taf": "TAF RKNY 270500Z 2706/2812 28015G25KT CAVOK TNM01/2719Z TX04/2805Z BECMG 2709/2711 9999 FEW015 BKN030 BECMG 2723/2801 30008KT CAVOK BECMG 2808/2810 27015G25KT",
    "notams": [
     {
@@ -558,7 +566,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 270800Z 14003KT 360V140 9999 FEW015 BKN040 M00/M02 Q1024 NOSIG",
+   "metar": "METAR RKJB 270900Z 34005KT 9999 BKN045 M00/M04 Q1024 NOSIG",
    "taf": "TAF RKJB 270500Z 2706/2812 19007KT 6000 -SHSN BKN035 TNM02/2708Z TX06/2806Z BECMG 2707/2709 27007KT 9999 NSW BECMG 2805/2806 30015G25KT BECMG 2807/2808 31006KT SCT035",
    "notams": [
     {
@@ -633,8 +641,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -3629,7 +3636,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-27T09:00:29+00:00",
- "notam_updated": "2026-12-27T09:00:29+00:00",
+ "notam_checked": "2026-12-27T09:19:45+00:00",
+ "notam_updated": "2026-12-27T09:19:45+00:00",
  "notam_source": "FAA NMS (시험)"
 }
