@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T10:30:25+00:00",
+ "updated": "2026-12-28T11:00:27+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 281000Z 33007KT 9999 BKN035 01/M07 Q1025 NOSIG",
+   "metar": "METAR RKSI 281030Z 35006KT 9999 BKN030 01/M06 Q1025 NOSIG",
    "taf": "TAF AMD RKSI 280845Z 2809/2912 07006KT 9999 SCT035 TNM05/2821Z TX02/2905Z TEMPO 2809/2811 32007KT 6000 -SN FEW015 BKN035 BECMG 2900/2902 34008KT BECMG 2910/2912 07005KT",
    "notams": [
     {
@@ -87,8 +87,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -152,8 +151,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -193,7 +191,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -526,7 +525,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 281000Z 28010KT 250V320 CAVOK 01/M13 Q1021 NOSIG",
+   "metar": "SPECI RKNY 281032Z AUTO 28020KT 9999 NCD 01/M13 Q1020",
    "taf": "TAF RKNY 280500Z 2806/2912 30013G25KT CAVOK TNM03/2820Z TX04/2905Z",
    "notams": [
     {
@@ -657,7 +656,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -1248,6 +1248,14 @@
      "end": "2026-12-30T07:05:00.000Z",
      "fir": "RKRR",
      "q": "QRPCA"
+    },
+    {
+     "num": "D3903/26",
+     "raw": "D3903/26 NOTAMN\nQ)RKRR/QRMCA/IV/BO/W/000/020/3618N12504E035\nA)RKRR B)2612300400 C)2612310900\nD)0400-0900\nE)MILITARY OPERATION AREA RK MOA 80 ACT\nF)SFC G)2000FT AMSL",
+     "start": "2026-12-30T04:00:00.000Z",
+     "end": "2026-12-31T09:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QRMCA"
     },
     {
      "num": "E4076/26",
@@ -3716,7 +3724,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-28T10:30:25+00:00",
- "notam_updated": "2026-12-28T10:30:25+00:00",
+ "notam_checked": "2026-12-28T11:00:27+00:00",
+ "notam_updated": "2026-12-28T11:00:27+00:00",
  "notam_source": "FAA NMS (시험)"
 }
