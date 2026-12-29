@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T14:30:23+00:00",
+ "updated": "2026-12-29T15:00:32+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 291400Z 08001KT CAVOK M02/M03 Q1029 NOSIG",
+   "metar": "METAR RKSI 291430Z 03001KT CAVOK M02/M04 Q1029 NOSIG",
    "taf": "TAF RKSI 291100Z 2912/3018 30006KT 9999 SCT035 TNM02/2921Z TX06/3005Z BECMG 2914/2916 08006KT BECMG 3001/3003 14010KT BKN035 BECMG 3008/3010 SCT035 BECMG 3012/3014 08006KT",
    "notams": [
     {
@@ -87,8 +87,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -135,7 +134,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -159,8 +159,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -368,7 +367,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTN": {
    "fir": false,
@@ -3345,30 +3345,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E6004/26",
-     "raw": "E6004/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/050/3720N12443E016\nA)RKRR B)2612211500 C)2612291459\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n371700N1245500E-370900N1245500E-370900N1242115E-373000N1243000E-37170\n0N1243500E-371700N1245500E\nF)SFC G)5000FT AMSL",
-     "start": "2026-12-21T15:00:00.000Z",
-     "end": "2026-12-29T14:59:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E6005/26",
-     "raw": "E6005/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/010/060/3730N12450E017\nA)RKRR B)2612211500 C)2612291459\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n373000N1243000E-373221N1250137E-373010N1251000E-371700N1245500E-37170\n0N1243500E-373000N1243000E\nF)1000FT AMSL G)6000FT AMSL",
-     "start": "2026-12-21T15:00:00.000Z",
-     "end": "2026-12-29T14:59:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E6006/26",
-     "raw": "E6006/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/060/070/3730N12513E013\nA)RKRR B)2612211500 C)2612291459\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n373005N1252708E-373005N1251838E-373005N1251004E-372954N1245903E-37263\n1N1251155E-372637N1251726E-373005N1252708E\nF)6000FT AMSL G)7000FT AMSL",
-     "start": "2026-12-21T15:00:00.000Z",
-     "end": "2026-12-29T14:59:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E6007/26",
      "raw": "E6007/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/035/3730N12914E007\nA)RKRR B)2701050400 C)2701070800\nD)0400-0800\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n373355N1290925E-373355N1291857E-372619N1291857E-372619N1290925E-37335\n5N1290925E\nF)SFC G)3500FT AMSL",
      "start": "2027-01-05T04:00:00Z",
@@ -4219,7 +4195,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-29T14:30:23+00:00",
- "notam_updated": "2026-12-29T14:30:23+00:00",
+ "notam_checked": "2026-12-29T15:00:32+00:00",
+ "notam_updated": "2026-12-29T15:00:32+00:00",
  "notam_source": "FAA NMS (시험)"
 }
