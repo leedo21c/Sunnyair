@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-29T22:00:29+00:00",
+ "updated": "2026-12-29T22:30:25+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
    "name": "Seoul/Gimpo Intl, 41, KR",
-   "metar": "METAR RKSS 292100Z 02002KT 7000 FEW040 M06/M06 Q1027 NOSIG",
+   "metar": "METAR RKSS 292200Z 29003KT 7000 NSC M07/M07 Q1027 NOSIG",
    "taf": "TAF RKSS 291700Z 2918/3024 32005KT 6000 FEW040 TNM06/2919Z TX05/3006Z TNM03/3021Z BECMG 2922/2924 11005KT 9999 BECMG 3006/3008 BKN035 BECMG 3010/3012 CAVOK",
    "notams": [
     {
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 292130Z 06005KT CAVOK M02/M04 Q1027 NOSIG",
+   "metar": "METAR RKSI 292200Z 05007KT CAVOK M02/M03 Q1026 NOSIG",
    "taf": "TAF RKSI 291700Z 2918/3024 10006KT 9999 FEW030 TNM03/2921Z TX06/3005Z TN00/3021Z BECMG 3001/3003 16010KT BKN030 BECMG 3007/3009 10007KT SCT030 BECMG 3016/3018 04006KT",
    "notams": [
     {
@@ -87,7 +87,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -134,13 +135,12 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "METAR RKPC 292100Z 15006KT 100V160 CAVOK 02/M03 Q1026 NOSIG",
+   "metar": "METAR RKPC 292200Z 15006KT CAVOK 02/M04 Q1026 NOSIG",
    "taf": "TAF RKPC 291700Z 2918/3024 16005KT CAVOK TN01/2918Z TX12/3005Z TN09/3017Z BECMG 3001/3003 28006KT 9999 SCT040 BECMG 3006/3008 09012KT FEW010 BKN035 OVC070 BECMG 3013/3015 6000 -RA",
    "notams": [
     {
@@ -159,12 +159,13 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 292100Z 34006KT CAVOK M02/M08 Q1028",
+   "metar": "METAR RKPK 292200Z 06004KT CAVOK M03/M08 Q1028",
    "taf": "TAF RKPK 291700Z 2918/3024 33006KT 9999 FEW030 TNM05/2921Z TX08/3006Z BECMG 3002/3003 27006KT BECMG 3014/3015 03006KT SCT030 BKN100",
    "notams": [
     {
@@ -268,7 +269,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 292100Z 04001KT 8000 NSC M08/M10 Q1028",
+   "metar": "METAR RKTU 292200Z 10003KT 8000 NSC M07/M09 Q1027",
    "taf": "TAF RKTU 291700Z 2918/3024 36006KT 9000 FEW040 TNM08/2921Z TX06/3006Z BECMG 2919/2920 4800 BR SCT030 BECMG 3001/3002 9999 NSW",
    "notams": [
     {
@@ -372,7 +373,7 @@
   "RKTN": {
    "fir": false,
    "name": "Daegu, 27, KR",
-   "metar": "METAR RKTN 292100Z 13002KT CAVOK M05/M08 Q1028",
+   "metar": "METAR RKTN 292200Z 00000KT CAVOK M05/M08 Q1028",
    "taf": "TAF RKTN 291700Z 2918/3024 31006KT 9999 FEW030 SCT200 TNM06/2921Z TX07/3006Z",
    "notams": [
     {
@@ -383,8 +384,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -461,7 +461,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 292100Z AUTO 27014KT 230V300 9999 NCD 01/M12 Q1024",
+   "metar": "METAR RKNY 292200Z AUTO 27014KT 9999 NCD 00/M12 Q1024",
    "taf": "TAF RKNY 291700Z 2918/3024 27015G25KT CAVOK TNM01/2921Z TX07/3005Z TN01/3021Z BECMG 2923/3001 27008KT",
    "notams": [
     {
@@ -480,8 +480,7 @@
      "fir": "RKRR",
      "q": "QWMLW"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -518,7 +517,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 292100Z 09004KT CAVOK M03/M05 Q1026 NOSIG",
+   "metar": "METAR RKJB 292200Z 07006KT CAVOK M03/M06 Q1026 NOSIG",
    "taf": "TAF RKJB 291700Z 2918/3024 11006KT CAVOK TNM04/2921Z TX07/3006Z TN03/3016Z BECMG 3021/3023 05006KT 9999 BKN040 OVC080",
    "notams": [
     {
@@ -1146,14 +1145,6 @@
      "q": "QRDCA"
     },
     {
-     "num": "D3902/26",
-     "raw": "D3902/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3730N12655E019\nA)RKRR B)2612300540 C)2612300705\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 372940N1265527E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 15NM\n3. RMK :\n - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n   ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n   OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
-     "start": "2026-12-30T05:40:00.000Z",
-     "end": "2026-12-30T07:05:00.000Z",
-     "fir": "RKRR",
-     "q": "QRPCA"
-    },
-    {
      "num": "D3903/26",
      "raw": "D3903/26 NOTAMN\nQ)RKRR/QRMCA/IV/BO/W/000/020/3618N12504E035\nA)RKRR B)2612300400 C)2612310900\nD)0400-0900\nE)MILITARY OPERATION AREA RK MOA 80 ACT\nF)SFC G)2000FT AMSL",
      "start": "2026-12-30T04:00:00.000Z",
@@ -1352,6 +1343,22 @@
      "end": "2027-01-02T09:00:00.000Z",
      "fir": "RKRR",
      "q": "QRACA"
+    },
+    {
+     "num": "D3929/26",
+     "raw": "D3929/26 NOTAMC D3902/26\nQ)RKRR/QRPXX/IV/NBO/W/000/999/3730N12655E019\nA)RKRR B)2612292211\nE)TEMPO PROHIBITED AREA NEW NOTAM TO FLW",
+     "start": "2026-12-29T22:11:00.000Z",
+     "end": "2027-01-01T22:11:00.000Z",
+     "fir": "RKRR",
+     "q": "QRPXX"
+    },
+    {
+     "num": "D3930/26",
+     "raw": "D3930/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3730N12655E016\nA)RKRR B)2612300540 C)2612300705\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 372940N1265527E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 12NM\n3. RMK :\n  - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n  - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n  - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n    ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n    OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
+     "start": "2026-12-30T05:40:00.000Z",
+     "end": "2026-12-30T07:05:00.000Z",
+     "fir": "RKRR",
+     "q": "QRPCA"
     },
     {
      "num": "E4076/26",
@@ -4188,7 +4195,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-29T22:00:29+00:00",
- "notam_updated": "2026-12-29T22:00:29+00:00",
+ "notam_checked": "2026-12-29T22:30:25+00:00",
+ "notam_updated": "2026-12-29T22:30:25+00:00",
  "notam_source": "FAA NMS (시험)"
 }
