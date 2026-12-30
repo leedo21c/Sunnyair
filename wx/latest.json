@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T19:30:29+00:00",
+ "updated": "2026-12-30T20:00:31+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 301900Z 05005KT CAVOK 00/M01 Q1018 NOSIG",
+   "metar": "METAR RKSI 301930Z 05006KT CAVOK 01/M02 Q1018 NOSIG",
    "taf": "TAF RKSI 301700Z 3018/3124 07006KT 9999 FEW040 BKN120 TN00/3021Z TX04/3103Z TNM10/3122Z BECMG 3101/3102 33010KT SCT030 BKN070 BECMG 3103/3105 32015G25KT 4000 -SNRA FEW010 BKN025 OVC060 BECMG 3106/3108 2000 -SN BECMG 3109/3111 32020G35KT 9999 NSW SCT030",
    "notams": [
     {
@@ -296,14 +296,6 @@
      "q": "QMRAK"
     },
     {
-     "num": "A1918/26",
-     "raw": "A1918/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612301200 C)2612302000\nE)RWY 06L/24R CLSD DUE TO WIP",
-     "start": "2026-12-30T12:00:00.000Z",
-     "end": "2026-12-30T20:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMRLC"
-    },
-    {
      "num": "Z0873/26",
      "raw": "Z0873/26 NOTAMN\nQ)RKRR/QFATT/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2612231600 C)2701061600\nE)TRIGGER NOTAM - PERM AIRAC AIP AMDT 12/26 WEF 1600 UTC 23 DEC 2026\n- INFORMATION OF AIRPORT REGULATIONS AND WITHDRAWAL OF MISSED\n  APPROACH PROCEDURES.",
      "start": "2026-12-23T16:00:00.000Z",
@@ -319,8 +311,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -384,7 +375,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -1821,14 +1813,6 @@
      "raw": "E4142/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/015/3507N12907E004\nA)RKRR B)2610010400 C)2612310700\nD)OCT 01 0400-0700 1300-2359, 02-31 0000-0200 0400-0700 1300-2359,\nNOV 01-30 0000-0200 0400-0700 1300-2359, DEC 01-30 0000-0200\n0400-0700 1300-2359, 31 0000-0200 0400-0700\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n350616N1290539E-350500N1290615E-350621N1291038E-350910N1290810E-35061\n6N1290539E\nF)SFC G)1500FT AMSL",
      "start": "2026-10-01T04:00:00Z",
      "end": "2026-12-31T07:00:00Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E4143/26",
-     "raw": "E4143/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/015/3502N12856E007\nA)RKRR B)2610011400 C)2612302000\nD)1400-2000\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n350531N1284958E-350456N1290023E-345911N1290118E-345848N1285044E-35053\n1N1284958E\nF)SFC G)1500FT AMSL",
-     "start": "2026-10-01T14:00:00Z",
-     "end": "2026-12-30T20:00:00Z",
      "fir": "RKRR",
      "q": "QRTCA"
     },
@@ -4251,7 +4235,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-30T19:30:29+00:00",
- "notam_updated": "2026-12-30T19:30:29+00:00",
+ "notam_checked": "2026-12-30T20:00:31+00:00",
+ "notam_updated": "2026-12-30T20:00:31+00:00",
  "notam_source": "FAA NMS (시험)"
 }
