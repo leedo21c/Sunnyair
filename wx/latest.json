@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:30:23+00:00",
+ "updated": "2026-12-30T00:00:28+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 292300Z 12002KT CAVOK M03/M04 Q1026 NOSIG",
+   "metar": "METAR RKSI 292330Z 10005KT 070V140 CAVOK M00/M03 Q1026 NOSIG",
    "taf": "TAF RKSI 292300Z 3000/3106 14008KT 9999 SCT030 TX06/3005Z TN00/3021Z TX04/3103Z BECMG 3014/3016 05006KT BECMG 3102/3104 33010KT SCT030 BKN070 TEMPO 3105/3106 32015G25KT 4000 -SNRA FEW010 BKN025 OVC060",
    "notams": [
     {
@@ -87,8 +87,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -329,30 +328,6 @@
      "q": "QMRLC"
     },
     {
-     "num": "A1919/26",
-     "raw": "A1919/26 NOTAMN\nQ)RKRR/QWULW/IV/BO/W/000/005/3643N12730E005\nA)RKTU B)2612292330 C)2612292350\nE)DRONE ACTIVITIES WILL TAKE PLACE AS FLW\nA CIRCLE RADIUS 1NM CENTERED ON 364314.2N1273024.4E(RKTU)\nRMK: OPERATIONS WILL BE CONDUCTED UNDER SUPERVISION OF\n     AIR TRAFFIC C0NTROL TWR\nF)SFC G)500FT AGL",
-     "start": "2026-12-29T23:30:00.000Z",
-     "end": "2026-12-29T23:50:00.000Z",
-     "fir": "RKRR",
-     "q": "QWULW"
-    },
-    {
-     "num": "A1920/26",
-     "raw": "A1920/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612292330 C)2612292350\nE)RWY 06R/24L CLSD DUE TO WIP",
-     "start": "2026-12-29T23:30:00.000Z",
-     "end": "2026-12-29T23:50:00.000Z",
-     "fir": "RKRR",
-     "q": "QMRLC"
-    },
-    {
-     "num": "A1921/26",
-     "raw": "A1921/26 NOTAMN\nQ)RKRR/QMRLC/IV/NBO/A/000/999/3643N12730E005\nA)RKTU B)2612292330 C)2612292350\nE)RWY 06L/24R CLSD DUE TO WIP",
-     "start": "2026-12-29T23:30:00.000Z",
-     "end": "2026-12-29T23:50:00.000Z",
-     "fir": "RKRR",
-     "q": "QMRLC"
-    },
-    {
      "num": "Z0873/26",
      "raw": "Z0873/26 NOTAMN\nQ)RKRR/QFATT/IV/BO/A/000/999/3643N12730E005\nA)RKTU B)2612231600 C)2701061600\nE)TRIGGER NOTAM - PERM AIRAC AIP AMDT 12/26 WEF 1600 UTC 23 DEC 2026\n- INFORMATION OF AIRPORT REGULATIONS AND WITHDRAWAL OF MISSED\n  APPROACH PROCEDURES.",
      "start": "2026-12-23T16:00:00.000Z",
@@ -456,8 +431,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -2970,22 +2944,6 @@
      "q": "QRTCA"
     },
     {
-     "num": "E5913/26",
-     "raw": "E5913/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/200/430/3434N12750E038\nA)RKRR B)2612272330 C)2612292359\nD)27 29 2330-2359\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n350000N1271814E-350000N1282230E-344930N1282130E-340847N1271813E-35000\n0N1271814E\nRMK : EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\nF)FL200 G)FL430",
-     "start": "2026-12-27T23:30:00Z",
-     "end": "2026-12-29T23:59:00Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
-     "num": "E5914/26",
-     "raw": "E5914/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/200/430/3526N12755E029\nA)RKRR B)2612272330 C)2612292359\nD)27 29 2330-2359\nE)TEMPO RESTRICTED AREA ACT AS FLW\nAREA BOUNDED BY THE FOLLOWING\n353810N1272850E-353940N1282410E-353745N1282550E-351515N1282350E-35140\n0N1272400E-353810N1272850E\nRMK : 1. EXC SKED CIV ACFT INBOUND TO/OUTBOUND FM RKJY AND RKPS\n      2. EXCLUDING THE AREA THAT OVERLAP WITH ATS RTE V547/Y657\nF)FL200 G)FL430",
-     "start": "2026-12-27T23:30:00.000Z",
-     "end": "2026-12-29T23:59:00.000Z",
-     "fir": "RKRR",
-     "q": "QRTCA"
-    },
-    {
      "num": "E5927/26",
      "raw": "E5927/26 NOTAMN\nQ)RKRR/QRTCA/IV/BO/W/000/070/3613N12923E004\nA)RKRR B)2612290130 C)2612300500\nE)TEMPO RESTRICTED AREA ACT AS FLW\nA CIRCLE RADIUS 3NM CENTERED ON 361319N1292242E\nF)SFC G)7000FT AMSL",
      "start": "2026-12-29T01:30:00.000Z",
@@ -4196,7 +4154,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-29T23:30:23+00:00",
- "notam_updated": "2026-12-29T23:30:23+00:00",
+ "notam_checked": "2026-12-30T00:00:28+00:00",
+ "notam_updated": "2026-12-30T00:00:28+00:00",
  "notam_source": "FAA NMS (시험)"
 }
