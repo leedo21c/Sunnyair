@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T03:41:15+00:00",
+ "updated": "2026-12-30T04:00:27+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -151,8 +151,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPK": {
    "fir": false,
@@ -193,14 +192,6 @@
      "q": "QCPAS"
     },
     {
-     "num": "A1753/26",
-     "raw": "A1753/26 NOTAMR A1576/26\nQ)RKRR/QMPLC/IV/BO/A/000/999/3511N12856E005\nA)RKPK B)2611260655 C)2612311500\nE)ACFT STAND NR 39 AND NR 59 CLSD DUE TO WIP",
-     "start": "2026-11-26T06:55:00.000Z",
-     "end": "2026-12-31T15:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QMPLC"
-    },
-    {
      "num": "A1791/26",
      "raw": "A1791/26 NOTAMN\nQ)RKRR/QITCG/I/NBO/A/000/999/3511N12856E005\nA)RKPK B)2612030046 C)2702021500\nE)ILS CAT II RWY 36L DOWNGRADED TO CAT I DUE TO WIP",
      "start": "2026-12-03T00:46:00.000Z",
@@ -231,6 +222,14 @@
      "end": "2026-12-30T07:00:00.000Z",
      "fir": "RKRR",
      "q": "QMXLC"
+    },
+    {
+     "num": "A1928/26",
+     "raw": "A1928/26 NOTAMR A1753/26\nQ)RKRR/QMPLC/IV/BO/A/000/999/3511N12856E005\nA)RKPK B)2612300353 C)2701311500\nE)ACFT STAND NR 39 AND NR 59 CLSD DUE TO WIP",
+     "start": "2026-12-30T03:53:00.000Z",
+     "end": "2027-01-31T15:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QMPLC"
     },
     {
      "num": "M0319/26",
@@ -352,7 +351,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTN": {
    "fir": false,
@@ -576,7 +576,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -4155,7 +4156,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-30T03:41:15+00:00",
- "notam_updated": "2026-12-30T03:41:15+00:00",
+ "notam_checked": "2026-12-30T04:00:27+00:00",
+ "notam_updated": "2026-12-30T04:00:27+00:00",
  "notam_source": "FAA NMS (시험)"
 }
