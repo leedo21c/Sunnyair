@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T23:30:26+00:00",
+ "updated": "2026-12-31T00:00:30+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 302300Z 11004KT 080V160 CAVOK 02/M02 Q1017 NOSIG",
+   "metar": "METAR RKSI 302330Z 04002KT CAVOK 01/M02 Q1017 NOSIG",
    "taf": "TAF RKSI 302300Z 3100/0106 12006KT 9999 SCT040 BKN080 TX04/3103Z TNM10/3122Z TXM05/0105Z BECMG 3101/3103 33010KT 6000 BECMG 3104/3105 32015G25KT 4000 -SNRA FEW010 BKN025 OVC060 BECMG 3106/3107 2000 -SN BECMG 3108/3110 32020G35KT 9999 NSW SCT030 BECMG 0100/0102 32015G25KT",
    "notams": [
     {
@@ -4210,7 +4210,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-30T23:30:26+00:00",
- "notam_updated": "2026-12-30T23:30:26+00:00",
+ "notam_checked": "2026-12-31T00:00:30+00:00",
+ "notam_updated": "2026-12-31T00:00:30+00:00",
  "notam_source": "FAA NMS (시험)"
 }
