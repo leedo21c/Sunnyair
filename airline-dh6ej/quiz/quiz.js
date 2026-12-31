@@ -1,6 +1,35 @@
 /* 오늘의 문제 — 매일 오전 6시(KST)에 10문제. 문제는 quiz/bank.json, 풀이 기록은 이 기기 브라우저(localStorage)에만 저장. */
 (function(){
   var PER_DAY = 10, KEY = 'quiz-v1', BANK_URL = 'quiz/bank.json';
+  // 써니앱 인공강우 알림과 같은 키 — 맥북 SunnySeed 스크립트가 매일 10시에 보냄
+  var VAPID = 'BPt3UUNJSalBY_J3pXCJg2-s4Ke4hS6AzSku49xuR-cquWvHWf4nUQ8cIStVfrJLtWAotrg5dqdog2cowvpbpFk';
+  function vkey(){ var s = VAPID.replace(/-/g, '+').replace(/_/g, '/'); s += '==='.slice((s.length + 3) % 4); var r = atob(s), u = new Uint8Array(r.length); for(var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
+  function pushOK(){ return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
+  function bellUI(el){
+    if(!el) return;
+    function show(on){ el.innerHTML = '<button type="button" class="bell' + (on ? ' on' : '') + '">' + (on ? '🔔 매일 10시 알림 켜짐' : '🔔 매일 10시 알림 받기') + '</button>'; el.firstChild.onclick = turnOn; }
+    function info(h){ el.innerHTML = '<div class="card" style="margin-top:8px">' + h + '</div>'; }
+    function turnOn(){
+      var standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+      if(!pushOK() || !standalone){ info('<h3>홈 화면 앱에서 켜 주세요</h3><p class="note">Safari에서 <b>공유 → 홈 화면에 추가</b>로 설치한 공채대비 앱에서만 알림을 받을 수 있어요(iOS 16.4 이상).</p>'); return; }
+      Notification.requestPermission().then(function(p){
+        if(p !== 'granted'){ info('<h3>알림이 꺼져 있어요</h3><p class="note">설정 → 알림에서 이 앱의 알림을 허용해 주세요.</p>'); return; }
+        return navigator.serviceWorker.ready.then(function(reg){
+          return reg.pushManager.getSubscription().then(function(x){ return x || reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:vkey()}); });
+        }).then(function(sub){
+          var txt = JSON.stringify(sub.toJSON()), file = new File([txt], 'push_subscription_quiz.json', {type:'application/json'});
+          info('<h3>🔔 알림 켜짐 — 한 단계만 더</h3><p class="note" style="margin-top:4px">이 파일을 <b>파일 앱 → iCloud Drive → 0. 써니항공 OE → Sunny</b> 폴더에 저장한 뒤, 맥북에서 <b>install.command</b>를 다시 실행하면 내일부터 10시에 알림이 와요.</p><div class="row" style="justify-content:flex-start"><button type="button" class="btn pri" id="bsave">파일로 저장</button><button type="button" class="btn" id="bdone">닫기</button></div>');
+          document.getElementById('bsave').onclick = function(){
+            if(navigator.canShare && navigator.canShare({files:[file]})) navigator.share({files:[file]}).catch(function(){});
+            else { var a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); }
+          };
+          document.getElementById('bdone').onclick = function(){ show(true); };
+        });
+      }).catch(function(e){ info('<h3>알림 설정 실패</h3><p class="note">' + esc(e && e.message || e) + '</p>'); });
+    }
+    show(false);
+    if(pushOK()) navigator.serviceWorker.getRegistration().then(function(reg){ return reg && reg.pushManager.getSubscription(); }).then(function(x){ if(x) show(true); }).catch(function(){});
+  }
   window.QUIZ_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/></svg>';
 
   var css = '' +
@@ -46,6 +75,8 @@
     '.qz .ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--head);font-size:calc(var(--fs) - 1px);line-height:1.6}' +
     '.qz .ex b{display:block;font-size:12px;color:var(--link);margin-bottom:3px}' +
     '.qz .tally{font-size:11.5px;color:var(--muted);margin-left:auto}' +
+    '.qz .bell{display:block;margin:8px auto 0;font:inherit;font-size:13px;color:var(--link);background:none;border:1px solid var(--rule);border-radius:99px;padding:6px 14px;cursor:pointer}' +
+    '.qz .bell.on{color:var(--done);border-color:var(--done)}' +
     '.qz .nextq{display:block;width:100%;margin-top:14px;padding:13px;font-size:15px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -117,7 +148,7 @@
           var n = d.ids.length, i = Math.min(d.i || 0, n), q = byId[d.ids[i]];
           var answered = d.ids.filter(function(id){ return d.ans[id] != null; }).length;
           var right = d.ids.filter(function(id){ return d.ans[id] === byId[id].a; }).length;
-          var h = '<p class="ban">매일 오전 6시에 새 문제 ' + PER_DAY + '개가 올라와요</p>' +
+          var h = '<p class="ban">매일 오전 6시에 새 문제 ' + PER_DAY + '개가 올라와요</p><div id="qbell"></div>' +
             '<div class="hd"><div><h2>오늘의 문제</h2><div class="dt">' + k.replace(/-/g, '.') + '</div></div>' +
             '<div class="nav"><button type="button" id="qprev"' + (i <= 0 ? ' disabled' : '') + '>‹ 이전</button><b>' + Math.min(i + 1, n) + '/' + n + '</b><button type="button" id="qnext"' + (i >= n ? ' disabled' : '') + '>' + (i === n - 1 ? '결과 ›' : '다음 ›') + '</button></div></div>' +
             '<div class="dots">' + d.ids.map(function(id, j){ var a = d.ans[id]; return '<button type="button" data-j="' + j + '" aria-label="' + (j + 1) + '번" class="' + (a == null ? '' : a === byId[id].a ? 'ok' : 'ng') + (j === i ? ' cur' : '') + '"></button>'; }).join('') + '</div>';
@@ -132,6 +163,7 @@
           }
           h += '<p class="note" style="text-align:center;margin-top:16px">문제은행 ' + bank.length + '문제 · 아직 안 본 문제 ' + bank.filter(function(x){ return !s.hist[x.id]; }).length + '개</p>';
           root.innerHTML = h;
+          bellUI(document.getElementById('qbell'));
           function goI(j){ d.i = Math.max(0, Math.min(n, j)); save(s); paint(); window.scrollTo(0, 0); }
           document.getElementById('qprev').onclick = function(){ goI(i - 1); };
           document.getElementById('qnext').onclick = function(){ goI(i + 1); };
