@@ -43,11 +43,19 @@
     '.qz .pill.ok{color:var(--done)} .qz .pill.ng{color:var(--key)}' +
     '.qz details[open]{padding-bottom:12px}' +
     '.qz .empty{margin-top:16px}' +
+    '.qz .ex{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--head);font-size:calc(var(--fs) - 1px);line-height:1.6}' +
+    '.qz .ex b{display:block;font-size:12px;color:var(--link);margin-bottom:3px}' +
+    '.qz .tally{font-size:11.5px;color:var(--muted);margin-left:auto}' +
     '.qz .nextq{display:block;width:100%;margin-top:14px;padding:13px;font-size:15px}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function load(){ try { var s = JSON.parse(localStorage.getItem(KEY) || '{}'); s.days = s.days || {}; s.hist = s.hist || {}; return s; } catch(e){ return {days:{}, hist:{}}; } }
+  function load(){ var s; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){ s = {}; }
+    s.days = s.days || {}; s.hist = s.hist || {};
+    if(!s.log){ // 예전 기록을 누적 기록(log)으로 옮김
+      s.log = []; Object.keys(s.days).sort().forEach(function(k){ var d = s.days[k]; (d.ids || []).forEach(function(id){ if(d.ans && d.ans[id] != null) s.log.push({id:id, k:k, a:d.ans[id]}); }); });
+    }
+    return s; }
   function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
   // 하루의 경계 = 한국시간 오전 6시
   function dayKey(off){ var d = new Date(Date.now() + (9 - 6) * 3600e3 + (off || 0) * 864e5); return d.toISOString().slice(0, 10); }
@@ -77,8 +85,6 @@
     old.sort(function(x, y){ return (s.hist[x].last < s.hist[y].last ? -1 : 1); });
     var ids = fresh.concat(wrong, old).slice(0, PER_DAY);
     d = s.days[k] = {ids: ids, ans: (d && d.ans) || {}, i: 0};
-    // 7일보다 오래된 날짜 기록은 정리 (문제별 기록 hist는 유지)
-    Object.keys(s.days).forEach(function(x){ if(x < dayKey(-30)) delete s.days[x]; });
     save(s);
     return d;
   }
@@ -121,6 +127,7 @@
               '<div class="row"><a class="btn pri" href="#quiz-notes">복기노트</a><button type="button" class="btn" id="qfirst">처음부터 보기</button></div></div>';
           } else {
             h += '<div class="lb">문제</div>' + qHtml(q) + '<div class="lb">보기</div>' + optHtml(q, d.ans[q.id])
+            if(d.ans[q.id] != null && q.x) h += '<div class="ex"><b>해설</b>' + esc(q.x) + '</div>';
             if(d.ans[q.id] != null) h += '<button type="button" class="btn pri nextq" id="qnext2">' + (i === n - 1 ? '결과 보기 ›' : '다음 문제 ›') + '</button>';
           }
           h += '<p class="note" style="text-align:center;margin-top:16px">문제은행 ' + bank.length + '문제 · 아직 안 본 문제 ' + bank.filter(function(x){ return !s.hist[x.id]; }).length + '개</p>';
@@ -133,7 +140,7 @@
           var f = document.getElementById('qfirst'); if(f) f.onclick = function(){ goI(0); };
           root.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
             if(d.ans[q.id] != null) return;
-            var c = +b.dataset.i; d.ans[q.id] = c; s.hist[q.id] = {ok: c === q.a, last: k}; save(s); paint();
+            var c = +b.dataset.i; d.ans[q.id] = c; s.hist[q.id] = {ok: c === q.a, last: k}; s.log.push({id:q.id, k:k, a:c}); save(s); paint();
           }; });
           // 좌우로 밀어서 이전·다음
           var x0, y0;
@@ -151,23 +158,22 @@
     return {html: html, after: function(){
       var root = document.getElementById('qn'), filt = 'all';
       getBank().then(function(){
-        var s = load(), from = dayKey(-6), items = [];
-        Object.keys(s.days).sort().reverse().forEach(function(k){
-          if(k < from) return; var d = s.days[k];
-          d.ids.forEach(function(id, j){ var q = byId[id], a = d.ans[id]; if(q && a != null) items.push({k: k, j: j, q: q, a: a, ok: a === q.a}); });
-        });
+        var s = load(), items = [], cnt = {};
+        s.log.forEach(function(r){ var q = byId[r.id]; if(!q) return; var c = cnt[r.id] = cnt[r.id] || {n:0, ng:0}; c.n++; if(r.a !== q.a) c.ng++; });
+        s.log.slice().reverse().forEach(function(r){ var q = byId[r.id]; if(q) items.push({k: r.k, q: q, a: r.a, ok: r.a === q.a}); });
         function paint(){
           var ng = items.filter(function(x){ return !x.ok; }).length;
           var list = items.filter(function(x){ return filt === 'all' || (filt === 'ng' ? !x.ok : x.ok); });
-          var h = '<p class="note">최근 7일 동안 푼 문제예요. 문제를 누르면 정답과 내가 고른 답이 보여요.</p>' +
+          var h = '<p class="note">지금까지 푼 문제를 모두 모아 두었어요. 문제를 누르면 정답·내 답·해설이 보여요.</p>' +
             '<div class="chips" style="margin-top:10px">' + [['all', '전체 ' + items.length], ['ng', '틀린 문제 ' + ng], ['ok', '맞힌 문제 ' + (items.length - ng)]].map(function(f){
               return '<button type="button" data-f="' + f[0] + '"' + (f[0] === filt ? ' aria-pressed="true"' : '') + '>' + f[1] + '</button>'; }).join('') + '</div>';
           if(!list.length) h += '<div class="card empty"><p class="note" style="margin:0">' + (items.length ? '해당하는 문제가 없어요.' : '아직 푼 문제가 없어요. 오늘의 문제부터 풀어 보세요.') + '</p></div>';
           var last = '';
           list.forEach(function(x){
             if(x.k !== last){ h += '<div class="day">' + fmtDay(x.k) + '</div>'; last = x.k; }
-            h += '<details><summary><span class="m"><span class="pill ' + (x.ok ? 'ok">✓ 맞힘' : 'ng">✕ 틀림') + '</span>' + esc(srcOf(x.q)) + '</span>' + esc(x.q.q) + '</summary>' +
-              (x.q.img ? '<img src="' + esc(x.q.img) + '" alt="문제 그림" loading="lazy" style="max-width:100%;border-radius:8px;margin-bottom:8px">' : '') + optHtml(x.q, x.a, true) + '</details>';
+            var c = cnt[x.q.id];
+            h += '<details><summary><span class="m"><span class="pill ' + (x.ok ? 'ok">✓ 맞힘' : 'ng">✕ 틀림') + '</span>' + esc(srcOf(x.q)) + (c && c.n > 1 ? '<span class="tally">' + c.n + '번 중 ' + c.ng + '번 틀림</span>' : '') + '</span>' + esc(x.q.q) + '</summary>' +
+              (x.q.img ? '<img src="' + esc(x.q.img) + '" alt="문제 그림" loading="lazy" style="max-width:100%;border-radius:8px;margin-bottom:8px">' : '') + optHtml(x.q, x.a, true) + (x.q.x ? '<div class="ex"><b>해설</b>' + esc(x.q.x) + '</div>' : '') + '</details>';
           });
           root.innerHTML = h;
           root.querySelectorAll('.chips button').forEach(function(b){ b.onclick = function(){ filt = b.dataset.f; paint(); }; });
