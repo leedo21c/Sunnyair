@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:30:24+00:00",
+ "updated": "2026-12-31T12:00:32+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -68,7 +68,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 311100Z 31021KT CAVOK M03/M09 Q1015 WS R16L R34R R16R R34L NOSIG",
+   "metar": "METAR RKSI 311130Z 31023KT CAVOK M04/M11 Q1016 NOSIG",
    "taf": "TAF RKSI 311100Z 3112/0118 32020G35KT 9999 SCT030 TNM10/3121Z TXM05/0105Z BECMG 0101/0103 32015G25KT BECMG 0108/0110 33010KT BECMG 0111/0113 03007KT BKN030",
    "notams": [
     {
@@ -87,7 +87,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -103,8 +104,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -176,7 +176,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -285,7 +286,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "SPECI RKTU 311105Z 27006KT 1600 BR FEW010 BKN020 OVC050 01/M01 Q1013 RMK CIG020",
+   "metar": "SPECI RKTU 311126Z 25005KT 3200 BR FEW010 BKN020 BKN050 00/M01 Q1013 RMK CIG020",
    "taf": "TAF RKTU 311100Z 3112/0118 36010KT 4800 BR SCT030 TNM12/3121Z TXM04/0106Z BECMG 3112/3113 NSW",
    "notams": [
     {
@@ -816,14 +817,6 @@
      "end": "2027-03-31T09:00:00.000Z",
      "fir": "RKRR",
      "q": "QRDCA"
-    },
-    {
-     "num": "D3875/26",
-     "raw": "D3875/26 NOTAMN\nQ)RKRR/QRRCA/IV/BO/W/000/150/3533N12626E006\nA)RKRR B)2612280000 C)2612311200\nD)0000-1200\nE)RESTRICTED AREA RK R104 ACT\nF)SFC G)FL150",
-     "start": "2026-12-28T00:00:00.000Z",
-     "end": "2026-12-31T12:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRRCA"
     },
     {
      "num": "D3876/26",
@@ -4356,7 +4349,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-31T11:30:24+00:00",
- "notam_updated": "2026-12-31T11:30:24+00:00",
+ "notam_checked": "2026-12-31T12:00:32+00:00",
+ "notam_updated": "2026-12-31T12:00:32+00:00",
  "notam_source": "FAA NMS (시험)"
 }
