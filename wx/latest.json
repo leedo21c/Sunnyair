@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T08:30:20+00:00",
+ "updated": "2027-01-01T09:00:24+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -60,7 +60,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010800Z 31010KT 9999 SCT030 M06/M13 Q1024 NOSIG",
+   "metar": "METAR RKSI 010830Z 31011KT 9999 SCT030 M06/M13 Q1024 NOSIG",
    "taf": "TAF RKSI 010500Z 0106/0212 32010KT 9999 SCT030 TNM07/0121Z TXM03/0205Z BECMG 0111/0113 02007KT BKN030 BECMG 0117/0119 SCT030 BECMG 0202/0204 32010KT BECMG 0205/0207 32015G25KT",
    "notams": [
     {
@@ -79,7 +79,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -95,8 +96,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -144,7 +144,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -344,7 +345,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -536,8 +538,7 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ],
-   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKRR": {
    "fir": true,
@@ -590,14 +591,6 @@
      "raw": "D3054/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/010/3515N12836E001\nA)RKRR B)2611082300 C)2701310700\nD)2300-0700\nE)TEMPO DANGER AREA ACT AS FLW\nA CIRCLE RADIUS 0.108NM CENTERED ON 351436N1283548E\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)950FT AGL",
      "start": "2026-11-08T23:00:00.000Z",
      "end": "2027-01-31T07:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QRDCA"
-    },
-    {
-     "num": "D3117/26",
-     "raw": "D3117/26 NOTAMN\nQ)RKRR/QRDCA/IV/BO/W/000/010/3719N12755E001\nA)RKRR B)2610130000 C)2701010900\nD)0000-0900\nE)TEMPO DANGER AREA ACT AS FLW\nA CIRCLE RADIUS 0.1NM CENTERED ON 371848N1275517E\nRMK:THIS AREA IS ESTABLISHED FOR DRONE FLIGHT\nF)SFC G)984FT AGL",
-     "start": "2026-10-13T00:00:00.000Z",
-     "end": "2027-01-01T09:00:00.000Z",
      "fir": "RKRR",
      "q": "QRDCA"
     },
@@ -3162,6 +3155,14 @@
      "q": "QKKKK"
     },
     {
+     "num": "Z0003/27",
+     "raw": "Z0003/27 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2701012100 C)2702022100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, CHG1\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   01012100   01022100    6,000FT AMSL   FL600\n\n2 RUGMA-ANROD   01012100   01022100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   01012100   01022100    FL150          FL600\n\n4 KARBU-LANAT   01012100   01020800    FL150          FL600\n                01021100   01022000",
+     "start": "2027-01-01T21:00:00.000Z",
+     "end": "2027-02-02T21:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QARCS"
+    },
+    {
      "num": "Z0750/26",
      "raw": "Z0750/26 NOTAMN\nQ)RKRR/QOAXX/IV/BO/A/000/999/3535N12700E999\nA)RKRR B)2610090854 C)PERM\nE)LOCATION INDICATOR RKMZ IS ASSIGNED TO CHEORWON HELIPORT",
      "start": "2026-10-09T08:54:00.000Z",
@@ -3244,7 +3245,7 @@
    ]
   }
  },
- "notam_checked": "2027-01-01T08:30:20+00:00",
- "notam_updated": "2027-01-01T08:30:20+00:00",
+ "notam_checked": "2027-01-01T09:00:24+00:00",
+ "notam_updated": "2027-01-01T09:00:24+00:00",
  "notam_source": "FAA NMS (시험)"
 }
