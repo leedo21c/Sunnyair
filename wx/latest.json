@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:30:30+00:00",
+ "updated": "2027-01-01T13:00:32+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -61,7 +61,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 011200Z 10002KT 9999 BKN030 BKN070 M07/M13 Q1023 NOSIG",
+   "metar": "METAR RKSI 011230Z 06003KT 9999 -SN BKN035 OVC070 M07/M12 Q1023 NOSIG",
    "taf": "TAF RKSI 011100Z 0112/0218 02007KT 9999 BKN030 TNM07/0121Z TXM03/0205Z TEMPO 0112/0114 6000 -SN BECMG 0116/0118 SCT030 BECMG 0200/0202 32010KT BECMG 0206/0208 32015G25KT BECMG 0215/0217 32010KT",
    "notams": [
     {
@@ -421,7 +421,7 @@
   "RKNY": {
    "fir": false,
    "name": "Yangyang Intl, 42, KR",
-   "metar": "METAR RKNY 011200Z 28010G20KT 230V330 CAVOK M07/M20 Q1017 NOSIG",
+   "metar": "SPECI RKNY 011254Z AUTO 27030G47KT 240V300 9999 NCD M05/M19 Q1015",
    "taf": "TAF RKNY 011100Z 0112/0218 27020G35KT CAVOK TNM07/0121Z TXM03/0205Z BECMG 0114/0116 27015G25KT BECMG 0123/0201 27008KT BECMG 0208/0210 27017G35KT",
    "notams": [
     {
@@ -3247,7 +3247,7 @@
    "notam_error": "토큰 실패 HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
   }
  },
- "notam_checked": "2027-01-01T12:30:30+00:00",
+ "notam_checked": "2027-01-01T13:00:32+00:00",
  "notam_updated": "2027-01-01T12:00:35+00:00",
  "notam_source": "FAA NMS (시험)"
 }
