@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T02:36:39+00:00",
+ "updated": "2027-01-01T03:00:24+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -95,8 +95,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -144,7 +143,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -173,7 +173,7 @@
   "RKPK": {
    "fir": false,
    "name": "Busan/Gimhae Intl, 48, KR",
-   "metar": "METAR RKPK 010200Z 32017G27KT CAVOK M02/M20 Q1020",
+   "metar": "METAR RKPK 010200Z COR 32017G27KT CAVOK M02/M20 Q1020",
    "taf": "TAF RKPK 312300Z 0100/0206 33015G25KT 9999 SCT030 TX01/0106Z TNM05/0121Z BECMG 0102/0103 33010G20KT BECMG 0108/0109 33006G16KT BECMG 0115/0116 24006KT BKN040 BECMG 0200/0201 30006KT",
    "notams": [
     {
@@ -433,7 +433,8 @@
      "fir": "RKRR",
      "q": "QFAHX"
     }
-   ]
+   ],
+   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJB": {
    "fir": false,
@@ -3244,7 +3245,7 @@
    ]
   }
  },
- "notam_checked": "2027-01-01T02:36:39+00:00",
- "notam_updated": "2027-01-01T02:36:39+00:00",
+ "notam_checked": "2027-01-01T03:00:24+00:00",
+ "notam_updated": "2027-01-01T03:00:24+00:00",
  "notam_source": "FAA NMS (시험)"
 }
