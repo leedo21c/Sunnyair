@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:30:21+00:00",
+ "updated": "2027-01-01T04:00:23+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -60,7 +60,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010300Z 31014KT 270V330 CAVOK M07/M15 Q1025 NOSIG",
+   "metar": "METAR RKSI 010330Z 30012KT CAVOK M07/M16 Q1025 NOSIG",
    "taf": "TAF RKSI 312300Z 0100/0206 32017G35KT 9999 SCT030 TXM05/0105Z TNM08/0121Z TXM03/0205Z BECMG 0101/0103 33015G25KT BECMG 0107/0109 33010KT BECMG 0111/0113 03007KT BKN030 BECMG 0117/0119 SCT030 BECMG 0202/0204 33010KT",
    "notams": [
     {
@@ -95,8 +95,7 @@
      "fir": "RKRR",
      "q": "QCTAS"
     }
-   ],
-   "notam_error": "RKNN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNW": {
    "fir": false,
@@ -149,7 +148,7 @@
   "RKPC": {
    "fir": false,
    "name": "Jeju Intl, 49, KR",
-   "metar": "SPECI RKPC 010313Z 34017G27KT 4000 -SHSN SCT020 BKN030 02/M03 Q1025 WS R13 R31 NOSIG",
+   "metar": "SPECI RKPC 010339Z 33015G29KT 6000 -SHSN SCT020 BKN030 02/M04 Q1025 WS R13 R31 NOSIG",
    "taf": "TAF RKPC 312300Z 0100/0206 33025G45KT 6000 -SHSN FEW010 BKN030 TX03/0105Z TN05/0120Z TX07/0205Z TEMPO 0100/0102 3500 BECMG 0103/0105 33018G35KT BECMG 0112/0114 -SHSNRA TEMPO 0122/0124 NSW BECMG 0200/0202 9999 NSW",
    "notams": [
     {
@@ -240,8 +239,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKPK HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTU": {
    "fir": false,
@@ -393,7 +391,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKJJ HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNY": {
    "fir": false,
@@ -439,7 +438,7 @@
    "fir": false,
    "name": "Muan Intl, 46, KR",
    "metar": "METAR RKJB 010300Z 35012KT 0800 R01/P2000N SHSN SCT010 BKN030 OVC060 M02/M05 Q1025 NOSIG",
-   "taf": "TAF AMD RKJB 010305Z 0103/0206 35015G35KT 4000 -SHSN SCT010 BKN025 OVC060 TX00/0106Z TNM01/0115Z TX03/0205Z TEMPO 0103/0106 0800 SHSN BECMG 0107/0109 33015G25KT 6000 NSW BKN040 BECMG 0110/0112 32012KT BECMG 0201/0203 32015G25KT TEMPO 0203/0206 4000 -SHSN",
+   "taf": "TAF AMD RKJB 010348Z 0104/0206 35015G35KT 4000 -SHSN SCT010 BKN025 OVC060 TX00/0106Z TNM01/0115Z TX03/0205Z TEMPO 0104/0106 0800 SHSN BECMG 0110/0112 33012KT 6000 NSW BKN040 BECMG 0201/0203 32015G25KT TEMPO 0203/0206 4000 -SHSN",
    "notams": [
     {
      "num": "A1724/26",
@@ -3162,6 +3161,14 @@
      "q": "QKKKK"
     },
     {
+     "num": "Z0002/27",
+     "raw": "Z0002/27 NOTAMN\nQ)RKRR/QPFCA/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2701010600 C)2701010830\nE)FLOW CTL AS FLW\n1. RTE : G585/Y685 VIA SAPRA, G339 VIA INVOK,\n2. ACFT : LANDING RKSI\n3. PROC :\n - BTN DEP FM JAPAN :\n   20NM SEPARATION REGARDLESS OF ALT AT SAPRA, INVOK\n - BTN OVERFLT JAPAN :\n   10NM SEPARATION REGARDLESS OF ALT AT SAPRA, INVOK\n4. RMK : INBOUND VIA KALEK NOT AVBL\n         INBOUND VIA IGRAS AVBL",
+     "start": "2027-01-01T06:00:00.000Z",
+     "end": "2027-01-01T08:30:00.000Z",
+     "fir": "RKRR",
+     "q": "QPFCA"
+    },
+    {
      "num": "Z0750/26",
      "raw": "Z0750/26 NOTAMN\nQ)RKRR/QOAXX/IV/BO/A/000/999/3535N12700E999\nA)RKRR B)2610090854 C)PERM\nE)LOCATION INDICATOR RKMZ IS ASSIGNED TO CHEORWON HELIPORT",
      "start": "2026-10-09T08:54:00.000Z",
@@ -3244,7 +3251,7 @@
    ]
   }
  },
- "notam_checked": "2027-01-01T03:30:21+00:00",
- "notam_updated": "2027-01-01T03:30:21+00:00",
+ "notam_checked": "2027-01-01T04:00:23+00:00",
+ "notam_updated": "2027-01-01T04:00:23+00:00",
  "notam_source": "FAA NMS (시험)"
 }
