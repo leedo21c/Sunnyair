@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:30:19+00:00",
+ "updated": "2027-01-01T00:00:26+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -60,7 +60,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 312300Z 34016KT 9999 FEW025 M10/M18 Q1024 NOSIG",
+   "metar": "METAR RKSI 312330Z 33019KT CAVOK M10/M17 Q1024 NOSIG",
    "taf": "TAF RKSI 312300Z 0100/0206 32017G35KT 9999 SCT030 TXM05/0105Z TNM08/0121Z TXM03/0205Z BECMG 0101/0103 33015G25KT BECMG 0107/0109 33010KT BECMG 0111/0113 03007KT BKN030 BECMG 0117/0119 SCT030 BECMG 0202/0204 33010KT",
    "notams": [
     {
@@ -79,8 +79,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -232,14 +231,6 @@
      "end": "2027-03-31T15:00:00.000Z",
      "fir": "RKRR",
      "q": "QPDAU"
-    },
-    {
-     "num": "V0961/25",
-     "raw": "V0961/25 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3510N12856E005\nA) RKPK\nB) 2512311815\nC) 2612312359\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE NOT AUTHORIZED HI-TACAN RWY 36R UFN.",
-     "start": "2025-12-31T18:15:00Z",
-     "end": "2026-12-31T23:59:00Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
     },
     {
      "num": "Z0872/26",
@@ -416,14 +407,6 @@
      "end": "2027-01-21T16:00:00Z",
      "fir": "RKRR",
      "q": "QPICH"
-    },
-    {
-     "num": "V0950/25",
-     "raw": "V0950/25 NOTAMN\nQ) RKRR/QPIAU/I/BO/A/000/999/3507N12648E005\nA) RKJJ\nB) 2512250000\nC) 2612312359\nE) [US DOD PROCEDURAL NOTAM] INSTRUMENT APPROACH PROCEDURE UNUSABLE : RADAR MINIMUMS, UFN.",
-     "start": "2025-12-25T00:00:00Z",
-     "end": "2026-12-31T23:59:00Z",
-     "fir": "RKRR",
-     "q": "QPIAU"
     }
    ]
   },
@@ -470,7 +453,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "METAR RKJB 312300Z 33015G28KT 4000 -SHSN BKN020 OVC060 M02/M06 Q1023 NOSIG",
+   "metar": "SPECI RKJB 312341Z 35018KT 0800 R01/P2000D SHSN FEW010 BKN020 OVC060 M03/M05 Q1023 NOSIG",
    "taf": "TAF RKJB 312300Z 0100/0206 35017G35KT 4000 -SHSN SCT010 BKN025 OVC060 TX00/0106Z TNM01/0115Z TX03/0205Z TEMPO 0100/0107 6000 BECMG 0107/0109 33015G25KT 6000 NSW BKN040 BECMG 0110/0112 32012KT BECMG 0201/0203 32015G25KT TEMPO 0203/0206 4000 -SHSN",
    "notams": [
     {
@@ -545,7 +528,8 @@
      "fir": "RKRR",
      "q": "QCATT"
     }
-   ]
+   ],
+   "notam_error": "RKJB HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKRR": {
    "fir": true,
@@ -1304,14 +1288,6 @@
      "end": "2027-01-03T07:40:00.000Z",
      "fir": "RKRR",
      "q": "QRPXX"
-    },
-    {
-     "num": "D3971/26",
-     "raw": "D3971/26 NOTAMN\nQ)RKRR/QRPCA/IV/NBO/W/000/999/3730N12658E016\nA)RKRR B)2612312240 C)2612312335\nE)TEMPO PROHIBITED AREA ACT AS FLW:\n1. AREA : A CIRCLE RADIUS 3NM CENTERED ON 373023N1265802E\n2. BUFFER ZONE : TEMPO BUFFER ZONE FM OUTSIDE OF PROHIBITED AREA TO\n                 12NM\n3. RMK :\n - EXC SKED CIV ACFT USING AWY, EMERG MISSION ACFT\n - EXC INFO/SURVEILLANCE RECONNAISSANCE ACFT(TKOF AND LDG NOT AVBL)\n - FOR PRE-COORDINATION AND APV FOR PASSING THROUGH OR\n   ENTERING BUFFER ZONE CTC ROKAF SODO AT 031-669-7020/1\n   OR 031-661-4471 THEN CTC MCRC/ACC ON FREQ DURING THE FLT\nF)SFC G)UNL",
-     "start": "2026-12-31T22:40:00.000Z",
-     "end": "2026-12-31T23:35:00.000Z",
-     "fir": "RKRR",
-     "q": "QRPCA"
     },
     {
      "num": "E4739/26",
@@ -3412,7 +3388,7 @@
    ]
   }
  },
- "notam_checked": "2026-12-31T23:30:19+00:00",
- "notam_updated": "2026-12-31T23:30:19+00:00",
+ "notam_checked": "2027-01-01T00:00:26+00:00",
+ "notam_updated": "2027-01-01T00:00:26+00:00",
  "notam_source": "FAA NMS (시험)"
 }
