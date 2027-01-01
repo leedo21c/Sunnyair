@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T20:30:22+00:00",
+ "updated": "2027-01-01T21:00:24+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -79,7 +79,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKNN": {
    "fir": false,
@@ -143,8 +144,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -320,7 +320,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKTN": {
    "fir": false,
@@ -352,8 +353,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJJ": {
    "fir": false,
@@ -3233,19 +3233,11 @@
      "end": "2027-01-31T15:00:00.000Z",
      "fir": "RKRR",
      "q": "QGWXX"
-    },
-    {
-     "num": "Z0980/26",
-     "raw": "Z0980/26 NOTAMN\nQ)RKRR/QARCS/I/NBO/E/000/999/3535N12700E999\nA)RKRR B)2612312100 C)2701012100\nE)CONDITIONAL ROUTE(CDR2) AVBL AS FLW, CHG1\nNR ROUTE        TIME FM    TIME TO     LOWER LVL      UPPER LVL\n1 MASTA-UPGOS   12312100   12312230    6,000FT AMSL   FL600\n                01010000   01012100\n\n2 RUGMA-ANROD   12312100   01012100    11,000FT AMSL  FL600\n\n3 BOPTA-PONIK   12312100   12312130    FL150          FL600\n                12312300   01012100\n\n4 KARBU-LANAT   12312300   01010800    FL150          FL600\n                01011100   01012100",
-     "start": "2026-12-31T21:00:00.000Z",
-     "end": "2027-01-01T21:00:00.000Z",
-     "fir": "RKRR",
-     "q": "QARCS"
     }
    ]
   }
  },
- "notam_checked": "2027-01-01T20:30:22+00:00",
- "notam_updated": "2027-01-01T20:30:22+00:00",
+ "notam_checked": "2027-01-01T21:00:24+00:00",
+ "notam_updated": "2027-01-01T21:00:24+00:00",
  "notam_source": "FAA NMS (시험)"
 }
