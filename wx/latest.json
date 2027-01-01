@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:27:07+00:00",
+ "updated": "2027-01-01T18:30:21+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -313,8 +313,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -426,7 +425,8 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ]
+   ],
+   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPU": {
    "fir": false,
@@ -450,8 +450,7 @@
      "fir": "RKRR",
      "q": "QFAHX"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -3238,7 +3237,7 @@
    ]
   }
  },
- "notam_checked": "2027-01-01T18:27:07+00:00",
- "notam_updated": "2027-01-01T18:27:07+00:00",
+ "notam_checked": "2027-01-01T18:30:21+00:00",
+ "notam_updated": "2027-01-01T18:30:21+00:00",
  "notam_source": "FAA NMS (시험)"
 }
