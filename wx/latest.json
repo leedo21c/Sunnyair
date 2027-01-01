@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T09:30:37+00:00",
+ "updated": "2027-01-01T10:00:23+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -60,7 +60,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 010900Z 32011KT 9999 SCT030 M07/M12 Q1024 NOSIG",
+   "metar": "METAR RKSI 010930Z 32009KT 9999 FEW030 M07/M12 Q1024 NOSIG",
    "taf": "TAF RKSI 010500Z 0106/0212 32010KT 9999 SCT030 TNM07/0121Z TXM03/0205Z BECMG 0111/0113 02007KT BKN030 BECMG 0117/0119 SCT030 BECMG 0202/0204 32010KT BECMG 0205/0207 32015G25KT",
    "notams": [
     {
@@ -143,8 +143,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKNW HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKPC": {
    "fir": false,
@@ -169,7 +168,7 @@
      "q": "QPIAU"
     }
    ],
-   "notam_error": "RKPC HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   "notam_error": "RKPC HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPK": {
    "fir": false,
@@ -246,7 +245,7 @@
   "RKTU": {
    "fir": false,
    "name": "Cheonju Intl, 43, KR",
-   "metar": "METAR RKTU 010900Z 28004KT 9999 SCT040 M07/M13 Q1024",
+   "metar": "SPECI RKTU 010951Z 30004KT 9999 -SN BKN030 M06/M12 Q1024 RMK CIG030",
    "taf": "TAF RKTU 010500Z 0106/0212 33012KT 9999 SCT030 TXM03/0106Z TNM10/0121Z TEMPO 0109/0117 30006KT 4800 -SN BKN030",
    "notams": [
     {
@@ -313,8 +312,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -346,7 +344,8 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ]
+   ],
+   "notam_error": "RKTN HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKJJ": {
    "fir": false,
@@ -418,8 +417,7 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ],
-   "notam_error": "RKJJ HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   },
   "RKNY": {
    "fir": false,
@@ -459,8 +457,7 @@
      "fir": "RKRR",
      "q": "QFAHX"
     }
-   ],
-   "notam_error": "RKPU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKJB": {
    "fir": false,
@@ -3244,11 +3241,10 @@
      "fir": "RKRR",
      "q": "QARCS"
     }
-   ],
-   "notam_error": "RKRR HTTP 403 <!doctype html><meta charset=\"utf-8\"><meta name=viewport content=\"width=device-width, initial-scale=1\"><title>403</title>403 Forbidden"
+   ]
   }
  },
- "notam_checked": "2027-01-01T09:30:37+00:00",
- "notam_updated": "2027-01-01T09:30:37+00:00",
+ "notam_checked": "2027-01-01T10:00:23+00:00",
+ "notam_updated": "2027-01-01T10:00:23+00:00",
  "notam_source": "FAA NMS (시험)"
 }
