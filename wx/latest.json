@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T01:30:19+00:00",
+ "updated": "2027-01-02T02:00:23+00:00",
  "airports": {
   "RKSS": {
    "fir": false,
@@ -60,7 +60,7 @@
   "RKSI": {
    "fir": false,
    "name": "Seoul/Incheon Intl, 28, KR",
-   "metar": "METAR RKSI 020100Z 33005KT 9999 SCT040 BKN070 M05/M14 Q1025 NOSIG",
+   "metar": "METAR RKSI 020130Z 32011KT 9999 BKN045 M05/M15 Q1025 NOSIG",
    "taf": "TAF RKSI 012300Z 0200/0306 03006KT 9999 SCT035 TXM03/0205Z TNM08/0221Z TX01/0305Z BECMG 0202/0204 33010KT BECMG 0205/0207 32015G25KT BECMG 0211/0213 34010KT BECMG 0217/0219 04006KT BECMG 0303/0305 12007KT",
    "notams": [
     {
@@ -79,8 +79,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKSI HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKNN": {
    "fir": false,
@@ -144,7 +143,8 @@
      "fir": "RKRR",
      "q": "QPICH"
     }
-   ]
+   ],
+   "notam_error": "RKNW HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   },
   "RKPC": {
    "fir": false,
@@ -320,8 +320,7 @@
      "fir": "RKRR",
      "q": "QFATT"
     }
-   ],
-   "notam_error": "RKTU HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKTN": {
    "fir": false,
@@ -361,6 +360,14 @@
    "metar": "",
    "taf": "",
    "notams": [
+    {
+     "num": "C0005/27",
+     "raw": "C0005/27 NOTAMN\nQ)RKRR/QFAXX/IV/NBO/A/000/999/3508N12649E005\nA)RKJJ B)2701020143 C)2701021000\nE)RKJJ RWY CONDITION INFO\nDATE/TIME OF ASSESSMENT : 01020115\nRWY : 04R\nRWY CONDITION : GOOD/GOOD/GOOD\nPERCENT COVERAGE CONTAMINANT FOR EACH RUNWAY THIRD : NR/NR/NR\nDEPTH OF LOOSE CONTAMINANT : NR/NR/NR\nCONDITION DESCRIPTION OVER TOTAL RUNWAY LENGTH : WET/WET/WET",
+     "start": "2027-01-02T01:43:00.000Z",
+     "end": "2027-01-02T10:00:00.000Z",
+     "fir": "RKRR",
+     "q": "QFAXX"
+    },
     {
      "num": "C2358/26",
      "raw": "C2358/26 NOTAMN\nQ)RKRR/QCPAS/I/BO/A/000/999/3508N12649E005\nA)RKJJ B)2701070400 C)2701070600\nE)PAR RWY 04L/22R, RWY 04R U/S DUE TO MAINT",
@@ -433,8 +440,7 @@
      "fir": "RKRR",
      "q": "QPIAU"
     }
-   ],
-   "notam_error": "RKNY HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
+   ]
   },
   "RKPU": {
    "fir": false,
@@ -463,7 +469,7 @@
   "RKJB": {
    "fir": false,
    "name": "Muan Intl, 46, KR",
-   "metar": "SPECI RKJB 020126Z 06008KT 1500 -SHSN OVC025 M01/M03 Q1025 NOSIG",
+   "metar": "SPECI RKJB 020137Z 06008KT 3000 -SHSN FEW010 BKN025 M01/M03 Q1025 NOSIG",
    "taf": "TAF RKJB 012300Z 0200/0306 31015G25KT 6000 -SHSN BKN036 TX03/0205Z TNM05/0222Z TX02/0305Z TEMPO 0200/0206 3100 BECMG 0206/0208 NSW BECMG 0211/0213 33010KT 4000 -SHSN BKN025 TEMPO 0213/0222 06006KT 0800 SHSN SCT010 BKN025 BECMG 0222/0224 12006KT 6000 NSW BKN036",
    "notams": [
     {
@@ -3234,10 +3240,11 @@
      "fir": "RKRR",
      "q": "QGWXX"
     }
-   ]
+   ],
+   "notam_error": "RKRR HTTP 429 {\"fault\":{\"faultstring\":\"Spike arrest violation. Allowed rate : MessageRate{messagesPerPeriod=1, periodInMicroseconds=1000000, maxBurstMessageCount=1.0}\",\"detail\":{\"errorcode\":\"policies.ratelimit.SpikeArrestViolation\"}}}"
   }
  },
- "notam_checked": "2027-01-02T01:30:19+00:00",
- "notam_updated": "2027-01-02T01:30:19+00:00",
+ "notam_checked": "2027-01-02T02:00:23+00:00",
+ "notam_updated": "2027-01-02T02:00:23+00:00",
  "notam_source": "FAA NMS (시험)"
 }
